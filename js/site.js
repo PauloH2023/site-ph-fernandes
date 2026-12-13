@@ -152,7 +152,8 @@
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
     tl.set({}, {}, 1); // duração normalizada = 1 (progresso da rolagem)
 
-    section.querySelectorAll('.beat').forEach(beat => {
+    // .beat = bloco posicionado no palco; .item = bloco em fluxo (lista editorial). Mesma regra de tempo.
+    section.querySelectorAll('.beat, .item').forEach(beat => {
       const lines = beat.querySelectorAll('.line > span');
       const tIn = beat.dataset.in, tOut = parseFloat(beat.dataset.out);
       if (tIn === 'intro') {
@@ -162,6 +163,11 @@
         const at = parseFloat(tIn);
         tl.fromTo(lines, { yPercent: 115 }, { yPercent: 0, duration: AT.in, ease: 'power3.out', stagger: AT.stagger }, at);
       }
+      // data-dim: recua para segundo plano quando o próximo item assume o destaque
+      const tDim = parseFloat(beat.dataset.dim);
+      if (!isNaN(tDim)) tl.to(beat, { opacity: 0.32, duration: 0.05, ease: 'none' }, tDim);
+      const tLit = parseFloat(beat.dataset.relight);   // volta ao destaque (lista completa)
+      if (!isNaN(tLit)) tl.to(beat, { opacity: 1, duration: 0.05, ease: 'none' }, tLit);
       if (!isNaN(tOut)) {
         // saída: as linhas sobem pela máscara com opacidade cheia e o fade só fecha no fim,
         // então o texto nunca fica "meio apagado" e ilegível sobre a imagem
