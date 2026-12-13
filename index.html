@@ -2,42 +2,95 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PH FERNANDES — Produtos com IA</title>
-<meta name="description" content="PH Fernandes — Desenvolvedor de Produtos com IA. Sites, aplicativos e sistemas sob medida. Natal/Parnamirim — RN e todo o Brasil.">
+<meta name="description" content="PH Fernandes — Desenvolvedor de Produtos com IA. Sites, aplicativos e sistemas sob medida. Natal/RN e todo o Brasil.">
+<meta name="theme-color" content="#0A1628">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+<!-- 1º quadro da 1ª cena: carrega antes de tudo (é o pôster) -->
+<link rel="preload" as="image" href="frames/hero/mobile/0001.webp" media="(orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="frames/hero/desktop/0001.webp" media="(orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="fetch" href="frames/hero/manifest.json" crossorigin>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0a1628; color:#f4efe4; font-family:'Manrope',system-ui,sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 20px; }
-  main { max-width:560px; text-align:center; }
-  .foto { width:190px; height:190px; object-fit:cover; object-position:top; border-radius:50%; border:3px solid #c9a227; box-shadow:0 0 0 6px rgba(201,162,39,.15), 0 24px 60px rgba(0,0,0,.5); }
-  .selo { margin-top:26px; letter-spacing:.32em; font-size:11px; font-weight:800; color:#c9a227; text-transform:uppercase; }
-  h1 { font-family:'Fraunces',Georgia,serif; font-size:44px; line-height:1.08; margin-top:10px; font-weight:700; }
-  h1 em { color:#c9a227; font-style:normal; }
-  .papel { margin-top:12px; font-size:16px; color:#cfd8e6; }
-  .pitch { margin-top:18px; font-size:17px; line-height:1.55; color:#e9e2cf; }
-  .botoes { margin-top:30px; display:flex; flex-direction:column; gap:12px; align-items:center; }
-  .btn { display:inline-block; width:100%; max-width:340px; padding:16px 22px; border-radius:999px; font-weight:800; font-size:16px; text-decoration:none; }
-  .btn-zap { background:#c9a227; color:#0a1628; }
-  .btn-ig { border:1.5px solid #c9a227; color:#c9a227; }
-  .nota { margin-top:30px; font-size:13px; color:#8fa1ba; line-height:1.5; }
-  .local { margin-top:8px; font-size:12px; letter-spacing:.18em; color:#64748f; text-transform:uppercase; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+
+<header class="nav" id="topo">
+  <a class="nav-brand" href="#inicio" aria-label="PH FERNANDES — início">
+    <img src="assets/monograma-128.webp" alt="" width="40" height="40">
+    <span>PH FERNANDES</span>
+  </a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#lyra">LYRA ONE</a>
+    <a href="#nexus">NEXUS</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#loja">Loja</a>
+  </nav>
+  <a class="pill" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a>
+</header>
+
 <main>
-  <img class="foto" src="foto-ph.webp" alt="Retrato de PH Fernandes" width="190" height="190">
-  <div class="selo">PH Fernandes · Desenvolvedor de Produtos com IA</div>
-  <h1>Eu construo produtos digitais com <em>inteligência artificial</em></h1>
-  <p class="pitch">Sites, aplicativos e sistemas sob medida para o seu negócio vender mais — feitos por quem entende de tecnologia e de gente.</p>
-  <div class="botoes">
-    <a class="btn btn-zap" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento.">Pedir orçamento no WhatsApp</a>
-    <a class="btn btn-ig" href="https://instagram.com/phfernandes.dev.br">Instagram · @phfernandes.dev.br</a>
-  </div>
-  <p class="nota">Meu site completo está sendo reconstruído e volta em breve, ainda melhor. Enquanto isso, fale comigo direto no WhatsApp.</p>
-  <p class="local">Natal — Parnamirim/RN · todo o Brasil</p>
+
+  <!-- ============ CENA 1 · HERO ============
+       data-frames: pasta com manifest.json + quadros (troque só a pasta)
+       data-preload: carrega já no início (apenas a 1ª cena) -->
+  <section class="scene" id="inicio" data-scene="hero" data-frames="frames/hero/" data-preload style="--track: 360vh">
+    <div class="stage">
+      <picture class="poster">
+        <source media="(orientation: portrait)" srcset="frames/hero/mobile/0001.webp" width="720" height="1280">
+        <img src="frames/hero/desktop/0001.webp" width="1600" height="900" alt="Retrato cinematográfico de PH Fernandes em fundo marinho com luz dourada" fetchpriority="high">
+      </picture>
+      <canvas class="film" aria-hidden="true"></canvas>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="copy">
+        <div class="beat" data-in="intro" data-out="0.34">
+          <p class="eyebrow"><span class="line"><span>Desenvolvedor de Produtos com IA</span></span></p>
+          <h1 class="title">
+            <span class="line"><span>Eu</span></span>
+            <span class="line"><span>construo</span></span>
+            <span class="line"><span class="gold">produtos</span></span>
+          </h1>
+        </div>
+        <div class="beat" data-in="0.56" data-out="0.88">
+          <p class="lead">
+            <span class="line"><span>Sites, aplicativos e sistemas</span></span>
+            <span class="line"><span>com inteligência artificial —</span></span>
+            <span class="line"><span>da ideia ao produto no ar.</span></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="cue" data-out="0.04" aria-hidden="true"><span>Role</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- CENA 2 · LYRA ONE      → <section class="scene" id="lyra"     data-scene="lyra"     data-frames="frames/lyra/"> -->
+  <!-- CENA 3 · NEXUS         → <section class="scene" id="nexus"    data-scene="nexus"    data-frames="frames/nexus/"> -->
+  <!-- CENA 4 · SERVIÇOS      → <section class="plain" id="servicos"> -->
+  <!-- CENA 5 · QUEM CONSTRÓI → <section class="scene" id="sobre"    data-scene="sobre"    data-frames="frames/sobre/"> -->
+  <!-- LOJA (futura)          → <section class="plain" id="loja">  o link "Loja" da nav aparece sozinho quando a seção existir -->
+
+  <!-- Fecho provisório da Etapa 1 (será substituído pela Cena 6 · Contato) -->
+  <section class="plain endcap" id="contato">
+    <img class="endcap-mono" src="assets/monograma-560.webp" alt="Monograma PH FERNANDES" width="280" height="278" loading="lazy">
+    <p class="eyebrow">Etapa 1 · prévia</p>
+    <p class="endcap-text">Próxima cena: <strong>LYRA ONE</strong></p>
+    <a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a>
+  </section>
+
 </main>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>

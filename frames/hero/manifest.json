@@ -1,0 +1,26 @@
+{
+  "mobile": {
+    "count": 80,
+    "width": 720,
+    "height": 1280,
+    "path": "mobile/",
+    "pad": 4,
+    "ext": "webp",
+    "focus": [
+      0.5,
+      0.36
+    ]
+  },
+  "desktop": {
+    "count": 120,
+    "width": 1600,
+    "height": 900,
+    "path": "desktop/",
+    "pad": 4,
+    "ext": "webp",
+    "focus": [
+      0.66,
+      0.45
+    ]
+  }
+}
