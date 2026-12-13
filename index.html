@@ -104,7 +104,35 @@
     </div>
   </section>
 
-  <!-- CENA 3 · NEXUS         → <section class="scene" id="nexus"    data-scene="nexus"    data-frames="frames/nexus/"> -->
+  <!-- ============ CENA 3 · NEXUS ============
+       Começa no orbe que fecha a Cena 2; o globo gira na câmara; termina em marinho puro (= fundo da Cena 4) -->
+  <section class="scene chain" id="nexus" data-scene="nexus" data-frames="frames/nexus/" style="--track: 420vh; --focus-d: 50% 42%; --focus-m: 50% 45%">
+    <div class="stage">
+      <picture class="poster">
+        <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/nexus/mobile/0058.webp" width="720" height="1280">
+        <source media="(prefers-reduced-motion: reduce)" srcset="frames/nexus/desktop/0084.webp" width="1600" height="900">
+        <source media="(orientation: portrait)" srcset="frames/nexus/mobile/0001.webp" width="720" height="1280">
+        <img src="frames/nexus/desktop/0001.webp" width="1600" height="900" loading="lazy" alt="Globo terrestre holográfico em marinho e dourado girando sobre a plataforma da câmara do Nexus, com arcos de dados saindo de Natal">
+      </picture>
+      <canvas class="film" aria-hidden="true"></canvas>
+      <div class="scrim" data-out="0.84" aria-hidden="true"></div>
+
+      <div class="copy">
+        <div class="beat with-lead" data-in="0.17" data-out="0.80">
+          <p class="eyebrow"><span class="line"><span>Assistente pessoal com IA · em desenvolvimento</span></span></p>
+          <h2 class="title"><span class="line"><span>Nexus</span></span></h2>
+        </div>
+        <div class="beat caption" data-in="0.40" data-out="0.78">
+          <p class="lead">
+            <span class="line"><span>Voz, memória e presença —</span></span>
+            <span class="line"><span>agenda, mensagens, estudos e a casa</span></span>
+            <span class="line"><span>da família, com privacidade por desenho.</span></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CENA 4 · SERVIÇOS      → <section class="plain" id="servicos"> -->
   <!-- CENA 5 · QUEM CONSTRÓI → <section class="scene" id="sobre"    data-scene="sobre"    data-frames="frames/sobre/"> -->
   <!-- LOJA (futura)          → <section class="plain" id="loja">  o link "Loja" da nav aparece sozinho quando a seção existir -->
@@ -112,8 +140,8 @@
   <!-- Fecho provisório (será substituído pela Cena 6 · Contato) -->
   <section class="plain endcap" id="contato">
     <img class="endcap-mono" src="assets/monograma-560.webp" alt="Monograma PH FERNANDES" width="280" height="278" loading="lazy">
-    <p class="eyebrow">Etapa 2 · prévia</p>
-    <p class="endcap-text">Próxima cena: <strong>NEXUS</strong></p>
+    <p class="eyebrow">Etapa 3 · prévia</p>
+    <p class="endcap-text">Próxima cena: <strong>SERVIÇOS</strong></p>
     <a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a>
   </section>
 

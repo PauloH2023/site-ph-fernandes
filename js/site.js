@@ -169,8 +169,9 @@
         tl.to(beat, { autoAlpha: 0, duration: AT.out * 0.35, ease: 'none' }, tOut + AT.out * 0.75);
       }
     });
-    section.querySelectorAll('.cue[data-out]').forEach(el =>
-      tl.to(el, { autoAlpha: 0, duration: 0.03 }, parseFloat(el.dataset.out)));
+    // elementos que só saem de cena (dica "Role", véu no fim da cena que deságua no marinho)
+    section.querySelectorAll('.cue[data-out], .scrim[data-out]').forEach(el =>
+      tl.to(el, { autoAlpha: 0, duration: el.classList.contains('scrim') ? 0.12 : 0.03 }, parseFloat(el.dataset.out)));
 
     const chained = section.classList.contains('chain');
     if (!chained) section.classList.add('live');

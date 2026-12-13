@@ -118,6 +118,8 @@ a { color: inherit; }
 /* legenda curta abaixo do título (Cena 2: 01 Saldo / 02 Dívidas / 03 Relatórios) */
 .beat.caption { top: calc(50% + 4.6vw); bottom: auto; display: block; }
 .beat.with-caption { padding-bottom: 2vw; }
+.beat.with-lead { padding-bottom: 6vw; }
+.beat.caption .lead { margin-top: 1.4vw; max-width: 30vw; }
 .cap { font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--cream); }
 .cap b { color: var(--gold); font-weight: 700; margin-right: 14px; }
 .eyebrow .line > span { white-space: nowrap; }
@@ -143,6 +145,8 @@ a { color: inherit; }
   .cue { display: none; }
   .beat.caption { top: auto; bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
   .beat.with-caption { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + 34px); }
+  .beat.with-lead { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + 96px); }
+  .beat.caption .lead { margin-top: 0; max-width: none; font-size: 15.5px; }
   .cap { font-size: 11px; }
 }
 
@@ -164,7 +168,7 @@ a { color: inherit; }
   .scene.chain { margin-top: 0; }
   .scene.chain > .stage { visibility: visible; }
   .stage { position: relative; }
-  .beat.caption, .beat.with-caption { padding: 0; }
+  .beat.caption, .beat.with-caption, .beat.with-lead { padding: 0; }
   .film, .cue { display: none; }
   .beat { position: relative; left: auto; top: auto; bottom: auto; transform: none; margin: 0 0 18px; }
   .copy { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) 5vh; }
