@@ -26,7 +26,7 @@ GOLD_HI = np.array([255, 222, 140], np.float32) / 255
 
 PROFILES = {
     # foco = ponto da imagem mantido no recorte "cover" (x, y em 0..1)
-    "desktop": dict(W=1600, H=900, N=120, q=72, focus=[0.66, 0.45],
+    "desktop": dict(W=1600, H=900, N=120, q=72, focus=[0.5, 0.45],
                     ph=1.25, pcx=None, pcy=0.47, mono_h=0.48, mono_c=(0.555, 0.5)),
     "mobile": dict(W=720, H=1280, N=80, q=70, focus=[0.5, 0.36],
                    ph=1.0, pcx=0.5, pcy=0.38, mono_w=0.74, mono_c=(0.5, 0.38)),

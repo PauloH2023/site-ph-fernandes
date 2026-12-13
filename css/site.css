@@ -74,16 +74,23 @@ a { color: inherit; }
 .poster, .poster img, .film {
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
-.poster img { object-fit: cover; object-position: 66% 45%; }
-@media (orientation: portrait) { .poster img { object-position: 50% 36%; } }
+/* mesmo recorte do canvas: object-position = "focus" do manifest de cada cena */
+.poster img { object-fit: cover; object-position: var(--focus-d, 50% 50%); }
+@media (orientation: portrait) { .poster img { object-position: var(--focus-m, 50% 50%); } }
+
+/* cenas encadeadas: a seguinte sobrepõe o último quadro da anterior (sem corte seco).
+   O palco só aparece quando a cena assume a tela; antes disso, a anterior segue visível. */
+.scene.chain { margin-top: calc(-1 * var(--vh)); }
+.scene.chain > .stage { visibility: hidden; }
+.scene.chain.live > .stage { visibility: visible; }
 .film { opacity: 0; transition: opacity .4s ease; }
 .film.on { opacity: 1; }
 
 /* véu para legibilidade — gradiente, nunca caixa */
 .scrim { position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(5,12,23,.72) 0%, rgba(5,12,23,.35) 30%, rgba(5,12,23,0) 50%); }
+  background: linear-gradient(90deg, rgba(5,12,23,.78) 0%, rgba(5,12,23,.45) 30%, rgba(5,12,23,0) 52%); }
 @media (orientation: portrait) {
-  .scrim { background: linear-gradient(0deg, rgba(5,12,23,.88) 0%, rgba(5,12,23,.55) 24%, rgba(5,12,23,0) 42%); }
+  .scrim { background: linear-gradient(0deg, rgba(5,12,23,.92) 0%, rgba(5,12,23,.7) 26%, rgba(5,12,23,.25) 40%, rgba(5,12,23,0) 50%); }
 }
 
 /* ---------- TEXTO pinado à esquerda ---------- */
@@ -93,6 +100,7 @@ a { color: inherit; }
   display: flex; flex-direction: column; justify-content: center;
   max-width: 46vw;             /* desktop: rosto fica à direita (≥ 55% da largura) */
 }
+.copy { text-shadow: 0 2px 18px rgba(5, 12, 23, .75), 0 0 2px rgba(5, 12, 23, .5); }
 .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 .line > span { display: inline-block; will-change: transform; }
 
@@ -106,7 +114,12 @@ a { color: inherit; }
   font-variation-settings: 'opsz' 144;
 }
 .gold { color: var(--gold); }
-.lead { font-size: clamp(16px, 1.35vw, 22px); line-height: 1.5; font-weight: 300; color: var(--cream); max-width: 27vw; }
+.lead { font-size: clamp(16px, 1.35vw, 22px); line-height: 1.5; font-weight: 400; color: var(--cream); max-width: 25vw; }
+/* legenda curta abaixo do título (Cena 2: 01 Saldo / 02 Dívidas / 03 Relatórios) */
+.beat.caption { top: calc(50% + 4.6vw); bottom: auto; display: block; }
+.beat.with-caption { padding-bottom: 2vw; }
+.cap { font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--cream); }
+.cap b { color: var(--gold); font-weight: 700; margin-right: 14px; }
 .eyebrow .line > span { white-space: nowrap; }
 
 .cue {
@@ -128,6 +141,9 @@ a { color: inherit; }
   .eyebrow { font-size: 9.5px; letter-spacing: .18em; margin-bottom: 12px; }
   .lead { font-size: 17px; max-width: none; }
   .cue { display: none; }
+  .beat.caption { top: auto; bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
+  .beat.with-caption { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + 34px); }
+  .cap { font-size: 11px; }
 }
 
 /* ---------- seções planas (marinho limpo) ---------- */
@@ -145,7 +161,10 @@ a { color: inherit; }
 /* ---------- movimento reduzido: pôster estático, sem pin ---------- */
 @media (prefers-reduced-motion: reduce) {
   .scene { height: auto; }
+  .scene.chain { margin-top: 0; }
+  .scene.chain > .stage { visibility: visible; }
   .stage { position: relative; }
+  .beat.caption, .beat.with-caption { padding: 0; }
   .film, .cue { display: none; }
   .beat { position: relative; left: auto; top: auto; bottom: auto; transform: none; margin: 0 0 18px; }
   .copy { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) 5vh; }

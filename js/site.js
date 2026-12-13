@@ -1,7 +1,7 @@
 /* PH FERNANDES — motor de scrollytelling
  * Cada <section data-scene data-frames="pasta/"> é um filme controlado pela rolagem:
  *   - lê pasta/manifest.json  { desktop:{count,width,height,path,pad,ext,focus}, mobile:{...} }
- *   - quadro = floor(progresso * (total - 1)), desenhado num <canvas> (cover) via rAF
+ *   - quadro = min(total - 1, floor(progresso * total)), desenhado num <canvas> (cover) via rAF
  *   - textos .beat[data-in][data-out] entram por linhas com máscara e saem com fade,
  *     na MESMA timeline (scrub) do filme
  * Trocar os quadros de uma cena = trocar a pasta + manifest. O código não muda.
@@ -62,7 +62,7 @@
       const n = this.profile.count;
       this.frames = new Array(n); this.loaded = new Uint8Array(n);
       this.drawn = -1; this.dirty = true;
-      if (this.started) this.load();
+      if (this.started) { this.loadToken = null; this.load(); }   // girou a tela: troca o conjunto
     }
     url(i) {
       const p = this.profile;
@@ -77,11 +77,13 @@
       return out;
     }
     load() {
+      if (this.started && this.loadToken) return;
       this.started = true;
       this.ready.then(() => {
         const p = this.profile, list = this.order(p.count), token = {};
         this.loadToken = token;
-        let next = 0;
+        let next = 0, done = 0;
+        const finished = () => { if (++done === list.length && this.onDone) this.onDone(); };
         const pump = () => {
           if (this.loadToken !== token || next >= list.length) return;
           const i = list[next++], img = new Image();
@@ -90,9 +92,9 @@
             if (this.loadToken !== token) return;
             this.frames[i] = img; this.loaded[i] = 1;
             if (Math.abs(i - this.target) < 24 || this.drawn < 0) this.dirty = true;
-            pump();
+            finished(); pump();
           };
-          img.onerror = pump;
+          img.onerror = () => { finished(); pump(); };
           img.src = this.url(i);
         };
         for (let k = 0; k < 6; k++) pump();
@@ -109,7 +111,9 @@
     setProgress(p) {
       if (!this.profile) return;
       const n = this.profile.count;
-      const i = Math.min(n - 1, Math.max(0, Math.floor(p * (n - 1))));
+      // floor(progresso × total), limitado ao último: cada quadro (inclusive o último) ocupa o mesmo trecho de rolagem,
+      // então a cena termina exatamente no quadro que a próxima usa como primeiro
+      const i = Math.min(n - 1, Math.max(0, Math.floor(p * n)));
       if (i !== this.target) { this.target = i; this.dirty = true; }
     }
     resize() {
@@ -129,9 +133,8 @@
       const iw = img.naturalWidth, ih = img.naturalHeight;
       const s = Math.max(cw / iw, ch / ih), dw = iw * s, dh = ih * s;
       const [fx, fy] = this.profile.focus || [0.5, 0.5];
-      // object-fit: cover com ponto focal (mantém o rosto enquadrado)
-      const dx = Math.min(0, Math.max(cw - dw, cw / 2 - fx * dw));
-      const dy = Math.min(0, Math.max(ch - dh, ch / 2 - fy * dh));
+      // object-fit: cover + object-position (fx, fy): mesma regra do pôster, recorte idêntico
+      const dx = (cw - dw) * fx, dy = (ch - dh) * fy;
       this.ctx.drawImage(img, dx, dy, dw, dh);
       this.drawn = i; this.dirty = i !== this.target;
       if (!this.canvas.classList.contains('on')) this.canvas.classList.add('on');
@@ -159,23 +162,44 @@
         const at = parseFloat(tIn);
         tl.fromTo(lines, { yPercent: 115 }, { yPercent: 0, duration: AT.in, ease: 'power3.out', stagger: AT.stagger }, at);
       }
-      if (!isNaN(tOut)) tl.to(beat, { autoAlpha: 0, y: -18, duration: AT.out, ease: 'power1.in' }, tOut);
+      if (!isNaN(tOut)) {
+        // saída: as linhas sobem pela máscara com opacidade cheia e o fade só fecha no fim,
+        // então o texto nunca fica "meio apagado" e ilegível sobre a imagem
+        tl.to(lines, { yPercent: -110, duration: AT.out, ease: 'power2.in', stagger: AT.stagger * 0.5 }, tOut);
+        tl.to(beat, { autoAlpha: 0, duration: AT.out * 0.35, ease: 'none' }, tOut + AT.out * 0.75);
+      }
     });
     section.querySelectorAll('.cue[data-out]').forEach(el =>
       tl.to(el, { autoAlpha: 0, duration: 0.03 }, parseFloat(el.dataset.out)));
 
+    const chained = section.classList.contains('chain');
+    if (!chained) section.classList.add('live');
     ScrollTrigger.create({
       trigger: section, start: 'top top', end: 'bottom bottom',
       animation: tl, scrub: true,
+      // cena encadeada: assume a tela exatamente quando a anterior chega ao último quadro
+      onToggle: self => chained && section.classList.toggle('live', self.progress > 0 || self.isActive),
+      onLeaveBack: () => chained && section.classList.remove('live'),
+      onEnter: () => section.classList.add('live'),
       onUpdate: self => film && film.setProgress(self.progress),
-      onRefresh: self => film && film.setProgress(self.progress),
+      onRefresh: self => {
+        if (chained) section.classList.toggle('live', self.progress > 0);
+        if (film) film.setProgress(self.progress);
+      },
     });
 
     if (film) {
-      if (section.hasAttribute('data-preload')) film.load();
-      else new IntersectionObserver((es, io) => {
-        if (es.some(e => e.isIntersecting)) { film.load(); io.disconnect(); }
-      }, { rootMargin: '150% 0px' }).observe(section);
+      // 1ª cena: já. Demais: em fila (a anterior terminou de baixar) ou na hora,
+      // se a pessoa chegar perto antes disso (ex.: clique na nav)
+      const prev = films[films.length - 2];
+      if (section.hasAttribute('data-preload') || !prev) film.load();
+      else {
+        const prevDone = prev.onDone;
+        prev.onDone = () => { prevDone && prevDone(); film.load(); };
+        new IntersectionObserver((es, io) => {
+          if (es.some(e => e.isIntersecting)) { film.load(); io.disconnect(); }
+        }, { rootMargin: '50% 0px' }).observe(section);
+      }
     }
   });
 

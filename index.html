@@ -41,7 +41,7 @@
   <!-- ============ CENA 1 · HERO ============
        data-frames: pasta com manifest.json + quadros (troque só a pasta)
        data-preload: carrega já no início (apenas a 1ª cena) -->
-  <section class="scene" id="inicio" data-scene="hero" data-frames="frames/hero/" data-preload style="--track: 360vh">
+  <section class="scene" id="inicio" data-scene="hero" data-frames="frames/hero/" data-preload style="--track: 360vh; --focus-d: 50% 45%; --focus-m: 50% 36%">
     <div class="stage">
       <picture class="poster">
         <source media="(orientation: portrait)" srcset="frames/hero/mobile/0001.webp" width="720" height="1280">
@@ -72,17 +72,48 @@
     </div>
   </section>
 
-  <!-- CENA 2 · LYRA ONE      → <section class="scene" id="lyra"     data-scene="lyra"     data-frames="frames/lyra/"> -->
+  <!-- ============ CENA 2 · LYRA ONE ============
+       .chain: começa no último quadro da Cena 1 (monograma em luz) e assume a tela sem corte.
+       Telas do app PROVISÓRIAS — para trocar pelas reais: assets/src/lyra-telas/ + tools/gen_lyra.py -->
+  <section class="scene chain" id="lyra" data-scene="lyra" data-frames="frames/lyra/" style="--track: 420vh; --focus-d: 50% 50%; --focus-m: 50% 36%">
+    <div class="stage">
+      <picture class="poster">
+        <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/lyra/mobile/0044.webp" width="720" height="1280">
+        <source media="(prefers-reduced-motion: reduce)" srcset="frames/lyra/desktop/0063.webp" width="1600" height="900">
+        <source media="(orientation: portrait)" srcset="frames/lyra/mobile/0001.webp" width="720" height="1280">
+        <img src="frames/lyra/desktop/0001.webp" width="1600" height="900" loading="lazy" alt="Celular girando em um estúdio marinho com luz dourada; na tela, o aplicativo LYRA ONE Finance mostrando saldo, dívidas e relatórios">
+      </picture>
+      <canvas class="film" aria-hidden="true"></canvas>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="copy">
+        <div class="beat with-caption" data-in="0.15" data-out="0.86">
+          <p class="eyebrow"><span class="line"><span>Aplicativo · Finanças pessoais</span></span></p>
+          <h2 class="title"><span class="line"><span>Lyra <span class="gold">One</span></span></span></h2>
+        </div>
+        <div class="beat caption" data-in="0.30" data-out="0.50">
+          <p class="cap"><span class="line"><span><b>01</b>Saldo</span></span></p>
+        </div>
+        <div class="beat caption" data-in="0.55" data-out="0.69">
+          <p class="cap"><span class="line"><span><b>02</b>Dívidas</span></span></p>
+        </div>
+        <div class="beat caption" data-in="0.73" data-out="0.86">
+          <p class="cap"><span class="line"><span><b>03</b>Relatórios</span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CENA 3 · NEXUS         → <section class="scene" id="nexus"    data-scene="nexus"    data-frames="frames/nexus/"> -->
   <!-- CENA 4 · SERVIÇOS      → <section class="plain" id="servicos"> -->
   <!-- CENA 5 · QUEM CONSTRÓI → <section class="scene" id="sobre"    data-scene="sobre"    data-frames="frames/sobre/"> -->
   <!-- LOJA (futura)          → <section class="plain" id="loja">  o link "Loja" da nav aparece sozinho quando a seção existir -->
 
-  <!-- Fecho provisório da Etapa 1 (será substituído pela Cena 6 · Contato) -->
+  <!-- Fecho provisório (será substituído pela Cena 6 · Contato) -->
   <section class="plain endcap" id="contato">
     <img class="endcap-mono" src="assets/monograma-560.webp" alt="Monograma PH FERNANDES" width="280" height="278" loading="lazy">
-    <p class="eyebrow">Etapa 1 · prévia</p>
-    <p class="endcap-text">Próxima cena: <strong>LYRA ONE</strong></p>
+    <p class="eyebrow">Etapa 2 · prévia</p>
+    <p class="endcap-text">Próxima cena: <strong>NEXUS</strong></p>
     <a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a>
   </section>
 
