@@ -302,7 +302,8 @@
     const chained = section.classList.contains('chain');
     if (!chained) section.classList.add('live');
     ScrollTrigger.create({
-      trigger: section, start: 'top top', end: 'bottom bottom',
+      // data-start: cena não encadeada pode começar o filme enquanto o palco ainda entra (sem trecho vazio)
+      trigger: section, start: section.dataset.start || 'top top', end: 'bottom bottom',
       // só o trilho horizontal precisa remedir (largura muda); nas demais cenas isso desfaria o estado inicial das máscaras
       invalidateOnRefresh: !!section.querySelector('[data-h]'),
       // scrub suavizado: a timeline (texto + filme) persegue a rolagem com ~0,7 s de inércia
