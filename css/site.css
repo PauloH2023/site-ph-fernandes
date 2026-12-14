@@ -212,7 +212,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 .demo-desc { color: var(--mist); font-size: 15px; line-height: 1.5; }
 .demo-acoes { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
 .demo .pill-solid { height: 48px; padding: 0 24px; }
-.demo-abrir { font-size: 13px; letter-spacing: .08em; color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(244,239,228,.4); padding: 12px 0 2px; }
+.demo-abrir { font-size: 13px; letter-spacing: .08em; color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(244,239,228,.4); padding: 12px 0 2px; display: inline-flex; align-items: flex-end; min-height: 44px; }
 .h-scene .h-fade { position: absolute; inset: 0; background: var(--navy); pointer-events: none; }
 @media (orientation: portrait) {
   .h-track { gap: 5vw; }
@@ -288,10 +288,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 .endcap-text { font-family: var(--serif); font-size: clamp(22px, 3vw, 34px); margin-bottom: 18px; }
 .endcap-text strong { color: var(--gold); font-weight: 600; }
 
+/* Serviços sobe por cima da metade final do NEXUS (que termina em marinho):
+   sem a tela e meia vazia entre as cenas. Só no modo animado. */
+.js #servicos { margin-top: calc(-.5 * var(--vh)); }
+
 /* ---------- movimento reduzido: pôster estático, sem pin ---------- */
 @media (prefers-reduced-motion: reduce) {
   .scene { height: auto; }
-  .scene.chain { margin-top: 0; }
+  .scene.chain, .js #servicos { margin-top: 0; }
   .scene.chain > .stage { visibility: visible; }
   .stage { position: relative; }
   .beat.caption, .beat.with-caption, .beat.with-lead { padding: 0; }
@@ -304,7 +308,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 
 /* mesmo tratamento quando o JS liga o modo estático (Save-Data, rede lenta, falha de JS) */
 html.static .scene { height: auto; }
-html.static .scene.chain { margin-top: 0; }
+html.static .scene.chain, html.static #servicos { margin-top: 0; }
 html.static .scene.chain > .stage { visibility: visible; }
 html.static .stage { position: relative; }
 html.static .beat.caption, html.static .beat.with-caption, html.static .beat.with-lead { padding: 0; }
