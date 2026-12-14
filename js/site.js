@@ -15,6 +15,13 @@
   if (reduced) document.documentElement.classList.add('static');   // pôster por cena, sem pin
   const isPortrait = () => innerHeight > innerWidth;
 
+  // Vitrine: cada demo lê o link de data-demo. Vazio = "link em breve" e nada clicável além do WhatsApp.
+  document.querySelectorAll('.demo').forEach(card => {
+    const url = (card.dataset.demo || '').trim(), open = card.querySelector('.demo-abrir');
+    card.classList.toggle('has-link', !!url);
+    if (open) { if (url) open.href = url; else open.remove(); }
+  });
+
   // Links da nav só aparecem se a seção existir (Loja futura entra sem rebuild)
   document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
     if (!document.querySelector(a.getAttribute('href'))) a.hidden = true;
@@ -51,7 +58,7 @@
   //      o resto é liberado (bitmap.close()). Um quadro 960×1704 decodificado ocupa ~6,5 MB.
   // Imagem: o quadro atual é misturado com o próximo pela fração da rolagem (parece vídeo).
   const DEEP = '#050c17';
-  const canBitmap = 'createImageBitmap' in window;
+  let canBitmap = 'createImageBitmap' in window;   // vira false se o navegador recusar (cai para <img>)
   class FrameFilm {
     constructor(section) {
       this.section = section;
@@ -145,13 +152,15 @@
         if (set !== this.profileName) { bmp.close && bmp.close(); return; }
         this.bmps.set(i, bmp); this.dirty = true;
       };
-      if (canBitmap) createImageBitmap(blob).then(ok, () => this.decoding.delete(i));
-      else {
+      const viaImg = () => {
         const img = new Image(), u = URL.createObjectURL(blob);
         img.onload = () => { URL.revokeObjectURL(u); ok(img); };
         img.onerror = () => { URL.revokeObjectURL(u); this.decoding.delete(i); };
         img.src = u;
-      }
+      };
+      // sem ImageBitmap (ou se ele falhar) o filme continua, decodificando por <img>: nunca fica tela vazia
+      if (canBitmap) createImageBitmap(blob).then(ok, () => { canBitmap = false; viaImg(); });
+      else viaImg();
     }
     // mantém decodificada só a janela em volta do playhead; libera o resto
     keepWindow() {
@@ -189,14 +198,15 @@
       let s = Math.max(cw / iw, ch / ih);
       const sb = P.safe;
       if (sb) {
+        // o rosto (caixa safe) ocupa no máximo 84% da altura e 70% (deitado) / 88% (em pé) da largura: sempre há respiro
         const bw = (sb[2] - sb[0]) * iw, bh = (sb[3] - sb[1]) * ih;
-        s = Math.min(s, (cw * 0.96) / bw, (ch * 0.96) / bh);
+        s = Math.min(s, (cw * (cw > ch ? 0.70 : 0.88)) / bw, (ch * 0.84) / bh);
       }
       const dw = iw * s, dh = ih * s;
       let dx = (cw - dw) * fx, dy = (ch - dh) * fy;
       if (sb) {
-        const m = Math.min(cw, ch) * 0.02;
-        dx = Math.min(dx, cw - m - sb[2] * dw); dx = Math.max(dx, m - sb[0] * dw);
+        const m = Math.min(cw, ch) * 0.02, mr = cw * 0.08;   // respiro de 8% à direita do rosto
+        dx = Math.min(dx, cw - mr - sb[2] * dw); dx = Math.max(dx, m - sb[0] * dw);
         dy = Math.min(dy, ch - m - sb[3] * dh); dy = Math.max(dy, m - sb[1] * dh);
       }
       return (this.layout = { dx, dy, dw, dh, gap: dw < cw - 0.5 || dh < ch - 0.5 || dx > 0.5 || dy > 0.5 });
@@ -259,6 +269,12 @@
         tl.to(beat, { autoAlpha: 0, duration: AT.out * 0.35, ease: 'none' }, tOut + AT.out * 0.75);
       }
     });
+    // data-h="início,fim": trilho horizontal dirigido pela rolagem vertical (SKILL-31);
+    // a distância é medida a cada refresh (nunca px chumbado)
+    section.querySelectorAll('[data-h]').forEach(track => {
+      const [a, b] = track.dataset.h.split(',').map(parseFloat);
+      tl.fromTo(track, { x: 0 }, { x: () => Math.min(0, innerWidth - track.scrollWidth), duration: b - a, ease: 'none' }, a);
+    });
     // data-fade="início,fim": elemento que aparece por opacidade (véu de limpeza, monograma, brilho)
     section.querySelectorAll('[data-fade]').forEach(el => {
       const [a, b] = el.dataset.fade.split(',').map(parseFloat);
@@ -275,6 +291,8 @@
     if (!chained) section.classList.add('live');
     ScrollTrigger.create({
       trigger: section, start: 'top top', end: 'bottom bottom',
+      // só o trilho horizontal precisa remedir (largura muda); nas demais cenas isso desfaria o estado inicial das máscaras
+      invalidateOnRefresh: !!section.querySelector('[data-h]'),
       // scrub suavizado: a timeline (texto + filme) persegue a rolagem com ~0,7 s de inércia
       animation: tl, scrub: 0.7,
       // cena encadeada: assume a tela exatamente quando a anterior chega ao último quadro

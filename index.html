@@ -42,7 +42,7 @@
   <!-- ============ CENA 1 · HERO ============
        data-frames: pasta com manifest.json + quadros (troque só a pasta)
        data-preload: carrega já no início (apenas a 1ª cena) -->
-  <section class="scene" id="inicio" data-scene="hero" data-frames="frames/hero/" data-preload style="--track: 360vh; --focus-d: 50% 45%; --focus-m: 50% 36%">
+  <section class="scene" id="inicio" data-scene="hero" data-frames="frames/hero/" data-preload style="--track: 300vh; --focus-d: 50% 45%; --focus-m: 50% 36%">
     <div class="stage">
       <picture class="poster">
         <source media="(orientation: portrait)" srcset="frames/hero/mobile/0001.webp" width="960" height="1704">
@@ -76,13 +76,13 @@
   <!-- ============ CENA 2 · LYRA ONE ============
        .chain: começa no último quadro da Cena 1 (monograma em luz) e assume a tela sem corte.
        Telas do app PROVISÓRIAS — para trocar pelas reais: assets/src/lyra-telas/ + tools/gen_lyra.py -->
-  <section class="scene chain" id="lyra" data-scene="lyra" data-frames="frames/lyra/" style="--track: 420vh; --focus-d: 50% 50%; --focus-m: 50% 36%">
+  <section class="scene chain" id="lyra" data-scene="lyra" data-frames="frames/lyra/" style="--track: 340vh; --focus-d: 50% 50%; --focus-m: 50% 36%">
     <div class="stage">
       <picture class="poster">
         <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/lyra/mobile/0025.webp" width="960" height="1704">
         <source media="(prefers-reduced-motion: reduce)" srcset="frames/lyra/desktop/0046.webp" width="1600" height="900">
-        <source media="(orientation: portrait)" srcset="frames/lyra/mobile/0001.webp" width="960" height="1704">
-        <img src="frames/lyra/desktop/0001.webp" width="1600" height="900" loading="lazy" alt="Celular girando em um estúdio marinho com luz dourada; na tela, o aplicativo LYRA ONE Finance mostrando saldo, dívidas e relatórios">
+        <source media="(orientation: portrait)" srcset="frames/lyra/mobile/0025.webp" width="960" height="1704">
+        <img src="frames/lyra/desktop/0046.webp" width="1600" height="900" loading="lazy" alt="Celular girando em um estúdio marinho com luz dourada; na tela, o aplicativo LYRA ONE Finance mostrando saldo, dívidas e relatórios">
       </picture>
       <canvas class="film" aria-hidden="true"></canvas>
       <div class="scrim" aria-hidden="true"></div>
@@ -107,13 +107,13 @@
 
   <!-- ============ CENA 3 · NEXUS ============
        Começa no orbe que fecha a Cena 2; o globo gira na câmara; termina em marinho puro (= fundo da Cena 4) -->
-  <section class="scene chain" id="nexus" data-scene="nexus" data-frames="frames/nexus/" style="--track: 420vh; --focus-d: 50% 42%; --focus-m: 50% 45%">
+  <section class="scene chain" id="nexus" data-scene="nexus" data-frames="frames/nexus/" style="--track: 340vh; --focus-d: 50% 42%; --focus-m: 50% 45%">
     <div class="stage">
       <picture class="poster">
         <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/nexus/mobile/0039.webp" width="960" height="1704">
         <source media="(prefers-reduced-motion: reduce)" srcset="frames/nexus/desktop/0084.webp" width="1600" height="900">
-        <source media="(orientation: portrait)" srcset="frames/nexus/mobile/0001.webp" width="960" height="1704">
-        <img src="frames/nexus/desktop/0001.webp" width="1600" height="900" loading="lazy" alt="Globo terrestre holográfico em marinho e dourado girando sobre a plataforma da câmara do Nexus, com arcos de dados saindo de Natal">
+        <source media="(orientation: portrait)" srcset="frames/nexus/mobile/0028.webp" width="960" height="1704">
+        <img src="frames/nexus/desktop/0059.webp" width="1600" height="900" loading="lazy" alt="Globo terrestre holográfico em marinho e dourado girando sobre a plataforma da câmara do Nexus, com arcos de dados saindo de Natal">
       </picture>
       <canvas class="film" aria-hidden="true"></canvas>
       <div class="scrim" data-out="0.84" aria-hidden="true"></div>
@@ -135,41 +135,111 @@
   </section>
 
   <!-- ============ CENA 4 · SERVIÇOS ============
-       Marinho limpo, tipografia editorial, sem filme. Assume a tela no marinho em que o NEXUS termina
-       e termina em marinho puro (ponto de partida da Cena 5). -->
-  <section class="scene chain typo" id="servicos" data-scene="servicos" style="--track: 340vh">
+       Marinho limpo, sem filme. Trilho horizontal dirigido pela rolagem (SKILL-31): pacotes com preço,
+       manutenção e o case SAPATOSA. Assume a tela no marinho do NEXUS e termina em marinho puro. -->
+  <section class="scene chain typo h-scene" id="servicos" data-scene="servicos" style="--track: 340vh">
     <div class="stage">
-      <div class="services">
-        <p class="eyebrow item" data-in="0.03" data-out="0.88"><span class="line"><span>Serviços · o que eu construo</span></span></p>
-        <ol class="svc-list">
-          <li class="item" data-in="0.07" data-dim="0.23" data-relight="0.70" data-out="0.88">
-            <p class="svc"><span class="line n"><span>01</span></span><span class="line"><span>Landing pages</span></span></p>
-          </li>
-          <li class="item" data-in="0.23" data-dim="0.39" data-relight="0.70" data-out="0.88">
-            <p class="svc"><span class="line n"><span>02</span></span><span class="line"><span>Sites institucionais e premium</span></span></p>
-          </li>
-          <li class="item" data-in="0.39" data-dim="0.55" data-relight="0.70" data-out="0.88">
-            <p class="svc"><span class="line n"><span>03</span></span><span class="line"><span>Aplicativos web sob medida</span></span></p>
-          </li>
-          <li class="item" data-in="0.55" data-out="0.88">
-            <p class="svc"><span class="line n"><span>04</span></span><span class="line"><span>Manutenção</span></span></p>
-          </li>
-        </ol>
-        <p class="case item" data-in="0.74" data-out="0.90"><span class="line"><span><span class="tag">Case</span>&nbsp;&nbsp;<strong>SAPATOSA</strong> — aplicativo sob medida para cliente, em produção</span></span></p>
+      <div class="h-wrap">
+        <div class="h-track" data-h="0.10,0.86">
+          <div class="h-intro">
+            <p class="eyebrow item" data-in="0.02" data-out="0.90"><span class="line"><span>Serviços · o que eu construo</span></span></p>
+            <h2 class="title item" data-in="0.04" data-out="0.90"><span class="line"><span>Do site</span></span><span class="line"><span class="gold">ao app</span></span></h2>
+            <p class="lead item" data-in="0.07" data-out="0.90"><span class="line"><span>Landing pages, sites institucionais e</span></span><span class="line"><span>premium, aplicativos web sob medida</span></span><span class="line"><span>e manutenção. Fale direto com quem constrói.</span></span></p>
+          </div>
+          <article class="pkg" data-fade="0.05,0.12">
+            <p class="selo">Pacote 01</p>
+            <h3 class="pkg-nome">Landing page</h3>
+            <p class="pkg-preco"><span>a partir de</span> R$ 790</p>
+            <p class="demo-desc">Uma página única e rápida que apresenta a sua oferta e leva o cliente direto para o seu WhatsApp.</p>
+            <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20landing%20page." target="_blank" rel="noopener">Quero este</a></div>
+          </article>
+          <article class="pkg" data-fade="0.05,0.12">
+            <p class="selo">Pacote 02</p>
+            <h3 class="pkg-nome">Site institucional</h3>
+            <p class="pkg-preco"><span>a partir de</span> R$ 1.900</p>
+            <p class="demo-desc">O endereço do seu negócio na internet: serviços, sobre, localização e contato, com o seu domínio.</p>
+            <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20institucional." target="_blank" rel="noopener">Quero este</a></div>
+          </article>
+          <article class="pkg" data-fade="0.05,0.12">
+            <p class="selo">Pacote 03</p>
+            <h3 class="pkg-nome">Site premium</h3>
+            <p class="pkg-preco"><span>a partir de</span> R$ 3.900</p>
+            <p class="demo-desc">Direção de arte, fotografia e animação cinematográfica sob medida — no padrão deste site.</p>
+            <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20premium." target="_blank" rel="noopener">Quero este</a></div>
+          </article>
+          <article class="pkg" data-fade="0.05,0.12">
+            <p class="selo">Pacote 04</p>
+            <h3 class="pkg-nome">Aplicativo web sob medida</h3>
+            <p class="pkg-preco"><span>a partir de</span> R$ 4.900</p>
+            <p class="demo-desc">Um sistema feito para o processo do seu negócio, com login, painel e dados organizados.</p>
+            <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20aplicativo%20web%20sob%20medida." target="_blank" rel="noopener">Quero este</a></div>
+          </article>
+          <article class="pkg" data-fade="0.05,0.12">
+            <p class="selo">Contínuo</p>
+            <h3 class="pkg-nome">Manutenção</h3>
+            <p class="pkg-preco">sob consulta</p>
+            <p class="demo-desc">Ajustes, atualizações e suporte para manter o seu site ou aplicativo no ar e em dia.</p>
+            <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20falar%20sobre%20manuten%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero este</a></div>
+          </article>
+          <article class="pkg case-card" data-fade="0.05,0.12">
+            <img src="assets/sapatosa-case.webp" alt="Boutique de calçados com o celular sobre o balcão — case SAPATOSA" width="960" height="540" loading="lazy">
+            <p class="selo">Case · em produção</p>
+            <h3 class="pkg-nome">SAPATOSA</h3>
+            <p class="demo-desc">Aplicativo sob medida para cliente, em produção.</p>
+          </article>
+        </div>
       </div>
+      <div class="h-fade" data-fade="0.88,0.97" aria-hidden="true"></div>
+    </div>
+  </section>
+
+
+  <!-- ============ VITRINE · demonstrações (entre Serviços e Sobre) ============
+       Pista horizontal dirigida pela rolagem (SKILL-31). Nasce e termina no marinho: emendas intactas.
+       LINKS: preencha data-demo="https://..." em cada <article class="demo">. Vazio = "link em breve", sem link. -->
+  <section class="scene chain typo vitrine h-scene" id="vitrine" data-scene="vitrine" style="--track: 260vh">
+    <div class="stage">
+      <div class="h-wrap">
+        <div class="h-track" data-h="0.10,0.84">
+          <div class="h-intro">
+            <p class="eyebrow item" data-in="0.03" data-out="0.90"><span class="line"><span>Vitrine · demonstrações</span></span></p>
+            <h2 class="title item" data-in="0.05" data-out="0.90"><span class="line"><span>Toque</span></span><span class="line"><span class="gold">e teste</span></span></h2>
+            <p class="lead item" data-in="0.08" data-out="0.90"><span class="line"><span>Sites de demonstração prontos para</span></span><span class="line"><span>abrir no celular. Seu negócio pode ter</span></span><span class="line"><span>um assim — <strong class="preco">a partir de R$ 790</strong>.</span></span></p>
+          </div>
+          <article class="demo" data-demo="" data-fade="0.05,0.12">
+            <p class="selo"><span class="on">Demonstração — toque e teste</span><span class="off">Demonstração — link em breve</span></p>
+            <h3 class="demo-nome">Barbearia</h3>
+            <p class="demo-desc">Agenda, serviços e preços para barbearias.</p>
+            <div class="demo-acoes">
+              <a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Barbearia%20no%20seu%20site%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um assim</a>
+              <a class="demo-abrir" href="#" target="_blank" rel="noopener">Abrir demonstração ↗</a>
+            </div>
+          </article>
+          <article class="demo" data-demo="" data-fade="0.05,0.12">
+            <p class="selo"><span class="on">Demonstração — toque e teste</span><span class="off">Demonstração — link em breve</span></p>
+            <h3 class="demo-nome">Pet Shop</h3>
+            <p class="demo-desc">Banho, tosa e produtos para pet shops.</p>
+            <div class="demo-acoes">
+              <a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um assim</a>
+              <a class="demo-abrir" href="#" target="_blank" rel="noopener">Abrir demonstração ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="h-fade" data-fade="0.88,0.97" aria-hidden="true"></div>
     </div>
   </section>
 
   <!-- ============ CENA 5 · QUEM CONSTRÓI ============
        Nasce do marinho da Cena 4: contorno de luz -> retrato real do PH sorrindo -> volta à sombra
        e o monograma se forma (gancho da Cena 6). -->
-  <section class="scene chain" id="sobre" data-scene="sobre" data-frames="frames/sobre/" style="--track: 360vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
+  <section class="scene chain" id="sobre" data-scene="sobre" data-frames="frames/sobre/" style="--track: 300vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
     <div class="stage">
       <picture class="poster">
         <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/sobre/mobile/0035.webp" width="960" height="1704">
         <source media="(prefers-reduced-motion: reduce)" srcset="frames/sobre/desktop/0060.webp" width="1600" height="900">
-        <source media="(orientation: portrait)" srcset="frames/sobre/mobile/0001.webp" width="960" height="1704">
-        <img src="frames/sobre/desktop/0001.webp" width="1600" height="900" loading="lazy" alt="Paulo Henrique Fernandes sorrindo, de camiseta vinho, em retrato com luz dourada sobre fundo marinho">
+        <source media="(orientation: portrait)" srcset="frames/sobre/mobile/0035.webp" width="960" height="1704">
+        <img src="frames/sobre/desktop/0060.webp" width="1600" height="900" loading="lazy" alt="Paulo Henrique Fernandes sorrindo, de camiseta vinho, em retrato com luz dourada sobre fundo marinho">
       </picture>
       <canvas class="film" aria-hidden="true"></canvas>
       <div class="scrim" data-in="0.04" data-out="0.80" aria-hidden="true"></div>
@@ -192,7 +262,7 @@
   <!-- ============ CENA 6 · CONTATO ============
        Abre no último quadro da Cena 5 (frames/contato/manifest.json aponta para frames/sobre/, sem duplicar arquivos):
        um véu marinho limpa o fundo e o monograma grande assume; depois entra o botão "Falar comigo". -->
-  <section class="scene chain typo contact" id="contato" data-scene="contato" data-frames="frames/contato/" style="--track: 220vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
+  <section class="scene chain typo contact" id="contato" data-scene="contato" data-frames="frames/contato/" style="--track: 150vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
     <div class="stage">
       <canvas class="film" aria-hidden="true"></canvas>
       <div class="veil" data-fade="0.03,0.22" aria-hidden="true"></div>
@@ -215,6 +285,18 @@
 
 
 </main>
+
+<footer class="site-foot">
+  <img src="assets/monograma-128.webp" alt="" width="44" height="44" loading="lazy">
+  <p class="sf-nome">PH FERNANDES</p>
+  <p class="sf-linha">Desenvolvedor de Produtos com IA · Natal/RN · todo o Brasil</p>
+  <nav class="sf-links" aria-label="Contato">
+    <a href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://instagram.com/phfernandes.dev.br" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://github.com/PauloH2023" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <p class="sf-copy">© 2026 PH FERNANDES</p>
+</footer>
 
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>

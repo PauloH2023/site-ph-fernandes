@@ -192,6 +192,44 @@ a { color: inherit; }
   .case { margin-top: 26px; font-size: 13.5px; gap: 10px; }
 }
 
+/* ---------- VITRINE: trilho horizontal de demonstrações ---------- */
+.h-scene .h-wrap { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; }
+.h-track { display: flex; align-items: center; gap: 3vw; padding: calc(env(safe-area-inset-top) + 80px) var(--pad) 6vh; will-change: transform; }
+.h-intro { flex: none; width: min(34vw, 520px); }
+.h-intro .lead { max-width: none; margin-top: 2.2vw; }
+.h-intro .lead .line > span { white-space: normal; }
+.preco { color: var(--gold); font-weight: 700; white-space: nowrap; }
+.demo, .pkg {
+  flex: none; width: min(30vw, 440px); min-height: min(58vh, 520px);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 14px;
+  padding: 34px 30px; border: 1px solid rgba(201, 162, 39, .45); border-radius: 20px;
+  background: linear-gradient(160deg, rgba(201, 162, 39, .07), rgba(10, 22, 40, 0) 55%), var(--navy);
+}
+.selo { font-size: 10.5px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: auto; }
+.selo .on { display: none; } .demo.has-link .selo .on { display: inline; } .demo.has-link .selo .off { display: none; }
+.demo-nome { font-family: var(--serif); font-weight: 600; text-transform: uppercase; font-size: clamp(30px, 3vw, 52px); line-height: 1; }
+.demo-desc { color: var(--mist); font-size: 15px; line-height: 1.5; }
+.demo-acoes { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
+.demo .pill-solid { height: 48px; padding: 0 24px; }
+.demo-abrir { font-size: 13px; letter-spacing: .08em; color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(244,239,228,.4); padding: 12px 0 2px; }
+.h-scene .h-fade { position: absolute; inset: 0; background: var(--navy); pointer-events: none; }
+@media (orientation: portrait) {
+  .h-track { gap: 5vw; }
+  .h-intro { width: 84vw; }
+  .h-intro .lead { margin-top: 18px; }
+  .demo, .pkg { width: 78vw; min-height: 56vh; padding: 28px 24px; }
+}
+
+/* Serviços: pacotes e case */
+.pkg { min-height: min(56vh, 500px); }
+.pkg-nome { font-family: var(--serif); font-weight: 600; text-transform: uppercase; font-size: clamp(26px, 2.3vw, 40px); line-height: 1.02; }
+.pkg-preco { font-family: var(--serif); font-size: clamp(26px, 2.2vw, 36px); color: var(--gold); line-height: 1.1; }
+.pkg-preco span { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mist); }
+.case-card { padding: 0 0 30px; overflow: hidden; justify-content: flex-start; }
+.case-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 18px; }
+.case-card .selo, .case-card .pkg-nome, .case-card .demo-desc { padding: 0 30px; margin-bottom: 0; }
+@media (orientation: portrait) { .case-card .selo, .case-card .pkg-nome, .case-card .demo-desc { padding: 0 24px; } }
+
 /* ---------- CENA 6 · CONTATO: marinho limpo, monograma grande, um botão ---------- */
 .contact .veil { position: absolute; inset: 0; background: var(--navy); }
 .contact-wrap {
@@ -249,3 +287,23 @@ html.static .copy { display: flex; flex-direction: column; justify-content: flex
 @media (orientation: landscape) { html.static .copy { justify-content: center; } }
 html.static .contact .film { display: none; }
 @media (prefers-reduced-motion: reduce) { .contact .film { display: none; } }
+/* vitrine sem animação: trilho vira lista vertical */
+html.static .h-track, html.static .h-scene .h-wrap { position: relative; flex-direction: column; align-items: stretch; transform: none !important; }
+html.static .h-intro, html.static .demo, html.static .pkg { width: auto; }
+html.static .h-scene .h-fade { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .h-track, .h-scene .h-wrap { position: relative; flex-direction: column; align-items: stretch; transform: none !important; }
+  .h-intro, .demo { width: auto; } .h-scene .h-fade { display: none; }
+}
+
+/* ---------- rodapé final (fecha a página: sem marinho vazio) ---------- */
+.site-foot {
+  position: relative; z-index: 2; background: var(--navy); text-align: center;
+  padding: 7vh var(--pad) calc(env(safe-area-inset-bottom) + 6vh); border-top: 1px solid rgba(201, 162, 39, .18);
+}
+.site-foot img { margin: 0 auto 14px; width: 44px; height: 44px; }
+.sf-nome { font-family: var(--serif); font-weight: 600; letter-spacing: .22em; font-size: 18px; }
+.sf-linha { margin-top: 8px; color: var(--mist); font-size: 13px; }
+.sf-links { margin-top: 22px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.sf-links a { color: var(--gold-hi); text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 12px 4px; }
+.sf-copy { margin-top: 18px; color: #64748f; font-size: 11px; letter-spacing: .18em; }
