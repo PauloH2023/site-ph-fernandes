@@ -25,4 +25,34 @@ Nada vai para a `main` nem para o domínio oficial sem o "pode publicar" do PH.
 
 ## Itens da inspeção (preview anq4tk0ea) — situação
 
-Preenchido ao final da rodada de correções (ver seção "Rodada de correções" abaixo).
+| # | Item | Situação |
+|---|---|---|
+| 1 | Cena 1: retrato cortado à direita / close extremo | Corrigido no motor: caixa do rosto ≤ 84% da altura e ≤ 70% (deitado) / 88% (em pé) da largura, 8% de respiro à direita. Testado em 6 proporções. |
+| 2 | Cena 2: celulares não aparecem | Não reproduzido num Chrome real (aparecem com roda e com salto). Sintoma bate com canvas que não desenha → alternativa `<img>` se `createImageBitmap` falhar + pôsteres com conteúdo. **Se persistir: informar o navegador usado na inspeção.** |
+| 3 | Cena 3: globo estourado | Corrigido (re-render): menos bloom/halo, corpo escuro, luz lateral. |
+| 4 | Cena 4: pacotes, preços, WhatsApp, case com imagem | Feito (ver G1–G3). |
+| 5 | Sobre/final: foto e bio não aparecem; rodapé; transições | Foto/bio: mesmo diagnóstico do item 2. Rodapé + CTA final feitos; pistas encurtadas (hero 300vh, LYRA 340, NEXUS 340, Sobre 300, Contato 150). |
+
+## QA mobile 390px (página inteira, 36 capturas do topo ao rodapé, Chrome com GPU)
+
+- Sem erros de JS, sem requisições falhas, sem estouro horizontal, sem texto cortado em repouso.
+- Corrigido na hora: alvo de toque do monograma da nav (40px → 44px); instante vazio no início dos Serviços.
+- Restam (aceitos, por desenho): 3 capturas "quase só marinho" exatamente nas emendas (início de Serviços, Vitrine e Sobre — nascem do marinho da cena anterior; a captura seguinte, ~340px depois, já tem conteúdo); no 1º instante da página o pôster aparece antes do canvas (imagem idêntica).
+- Pendente de verdade: **QA no iPhone real do PH** (SKILL-25: 3 passagens completas sem recarregar a aba, rede 4G, Reduce Motion ligado).
+
+## Portão de qualidade — auditoria estilo Unslop + gates do Hallmark
+
+Ferramentas lidas (não instaladas — a instalação aguarda o "pode" do PH): lista de sinais do Unslop
+(Damir Sokolovsky, CC BY 4.0) e gates/tells do Hallmark (Nutlope, MIT).
+
+Corrigidos (alto impacto visual):
+- Rótulos em CAIXA ALTA com tracking largo em todas as cenas (eyebrows, selos, legendas, botões, rodapé) → caixa normal, tracking leve.
+- Uma palavra dourada no meio de cada título (PRODUTOS, ONE, CONSTRÓI, AO APP, E TESTE) → títulos numa cor só; dourado só em botão, preço e selo. Reversível: classe `.gold` em `css/site.css`.
+- Foco visível ausente (gate "Floor" do Hallmark) → anel dourado em links e botões.
+
+Mantidos de propósito (conflitam com o briefing do PH — decisão dele):
+- Brilhos dourados (monograma em luz, orbe, contorno do retrato) — o briefing pede "luz dourada".
+- Holograma/globo para produto de IA (NEXUS) — pedido explícito no briefing.
+- Títulos gigantes em caixa alta, peso 700 (Fraunces) — "títulos gigantes em caixa-alta" no briefing.
+- Botões em pílula — "botão pill" no briefing.
+- Rótulo acima de vários títulos (tell do Hallmark) — mantido onde informa algo (ex.: "Assistente pessoal com IA · Em desenvolvimento"); agora em caixa normal.
