@@ -91,7 +91,9 @@
     url(i) {
       const p = this.profile;
       // ?v= versão do manifest: quadros regerados nunca se misturam com os do cache antigo
-      return this.base + p.path + String(i + 1).padStart(p.pad, '0') + '.' + p.ext + (p.version ? '?v=' + p.version : '');
+      // first: deslocamento do índice — permite uma cena reaproveitar quadros de outra pasta
+      // (ex.: o Contato abre no último quadro da Cena 5, lido de frames/sobre/)
+      return this.base + p.path + String((p.first || 0) + i + 1).padStart(p.pad, '0') + '.' + p.ext + (p.version ? '?v=' + p.version : '');
     }
     // ordem "grosso → fino": a rolagem já funciona com poucos quadros e vai refinando
     order(n) {
@@ -256,6 +258,11 @@
         tl.to(lines, { yPercent: -110, duration: AT.out, ease: 'power2.in', stagger: AT.stagger * 0.5 }, tOut);
         tl.to(beat, { autoAlpha: 0, duration: AT.out * 0.35, ease: 'none' }, tOut + AT.out * 0.75);
       }
+    });
+    // data-fade="início,fim": elemento que aparece por opacidade (véu de limpeza, monograma, brilho)
+    section.querySelectorAll('[data-fade]').forEach(el => {
+      const [a, b] = el.dataset.fade.split(',').map(parseFloat);
+      tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: b - a, ease: 'power1.inOut' }, a);
     });
     // véu que só entra depois da emenda (cena que nasce do marinho liso da anterior)
     section.querySelectorAll('.scrim[data-in]').forEach(el =>

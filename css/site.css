@@ -192,6 +192,24 @@ a { color: inherit; }
   .case { margin-top: 26px; font-size: 13.5px; gap: 10px; }
 }
 
+/* ---------- CENA 6 · CONTATO: marinho limpo, monograma grande, um botão ---------- */
+.contact .veil { position: absolute; inset: 0; background: var(--navy); }
+.contact-wrap {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: calc(env(safe-area-inset-top) + 80px) var(--pad) calc(env(safe-area-inset-bottom) + 6vh);
+}
+.mono-big { position: relative; width: min(38vh, 62vw); aspect-ratio: 776 / 770; margin-bottom: 4.5vh; }
+.mono-big img { position: absolute; display: block; }
+.mono-line { inset: 0; width: 100%; height: 100%; }
+.mono-glow { left: -15.46%; top: -15.58%; width: 130.93%; height: 131.17%; max-width: none; opacity: .55; }
+.contact .eyebrow { margin-bottom: 10px; }
+.wordmark { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.4vw, 36px); letter-spacing: .22em; margin-bottom: 4vh; }
+.contact .cta .line { padding: 6px 8px; margin: -6px -8px; }   /* máscara com folga: a pill entra sem ter a borda cortada */
+.foot { margin-top: 3.2vh; font-size: 12px; letter-spacing: .14em; color: var(--mist); }
+
+/* Loja futura: estilo-base pronto (seção plana marinho, sem cards até existir conteúdo) */
+.shop { min-height: var(--vh); padding: 120px var(--pad); background: var(--navy); }
+
 /* ---------- seções planas (marinho limpo) ---------- */
 .plain { background: var(--navy); }
 .endcap {
@@ -229,3 +247,5 @@ html.static .film, html.static .cue { display: none; }
 html.static .beat { position: relative; left: auto; top: auto; bottom: auto; transform: none; margin: 0 0 18px; }
 html.static .copy { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) 5vh; }
 @media (orientation: landscape) { html.static .copy { justify-content: center; } }
+html.static .contact .film { display: none; }
+@media (prefers-reduced-motion: reduce) { .contact .film { display: none; } }

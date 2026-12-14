@@ -162,7 +162,7 @@
 
   <!-- ============ CENA 5 · QUEM CONSTRÓI ============
        Nasce do marinho da Cena 4: contorno de luz -> retrato real do PH sorrindo -> volta à sombra
-       e o monograma se forma (gancho da Cena 6). Por ora é a última cena: o monograma fica na tela até o fim. -->
+       e o monograma se forma (gancho da Cena 6). -->
   <section class="scene chain" id="sobre" data-scene="sobre" data-frames="frames/sobre/" style="--track: 360vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
     <div class="stage">
       <picture class="poster">
@@ -189,7 +189,29 @@
     </div>
   </section>
 
-  <!-- LOJA (futura)          → <section class="plain" id="loja">  o link "Loja" da nav aparece sozinho quando a seção existir -->
+  <!-- ============ CENA 6 · CONTATO ============
+       Abre no último quadro da Cena 5 (frames/contato/manifest.json aponta para frames/sobre/, sem duplicar arquivos):
+       um véu marinho limpa o fundo e o monograma grande assume; depois entra o botão "Falar comigo". -->
+  <section class="scene chain typo contact" id="contato" data-scene="contato" data-frames="frames/contato/" style="--track: 220vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
+    <div class="stage">
+      <canvas class="film" aria-hidden="true"></canvas>
+      <div class="veil" data-fade="0.03,0.22" aria-hidden="true"></div>
+      <div class="contact-wrap">
+        <div class="mono-big" data-fade="0.06,0.24">
+          <img class="mono-glow" src="assets/monograma-brilho.webp" alt="" width="1016" height="1010" loading="lazy">
+          <img class="mono-line" src="assets/monograma-776.webp" alt="Monograma PH FERNANDES" width="776" height="770" loading="lazy">
+        </div>
+        <p class="eyebrow item" data-in="0.24"><span class="line"><span>Contato</span></span></p>
+        <p class="wordmark item" data-in="0.27"><span class="line"><span>PH FERNANDES</span></span></p>
+        <p class="item cta" data-in="0.32"><span class="line"><span><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a></span></span></p>
+        <p class="foot item" data-in="0.36"><span class="line"><span>Desenvolvedor de Produtos com IA · Natal/RN</span></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOJA (futura) — estrutura pronta, nada a reconstruir:
+       1) acrescente aqui <section class="plain shop" id="loja"> … </section> (estilo .shop já existe em css/site.css);
+       2) o link "Loja" da nav aparece sozinho quando #loja existir (js/site.js esconde links sem destino). -->
 
 
 </main>
