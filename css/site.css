@@ -26,6 +26,7 @@ body {
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; border-radius: 999px; }
 
 /* ---------- NAV: fixa, transparente, mínima ---------- */
 .nav {
@@ -35,7 +36,7 @@ a { color: inherit; }
   pointer-events: none;
 }
 .nav > * { pointer-events: auto; }
-.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; min-width: 44px; }
 .nav-brand img { width: 40px; height: 40px; }
 .nav-brand span { font-size: 12px; font-weight: 600; letter-spacing: .32em; color: var(--cream); }
 .nav-links { display: flex; gap: 30px; margin-left: auto; }
@@ -50,19 +51,19 @@ a { color: inherit; }
   display: inline-flex; align-items: center; justify-content: center;
   height: 40px; padding: 0 22px; border-radius: 999px;
   border: 1px solid var(--gold); color: var(--gold-hi);
-  font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  font-size: 15px; font-weight: 600; letter-spacing: .01em;
   text-decoration: none; white-space: nowrap;
   background: rgba(10, 22, 40, .25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   transition: background .3s, color .3s;
 }
 .pill:hover, .pill-solid { background: var(--gold); color: var(--navy); }
-.pill-solid { height: 52px; padding: 0 34px; font-size: 13px; }
+.pill-solid { height: 52px; padding: 0 34px; font-size: 16px; }
 .pill-solid:hover { background: var(--gold-hi); }
 
 @media (max-width: 900px) {
   .nav-links { display: none; }
   .nav-brand span { display: none; }
-  .nav .pill { margin-left: auto; height: 36px; padding: 0 18px; font-size: 11px; }
+  .nav .pill { margin-left: auto; height: 44px; padding: 0 20px; font-size: 14px; }
 }
 
 /* ---------- CENA: pista de rolagem + palco fixo (sticky) ---------- */
@@ -105,15 +106,15 @@ a { color: inherit; }
 .line > span { display: inline-block; will-change: transform; }
 
 .eyebrow {
-  font-size: 11.5px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 22px;
+  font-size: 15px; font-weight: 500; letter-spacing: .01em;
+  color: var(--gold); margin-bottom: 18px;
 }
 .title {
   font-family: var(--serif); font-weight: 700; text-transform: uppercase;
   font-size: clamp(44px, 6.6vw, 132px); line-height: .92; letter-spacing: -.012em;
   font-variation-settings: 'opsz' 144;
 }
-.gold { color: var(--gold); }
+.gold { color: inherit; }   /* auditoria: títulos numa cor só (classe mantida; volta a ser dourado se o PH preferir) */
 .lead { font-size: clamp(16px, 1.35vw, 22px); line-height: 1.5; font-weight: 400; color: var(--cream); max-width: 25vw; }
 /* legenda curta abaixo do título (Cena 2: 01 Saldo / 02 Dívidas / 03 Relatórios) */
 .beat.caption { top: calc(50% + 4.6vw); bottom: auto; display: block; }
@@ -124,8 +125,8 @@ a { color: inherit; }
 #sobre .beat.with-lead { padding-bottom: 4vw; }
 .beat.caption .lead { margin-top: 1.4vw; max-width: 40vw; }
 .lead .line > span { white-space: nowrap; }
-.cap { font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--cream); }
-.cap b { color: var(--gold); font-weight: 700; margin-right: 14px; }
+.cap { font-size: 15px; font-weight: 500; letter-spacing: .01em; color: var(--cream); }
+.cap b { color: var(--gold); font-weight: 600; margin-right: 12px; font-variant-numeric: tabular-nums; }
 .eyebrow .line > span { white-space: nowrap; }
 
 .cue {
@@ -144,7 +145,7 @@ a { color: inherit; }
     max-width: calc(100vw - 2 * var(--pad));
   }
   .title { font-size: min(14.5vw, 7.6vh); }
-  .eyebrow { font-size: 9.5px; letter-spacing: .18em; margin-bottom: 12px; }
+  .eyebrow { font-size: 13.5px; letter-spacing: .01em; margin-bottom: 10px; }
   .lead { font-size: 17px; max-width: none; }
   .cue { display: none; }
   .beat.caption { top: auto; bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
@@ -205,7 +206,7 @@ a { color: inherit; }
   padding: 34px 30px; border: 1px solid rgba(201, 162, 39, .45); border-radius: 20px;
   background: linear-gradient(160deg, rgba(201, 162, 39, .07), rgba(10, 22, 40, 0) 55%), var(--navy);
 }
-.selo { font-size: 10.5px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: auto; }
+.selo { font-size: 13.5px; font-weight: 600; letter-spacing: .01em; color: var(--gold); margin-bottom: auto; }
 .selo .on { display: none; } .demo.has-link .selo .on { display: inline; } .demo.has-link .selo .off { display: none; }
 .demo-nome { font-family: var(--serif); font-weight: 600; text-transform: uppercase; font-size: clamp(30px, 3vw, 52px); line-height: 1; }
 .demo-desc { color: var(--mist); font-size: 15px; line-height: 1.5; }
@@ -224,7 +225,7 @@ a { color: inherit; }
 .pkg { min-height: min(56vh, 500px); }
 .pkg-nome { font-family: var(--serif); font-weight: 600; text-transform: uppercase; font-size: clamp(26px, 2.3vw, 40px); line-height: 1.02; }
 .pkg-preco { font-family: var(--serif); font-size: clamp(26px, 2.2vw, 36px); color: var(--gold); line-height: 1.1; }
-.pkg-preco span { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mist); }
+.pkg-preco span { display: block; font-family: var(--sans); font-size: 13px; letter-spacing: .01em; color: var(--mist); }
 .case-card { padding: 0 0 30px; overflow: hidden; justify-content: flex-start; }
 .case-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 18px; }
 .case-card .selo, .case-card .pkg-nome, .case-card .demo-desc { padding: 0 30px; margin-bottom: 0; }
@@ -243,7 +244,7 @@ a { color: inherit; }
 .contact .eyebrow { margin-bottom: 10px; }
 .wordmark { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.4vw, 36px); letter-spacing: .22em; margin-bottom: 4vh; }
 .contact .cta .line { padding: 6px 8px; margin: -6px -8px; }   /* máscara com folga: a pill entra sem ter a borda cortada */
-.foot { margin-top: 3.2vh; font-size: 12px; letter-spacing: .14em; color: var(--mist); }
+.foot { margin-top: 3.2vh; font-size: 14px; letter-spacing: .01em; color: var(--mist); }
 
 /* Loja futura: estilo-base pronto (seção plana marinho, sem cards até existir conteúdo) */
 .shop { min-height: var(--vh); padding: 120px var(--pad); background: var(--navy); }
@@ -305,5 +306,5 @@ html.static .h-scene .h-fade { display: none; }
 .sf-nome { font-family: var(--serif); font-weight: 600; letter-spacing: .22em; font-size: 18px; }
 .sf-linha { margin-top: 8px; color: var(--mist); font-size: 13px; }
 .sf-links { margin-top: 22px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
-.sf-links a { color: var(--gold-hi); text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 12px 4px; }
-.sf-copy { margin-top: 18px; color: #64748f; font-size: 11px; letter-spacing: .18em; }
+.sf-links a { color: var(--gold-hi); text-decoration: none; font-size: 15px; letter-spacing: .01em; padding: 12px 4px; }
+.sf-copy { margin-top: 18px; color: #8fa1ba; font-size: 13px; letter-spacing: .02em; }
