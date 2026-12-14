@@ -7,8 +7,8 @@ Nada vai para a `main` nem para o domínio oficial sem o "pode publicar" do PH.
 
 | # | Item | O que falta | Onde mexer |
 |---|---|---|---|
-| B1 | Vitrine — links das demos Barbearia e Pet Shop | Nenhuma demo publicada foi encontrada (Vercel: só site, sapatosa, lyra-finance; GitHub: só site, biblioteca, Primavera-estoque; Lovable: LYRA, Jarvis, MEI na Mão). Os cartões mostram "Demonstração — link em breve" e só o botão "Quero um assim" (WhatsApp) funciona. | `index.html`, atributo `data-demo="https://..."` de cada `<article class="demo">`. Com a URL preenchida, o selo vira "toque e teste" e aparece "Abrir demonstração ↗". |
-| B2 | Tarefas 1 e 2 (landings Don Cortez e Patinhas & Cia) | Os briefs `BARBEARIA-BRIEF-CLAUDE.md` e `PETSHOP-BRIEF-CLAUDE.md` (pasta `clientes`) não estão neste computador, nem no repositório PH-AI-SKILLS-LIBRARY, nem no Google Drive conectado. | Colocar os dois arquivos em `~/workspace/clientes/` (ou colar no chat). |
+| B1 | Vitrine — links das demos Barbearia e Pet Shop | As demos foram construídas em 14/12 (`~/workspace/demo-don-cortez-barbearia`, pet shop em seguida), mas a criação dos repositórios no GitHub ficou bloqueada nesta sessão — sem repo, sem prévia na Vercel, sem URL. Os cartões seguem com "Demonstração — link em breve"; o "Quero um assim" (WhatsApp) funciona. | `index.html`, atributo `data-demo="https://..."` de cada `<article class="demo">`. Com a URL preenchida, o selo vira "toque e teste" e aparece "Abrir demonstração ↗". |
+| B2 | ~~Briefs das landings~~ | **Resolvido em 14/12:** briefs lidos do repo privado `PauloH2023/ph-briefs`. | — |
 | B3 | Telas reais do LYRA ONE | Aguardam o PR de tema do app (decisão do PH). Hoje: telas provisórias com valores fictícios. | Salvar `saldo.png`, `dividas.png`, `relatorios.png` em `assets/src/lyra-telas/` e rodar `python tools/gen_lyra.py`. |
 | B4 | Demo "Gêmeas" | Citada no índice da biblioteca como demo ASSINATURA, mas sem nicho/URL conhecidos — não entrou na Vitrine. | Novo `<article class="demo">` na seção `#vitrine`. |
 
@@ -17,7 +17,7 @@ Nada vai para a `main` nem para o domínio oficial sem o "pode publicar" do PH.
 | # | Decisão | Alternativa |
 |---|---|---|
 | G1 | Preços × serviços: Landing **a partir de R$ 790** · Site institucional **a partir de R$ 1.900** · Site premium **a partir de R$ 3.900** · Aplicativo web sob medida **a partir de R$ 4.900** · Manutenção **sob consulta**. | Outra correspondência, preço fixo (sem "a partir de") ou preço para manutenção. |
-| G2 | Serviços e Vitrine em trilho horizontal com cartões (pedido explícito de cards). O briefing original dizia "zero cards, zero caixas": os cartões ficaram no mínimo — marinho, filete dourado fino, sem sombra. | Voltar à lista tipográfica sem cartões. |
+| G2 | Serviços e Vitrine com cartões (pedido explícito), agora em **fluxo vertical** (grade no desktop, coluna no celular) — o trilho horizontal foi abandonado em 14/12 porque só o 1º cartão aparecia em inspeções sem rolagem real. Cartões mínimos: marinho, filete dourado fino, sem sombra. | Voltar à lista tipográfica sem cartões. |
 | G3 | Um botão de WhatsApp por cartão (pedido explícito). A SKILL-30 recomenda um CTA primário por cena. | Um único "Falar comigo" por cena, cartões sem botão. |
 | G4 | Vitrine posicionada entre Serviços e Sobre (nasce e termina no marinho, emendas intactas; ordem das 6 cenas originais preservada). | Depois do Contato, como apêndice. |
 | G5 | Textos curtos que escrevi: descrições dos pacotes; "Toque e teste"; "Do site ao app"; rodapé ("Desenvolvedor de Produtos com IA · Natal/RN · todo o Brasil"). | Reescrever com a voz do PH. |
@@ -56,3 +56,13 @@ Mantidos de propósito (conflitam com o briefing do PH — decisão dele):
 - Títulos gigantes em caixa alta, peso 700 (Fraunces) — "títulos gigantes em caixa-alta" no briefing.
 - Botões em pílula — "botão pill" no briefing.
 - Rótulo acima de vários títulos (tell do Hallmark) — mantido onde informa algo (ex.: "Assistente pessoal com IA · Em desenvolvimento"); agora em caixa normal.
+
+## Rodada de 14/12 (inspeção 96hy8caao)
+
+| Item | Situação |
+|---|---|
+| Só o 1º cartão de cada pilha aparecia | Resolvido: Serviços e Vitrine em fluxo normal; todos os cartões no documento, revelados um a um; verificado 6/6 e 2/2 em 390px e 1920px |
+| Vãos de ~400px dentro dos cartões | Resolvido: grade sem esticar (`align-items: start`); maior vão interno medido = 30px |
+| Retrato do hero cortado à direita / close extremo | Resolvido na origem (quadros refeitos): retrato inteiro dentro do quadro, bordas esfumadas, zoom final 1,04 |
+| Retrato do Sobre cortado à direita | Resolvido (quadros refeitos): foto esfumada também à direita, um pouco menor e mais ao centro |
+| Emenda hero → LYRA após refazer o hero | 8 primeiros quadros de transição do LYRA refeitos (conteúdo aprovado do LYRA intocado); diferença na emenda < 1 nível |
