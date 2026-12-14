@@ -335,3 +335,14 @@ html.static .h-scene .h-fade { display: none; }
 .sf-links { margin-top: 22px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
 .sf-links a { color: var(--gold-hi); text-decoration: none; font-size: 15px; letter-spacing: .01em; padding: 12px 4px; }
 .sf-copy { margin-top: 18px; color: #8fa1ba; font-size: 13px; letter-spacing: .02em; }
+
+/* micro-interações (só transform/opacity/cor; sem animação contínua) */
+.pill { transition: background .25s, color .25s, transform .15s; }
+.pill:active { transform: scale(.97); }
+.flow-section .demo, .flow-section .pkg { transition: border-color .25s, transform .25s; }
+@media (hover: hover) {
+  .flow-section .demo:hover, .flow-section .pkg:hover { border-color: rgba(201, 162, 39, .85); transform: translateY(-2px); }
+}
+.demo-abrir { transition: color .2s, border-color .2s; }
+.demo-abrir:hover { color: var(--gold-hi); border-color: var(--gold-hi); }
+@media (prefers-reduced-motion: reduce) { .flow-section .demo:hover, .flow-section .pkg:hover, .pill:active { transform: none; } }
