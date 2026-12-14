@@ -34,7 +34,7 @@ CYAN = np.array([90, 220, 255], np.float32) / 255
 PROFILES = {
     "desktop": dict(W=1600, H=900, N=130, q=72, focus=[0.5, 0.5], hero="desktop",
                     mono_c=(0.555, 0.5), phone_c=(0.645, 0.49), phone_h=0.74),
-    "mobile": dict(W=720, H=1280, N=90, q=70, focus=[0.5, 0.36], hero="mobile",
+    "mobile": dict(W=960, H=1704, N=70, q=66, focus=[0.5, 0.36], hero="mobile",
                    mono_c=(0.5, 0.38), phone_c=(0.5, 0.385), phone_h=0.52),
 }
 
@@ -106,6 +106,7 @@ class Screen:
         return Image.fromarray(arr.clip(0, 255).astype(np.uint8), "RGBA")
 
     def layer(self, im, a, fn, rise=26):
+        a = 1.0   # telas sempre completas (pedido do PH); quem anima são os dados
         if a <= 0.001:
             return
         L = Image.new("RGBA", im.size, (0, 0, 0, 0))
@@ -166,7 +167,7 @@ class Screen:
     def spark(self, d, dy, L, t):
         s = self.s; x0, x1, y0, y1 = 40 * s, self.W - 40 * s, 350 * s + dy, 520 * s + dy
         vals = [0.30, 0.34, 0.31, 0.42, 0.40, 0.48, 0.46, 0.55, 0.60, 0.57, 0.68, 0.74, 0.72, 0.86]
-        k = smooth(0.30, 0.55, t)  # a linha se desenha
+        k = smooth(0.0, 0.6, t)  # a linha se desenha
         n = max(2, int(len(vals) * k + 0.999))
         pts = [(lerp(x0, x1, i / (len(vals) - 1)), lerp(y1, y0, v)) for i, v in enumerate(vals)][:n]
         fill = pts + [(pts[-1][0], y1), (pts[0][0], y1)]
@@ -210,7 +211,7 @@ class Screen:
         d.text((40 * s, y), nm, font=font(int(17 * s), 700), fill=CREAM)
         f = font(int(17 * s), 800); txt = brl(v); tw = d.textlength(txt, font=f)
         d.text((self.W - 40 * s - tw, y), txt, font=f, fill=CREAM)
-        k = pc * smooth(0.28 + i * 0.12, 0.50 + i * 0.12, t)  # barra enche
+        k = pc * smooth(0.05 + i * 0.12, 0.45 + i * 0.12, t)  # barra enche
         d.rounded_rectangle([40 * s, y + 44 * s, self.W - 40 * s, y + 56 * s], 6 * s, fill=LINE)
         if k > 0.02:
             d.rounded_rectangle([40 * s, y + 44 * s, 40 * s + (self.W - 80 * s) * k, y + 56 * s], 6 * s, fill=GOLD_C)
@@ -224,6 +225,7 @@ class Screen:
                (0.08, lambda d, dy, L: (d.text((40 * s, 214 * s + dy), "GASTOS · JUL–DEZ", font=font(int(12 * s), 700), fill=MIST))),
                (0.12, lambda d, dy, L: self.bars(d, dy, t)),
                (0.46, lambda d, dy, L: self.donut(d, dy, L, t)),
+               (0.60, lambda d, dy, L: self.resumo(d, dy, t)),
                (0.00, lambda d, dy, L: self.tabbar(d, dy, L, 2))]
         for t0, fn in els:
             self.layer(im, smooth(t0, t0 + 0.16, t), fn)
@@ -234,7 +236,7 @@ class Screen:
         x0, x1, base, top = 50 * s, self.W - 50 * s, 520 * s + dy, 260 * s + dy
         bw = (x1 - x0) / len(vals)
         for i, (m, v) in enumerate(zip(months, vals)):
-            k = v * ease_out(smooth(0.14 + i * 0.05, 0.36 + i * 0.05, t))
+            k = v * ease_out(smooth(0.02 + i * 0.05, 0.30 + i * 0.05, t))
             cx = x0 + bw * (i + 0.5)
             col = GOLD_HI_C if i == len(vals) - 1 else GOLD_C
             if k > 0.01:
@@ -242,11 +244,22 @@ class Screen:
             f = font(int(12 * s), 600); tw = d.textlength(m, font=f)
             d.text((cx - tw / 2, base + 12 * s), m, font=f, fill=MIST)
 
+    def resumo(self, d, dy, t):
+        s = self.s; y0 = 900 * s + dy
+        d.text((40 * s, y0), "RESUMO DE DEZEMBRO", font=font(int(12 * s), 700), fill=MIST)
+        rows = [("Receitas", 6850, CREAM), ("Despesas", 4210, CREAM), ("Economia", 2640, GOLD_HI_C)]
+        for k, (nm, v, col) in enumerate(rows):
+            y = y0 + 30 * s + k * 52 * s
+            d.rounded_rectangle([30 * s, y, self.W - 30 * s, y + 44 * s], 12 * s, fill=PANEL)
+            d.text((50 * s, y + 12 * s), nm, font=font(int(15 * s), 600), fill=CREAM)
+            f = font(int(15 * s), 800); txt = brl(v * smooth(0.2, 0.7, t) if k == 2 else v); tw = d.textlength(txt, font=f)
+            d.text((self.W - 50 * s - tw, y + 12 * s), txt, font=f, fill=col)
+
     def donut(self, d, dy, L, t):
         s = self.s; cx, cy, r = 150 * s, 760 * s + dy, 96 * s
         cats = [("Moradia", 38, GOLD_C), ("Alimentação", 24, GOLD_HI_C), ("Transporte", 14, (120, 96, 30)),
                 ("Lazer", 10, (176, 160, 120)), ("Outros", 14, (60, 80, 112))]
-        k = smooth(0.46, 0.70, t); a0 = -90
+        k = smooth(0.15, 0.55, t); a0 = -90
         for nm, pc, col in cats:
             a1 = a0 + 360 * pc / 100 * k
             if a1 > a0 + 0.5:
@@ -446,7 +459,7 @@ def render(P, name):
     H0fill = np.clip(num / den, 0, 1) * bright[..., None]   # entra aos poucos: no quadro 0 a imagem é idêntica à Cena 1
     H0bg = H0 * keep[..., None]
     bg, beam, floor = studio(P)
-    phone = Phone(1240 if name == "desktop" else 1000)
+    phone = Phone(1240)
     icon = Image.open(os.path.join(SRC, "lyra-icone.png")).convert("RGBA")
     scr = Screen(phone.SW, phone.SH)
     real = load_real_screens(phone.SW, phone.SH)
@@ -464,28 +477,28 @@ def render(P, name):
             continue
         t = i / (N - 1)
         # --- trajetória do celular
-        yaw = lerp(270, 0, ease_io(smooth(0.09, 0.34, t) ** 0.9 if t < 0.34 else 1.0))
-        if t >= 0.30:
-            yaw += lerp(0, -14, ease_io(smooth(0.32, 0.52, t))) + lerp(0, 26, ease_io(smooth(0.52, 0.70, t))) \
-                   + lerp(0, -12, ease_io(smooth(0.70, 0.86, t)))
-        yaw -= 90 * ease_io(smooth(0.86, 0.95, t))            # volta de perfil (vira linha de luz)
-        pitch = lerp(10, 5, smooth(0.09, 0.40, t)); roll = lerp(-6, -2, smooth(0.09, 0.40, t))
-        mv = ease_io(smooth(0.09, 0.32, t))
+        yaw = lerp(270, 0, ease_io(smooth(0.05, 0.24, t) ** 0.9 if t < 0.24 else 1.0))
+        if t >= 0.22:
+            yaw += lerp(0, -14, ease_io(smooth(0.24, 0.44, t))) + lerp(0, 26, ease_io(smooth(0.44, 0.64, t))) \
+                   + lerp(0, -12, ease_io(smooth(0.64, 0.86, t)))
+        yaw -= 90 * ease_io(smooth(0.86, 0.93, t))            # volta de perfil (vira linha de luz)
+        pitch = lerp(10, 5, smooth(0.05, 0.30, t)); roll = lerp(-6, -2, smooth(0.05, 0.30, t))
+        mv = ease_io(smooth(0.05, 0.22, t))
         cx = lerp(mcx, pcx, mv); cy = lerp(mcy, pcy, mv)
-        scale = lerp(0.92, 1.0, mv) * (1 + 0.05 * ease_io(smooth(0.34, 0.86, t)))
-        scale *= lerp(1.0, 0.06, ease_io(smooth(0.915, 0.985, t)))   # a luz se contrai no orbe
-        light = 1 - smooth(0.10, 0.19, t) + smooth(0.87, 0.94, t)
+        scale = lerp(0.92, 1.0, mv) * (1 + 0.05 * ease_io(smooth(0.24, 0.86, t)))
+        scale *= lerp(1.0, 0.06, ease_io(smooth(0.91, 0.975, t)))   # a luz se contrai no orbe
+        light = 1 - smooth(0.06, 0.13, t) + smooth(0.88, 0.93, t)
         light = min(max(light, 0), 1)
         # --- tela: liga e monta saldo -> dívidas -> relatórios
-        power = smooth(0.20, 0.28, t)
+        power = smooth(0.08, 0.14, t)   # acende ainda de costas: a frente já aparece com o saldo
         if real:
-            a1 = smooth(0.24, 0.48, t); a2 = smooth(0.55, 0.68, t); a3 = smooth(0.73, 0.85, t)
+            a1 = 1.0; a2 = smooth(0.44, 0.52, t); a3 = smooth(0.64, 0.72, t)
             s1, s2, s3 = (real_reveal(real["saldo"], a1), real_reveal(real["dividas"], a2), real_reveal(real["relatorios"], a3))
         else:
-            s1 = scr.saldo(smooth(0.22, 0.50, t), icon)
-            s2 = scr.dividas(smooth(0.50, 0.68, t), icon) if t > 0.49 else None
-            s3 = scr.relatorios(smooth(0.68, 0.85, t), icon) if t > 0.67 else None
-        k12 = ease_io(smooth(0.51, 0.56, t)); k23 = ease_io(smooth(0.69, 0.74, t))
+            s1 = scr.saldo(smooth(0.12, 0.40, t), icon)
+            s2 = scr.dividas(smooth(0.44, 0.62, t), icon) if t > 0.43 else None
+            s3 = scr.relatorios(smooth(0.64, 0.82, t), icon) if t > 0.63 else None
+        k12 = ease_io(smooth(0.44, 0.49, t)); k23 = ease_io(smooth(0.64, 0.69, t))
         screen = Image.new("RGBA", (phone.SW, phone.SH), BG_APP + (255,))
         def slide(img, off):
             if img is not None and -phone.SW < off < phone.SW:
@@ -499,8 +512,8 @@ def render(P, name):
         front = phone.front(screen, yaw, power)
         prgb, pa = phone.render(W, H, (cx, cy), ph_h * scale, yaw, pitch, roll, front, light)
         # --- fundo: último quadro da Cena 1 -> estúdio
-        intro = smooth(0.0, 0.12, t)
-        beam_k = lerp(0.0, 0.34, smooth(0.05, 0.30, t)) * (1 - 0.75 * smooth(0.86, 1.0, t))
+        intro = smooth(0.0, 0.08, t)
+        beam_k = lerp(0.0, 0.34, smooth(0.03, 0.20, t)) * (1 - 0.75 * smooth(0.86, 1.0, t))
         back = (H0bg + H0fill * smooth(0.0, 0.06, t)) * (1 - intro) + bg * intro
         WARM = np.array([0.85, 0.62, 0.22], np.float32)
         back = back + WARM * (beam * beam_k)[..., None] + WARM * (floor * 0.05 * smooth(0.2, 0.4, t) * (1 - smooth(0.86, 1, t)))[..., None]
@@ -509,21 +522,21 @@ def render(P, name):
         dxp = (dust["x"] + dust["vx"] * tt) % W; dyp = (dust["y"] + dust["vy"] * tt) % H
         xi, yi = dxp.astype(int), dyp.astype(int)
         np.add.at(pb, (yi, xi), dust["b"] * (0.6 + 0.4 * np.sin(dust["ph"] + t * 15)))
-        back = back + GOLD_HI * (gaussian_filter(pb, 1.0) * 1.6 * (0.3 + beam * 2.5) * smooth(0.05, 0.25, t))[..., None]
+        back = back + GOLD_HI * (gaussian_filter(pb, 1.0) * 1.6 * (0.3 + beam * 2.5) * smooth(0.03, 0.18, t))[..., None]
         # --- monograma em luz se estreitando (só no início)
         frame = back
-        if t < 0.16:
-            sq = ease_io(smooth(0.0, 0.10, t))
+        if t < 0.10:
+            sq = ease_io(smooth(0.0, 0.06, t))
             sx = lerp(1.0, 0.025, sq); sy = lerp(1.0, (ph_h * 0.92) / (0.48 * H if W > H else 0.74 * W), sq)
             img = Image.fromarray((np.clip(M, 0, 1) * 255).astype(np.uint8))
             a_ = (1 / sx, 0, mcx - mcx / sx, 0, 1 / sy, mcy - mcy / sy)
             Ms = np.asarray(img.transform((W, H), Image.AFFINE, a_, Image.BILINEAR), np.float32) / 255
             Ms = Ms * (1 + 1.6 * sq)
-            fade = 1 - smooth(0.09, 0.14, t)
+            fade = 1 - smooth(0.05, 0.085, t)
             glowM = gaussian_filter(Ms.mean(axis=2), 14 * (W / 1600) + 4)
             frame = frame + (Ms + GOLD_HI * glowM[..., None] * 1.2 * sq) * fade
         # --- celular por cima (aparece como linha de luz e materializa)
-        ph_vis = smooth(0.085, 0.12, t) * (1 - smooth(0.965, 0.995, t))
+        ph_vis = smooth(0.05, 0.075, t) * (1 - smooth(0.965, 0.995, t))
         frame = frame * (1 - (pa * ph_vis)[..., None]) + prgb * ph_vis
         # brilho do contorno quando é "luz"
         gl_k = light * ph_vis
@@ -533,7 +546,7 @@ def render(P, name):
             rim = np.clip(gl - pa, 0, 1)                  # só fora do contorno: aura, não véu
             frame = frame + GOLD_HI * (gl * gl_k * 1.4 + rim * rim_k)[..., None]
         # --- orbe final (a luz que vira o globo na Cena 3)
-        ok = smooth(0.93, 1.0, t)
+        ok = smooth(0.92, 0.99, t)
         if ok > 0:
             ocx, ocy = pcx, pcy
             r = (0.05 + 0.04 * ok) * min(W, H)
@@ -545,7 +558,12 @@ def render(P, name):
         frame = np.clip(frame, 0, 1)
         rgb = (frame * 255 + np.random.default_rng(i).normal(0, 1.2, (H, W, 1))).clip(0, 255).astype(np.uint8)
         fn = os.path.join(out, f"{i + 1:04d}.webp")
-        Image.fromarray(rgb).save(fn, "WEBP", quality=P["q"], method=6)
+        q = P["q"]
+        while True:   # teto por quadro (orçamento da SKILL-04)
+            Image.fromarray(rgb).save(fn, "WEBP", quality=q, method=6)
+            if os.path.getsize(fn) <= P.get("cap", 58) * 1024 or q <= 40:
+                break
+            q -= 6
         sizes.append(os.path.getsize(fn))
         if i % 10 == 0:
             print(name, i, f"{sizes[-1] // 1024}KB", flush=True)
@@ -553,7 +571,7 @@ def render(P, name):
         return None
     print(name, "media", sum(sizes) // len(sizes) // 1024, "KB  max", max(sizes) // 1024,
           "KB  total", sum(sizes) // 1024 // 1024, "MB", "(telas reais)" if real else "(telas provisórias)")
-    return dict(count=N, width=W, height=H, path=f"{name}/", pad=4, ext="webp", focus=P["focus"],
+    return dict(count=N, width=W, height=H, path=f"{name}/", pad=4, ext="webp", version=int(__import__("time").time()), focus=P["focus"],
                 screens="reais" if real else "provisorias")
 
 

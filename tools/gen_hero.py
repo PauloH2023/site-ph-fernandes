@@ -26,9 +26,10 @@ GOLD_HI = np.array([255, 222, 140], np.float32) / 255
 
 PROFILES = {
     # foco = ponto da imagem mantido no recorte "cover" (x, y em 0..1)
-    "desktop": dict(W=1600, H=900, N=120, q=72, focus=[0.5, 0.45],
+    # safe = caixa do rosto (já com o zoom máximo): o site nunca a deixa sair da tela
+    "desktop": dict(W=1600, H=900, N=120, q=72, focus=[0.5, 0.45], safe=[0.60, 0.09, 0.90, 0.79],
                     ph=1.25, pcx=None, pcy=0.47, mono_h=0.48, mono_c=(0.555, 0.5)),
-    "mobile": dict(W=720, H=1280, N=80, q=70, focus=[0.5, 0.36],
+    "mobile": dict(W=960, H=1704, N=70, q=70, cap=36, focus=[0.5, 0.36], safe=[0.15, 0.07, 0.85, 0.64],
                    ph=1.0, pcx=0.5, pcy=0.38, mono_w=0.74, mono_c=(0.5, 0.38)),
 }
 
@@ -143,7 +144,7 @@ def render(P, name):
     out = os.path.join(OUT, name); os.makedirs(out, exist_ok=True)
     plate, face = build_plate(P)
     mrgb, ma, key, mc = build_mono(P)
-    s = 1.0 if W > H else 0.75
+    s = 1.0 if W > H else 0.75 * W / 720
     parts, dust = make_particles(P, ma, key, int(2600 * s), int(260 * s))
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     rr = np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H / 2) / H) ** 2)
@@ -196,13 +197,18 @@ def render(P, name):
         frame = np.clip(frame, 0, 1)
         rgb = (frame * 255 + np.random.default_rng(i).normal(0, 1.2, (H, W, 1))).clip(0, 255).astype(np.uint8)
         fn = os.path.join(out, f"{i + 1:04d}.webp")
-        Image.fromarray(rgb).save(fn, "WEBP", quality=P["q"], method=6)
+        q = P["q"]
+        while True:   # teto de 60 KB por quadro
+            Image.fromarray(rgb).save(fn, "WEBP", quality=q, method=6)
+            if os.path.getsize(fn) <= P.get("cap", 58) * 1024 or q <= 40:
+                break
+            q -= 6
         sizes.append(os.path.getsize(fn))
         if i % 20 == 0:
             print(name, i, f"{sizes[-1] // 1024}KB", flush=True)
     print(name, "media", sum(sizes) // len(sizes) // 1024, "KB  max", max(sizes) // 1024,
           "KB  total", sum(sizes) // 1024 // 1024, "MB")
-    return dict(count=N, width=W, height=H, path=f"{name}/", pad=4, ext="webp", focus=P["focus"])
+    return dict(count=N, width=W, height=H, path=f"{name}/", pad=4, ext="webp", version=int(__import__("time").time()), focus=P["focus"], safe=P["safe"])
 
 
 if __name__ == "__main__":

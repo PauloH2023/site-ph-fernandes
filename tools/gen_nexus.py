@@ -26,9 +26,9 @@ GOLD_HI = np.array([255, 222, 140], np.float32) / 255
 CYAN = np.array([90, 220, 255], np.float32) / 255
 
 PROFILES = {
-    "desktop": dict(W=1600, H=900, N=130, q=64, focus=[0.5, 0.42], photo="camara-orbe.webp", pan=0.0,
+    "desktop": dict(W=1600, H=900, N=130, q=64, cap=42, blur=1.7, focus=[0.5, 0.42], photo="camara-orbe.webp", pan=0.0,
                     g_c=(0.5625, 0.41), R=0.15, from_c=(0.645, 0.49), base=(0.5, 0.86), hide_photo_globe=False),
-    "mobile": dict(W=720, H=1280, N=90, q=62, focus=[0.5, 0.45], photo="camara-globo.webp", pan=0.5,
+    "mobile": dict(W=960, H=1704, N=60, q=60, cap=34, blur=2.3, focus=[0.5, 0.45], photo="camara-globo.webp", pan=0.5,
                    g_c=(0.5, 0.468), R=0.118, from_c=(0.5, 0.385), base=(0.5, 0.71), hide_photo_globe=True),
 }
 # R: raio do globo em fração de max(W, H)
@@ -189,7 +189,8 @@ def render(P, name):
     ph = ph.resize((int(iw * sc + .5), int(ih * sc + .5)), Image.LANCZOS)
     ox, oy = int((ph.size[0] - W) * P["pan"]), (ph.size[1] - H) // 2   # pan: desloca o orbe para a direita do título
     photo = np.asarray(ph.crop((ox, oy, ox + W, oy + H)), np.float32) / 255
-    photo = gaussian_filter(photo, (1.1 * W / 1600 + 0.5, 1.1 * W / 1600 + 0.5, 0))   # profundidade: o globo é o foco
+    bl = P.get("blur", 1.6)
+    photo = gaussian_filter(photo, (bl, bl, 0))   # profundidade de campo: o globo é o foco (e cabe no orçamento de bytes)
     gcx, gcy = P["g_c"][0] * W, P["g_c"][1] * H
     R0 = P["R"] * max(W, H)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -211,17 +212,17 @@ def render(P, name):
                 os.path.join(out, f"{i + 1:04d}.webp"), "WEBP", quality=P["q"], method=6)
             sizes.append(os.path.getsize(os.path.join(out, f"{i + 1:04d}.webp"))); continue
         # câmera: recua revelando a câmara, aproxima devagar, mergulha no globo
-        z = lerp(1.28, 1.0, ease_io(smooth(0.03, 0.34, t))) * lerp(1.0, 1.14, ease_io(smooth(0.34, 0.80, t))) \
+        z = lerp(1.28, 1.0, ease_io(smooth(0.0, 0.24, t))) * lerp(1.0, 1.14, ease_io(smooth(0.24, 0.80, t))) \
             * lerp(1.0, 5.2, smooth(0.80, 1.0, t) ** 2.2)
         cw, ch = W / z, H / z
         bx0 = gcx - (gcx / W) * cw; by0 = gcy - (gcy / H) * ch
         bg = np.asarray(photo_img.resize((W, H), Image.BICUBIC, box=(bx0, by0, bx0 + cw, by0 + ch)), np.float32) / 255
-        lit = smooth(0.04, 0.32, t)
+        lit = smooth(0.01, 0.15, t)
         bg = bg * (0.08 + 0.92 * lit) * (1 - 0.35 * (1 - lit))
         # globo
         R = R0 * z
         lon0 = lerp(48, -150, t)          # gira: começa sobre o Brasil/Atlântico
-        grid_k = smooth(0.18, 0.40, t); land_k = smooth(0.26, 0.52, t); arc_k = smooth(0.44, 0.80, t)
+        grid_k = smooth(0.08, 0.24, t); land_k = smooth(0.12, 0.34, t); arc_k = smooth(0.30, 0.76, t)
         pulse = (t * 9) % 1
         frame = bg
         if grid_k > 0:
@@ -230,7 +231,7 @@ def render(P, name):
             bloom = gaussian_filter(add.mean(2), 10 * (W / 1600) + 3)
             frame = frame + GOLD_HI * (bloom * 0.9)[..., None]
         # partículas subindo da plataforma para o globo
-        pk = smooth(0.08, 0.20, t) * (1 - smooth(0.55, 0.75, t))
+        pk = smooth(0.02, 0.10, t) * (1 - smooth(0.50, 0.70, t))
         if pk > 0:
             pb = np.zeros((H, W), np.float32)
             u = (parts["ph"] + t * 2.2 * parts["sp"]) % 1.0
@@ -240,16 +241,16 @@ def render(P, name):
             np.add.at(pb, (pys[ok].astype(int), pxs[ok].astype(int)), parts["b"][ok] * np.sin(np.pi * u[ok]))
             frame = frame + GOLD_HI * (gaussian_filter(pb, 1.0) * 2.0 * pk)[..., None]
         # orbe da Cena 2: atravessa até o centro do globo e se expande nele
-        mv = ease_io(smooth(0.05, 0.22, t))
+        mv = ease_io(smooth(0.01, 0.12, t))
         ocx, ocy = lerp(fcx, gcx, mv), lerp(fcy, gcy, mv)
-        orb_k = 1 - smooth(0.24, 0.40, t)
+        orb_k = 1 - smooth(0.13, 0.24, t)
         if orb_k > 0:
-            r = lerp(0.09 * min(W, H), R * 0.9, ease_io(smooth(0.14, 0.32, t)))
+            r = lerp(0.09 * min(W, H), R * 0.9, ease_io(smooth(0.06, 0.18, t)))
             dd = np.sqrt((xx - ocx) ** 2 + (yy - ocy) ** 2) / r
             core = np.exp(-dd ** 2 * 2.2); halo = np.exp(-dd ** 2 * 0.25); cy_ = np.exp(-((dd - 1.6) / 0.5) ** 2)
             frame = frame + (GOLD_HI * (core * 1.6)[..., None] + GOLD * (halo * 0.45)[..., None] + CYAN * (cy_ * 0.10)[..., None]) * orb_k
         # entrada: começa idêntico ao último quadro da Cena 2
-        a = smooth(0.0, 0.07, t)
+        a = smooth(0.0, 0.04, t)
         frame = L0 * (1 - a) + frame * a
         # saída: marinho limpo
         frame = frame * (1 - smooth(0.84, 0.985, t)) + NAVY * smooth(0.84, 0.985, t)
@@ -260,7 +261,7 @@ def render(P, name):
         q = P["q"]
         while True:   # teto de 60 KB por quadro
             Image.fromarray(rgb).save(fn, "WEBP", quality=q, method=6)
-            if os.path.getsize(fn) <= 58 * 1024 or q <= 40:
+            if os.path.getsize(fn) <= P.get("cap", 58) * 1024 or q <= 30:
                 break
             q -= 6
         sizes.append(os.path.getsize(fn))
@@ -270,7 +271,7 @@ def render(P, name):
         return None
     print(name, "media", sum(sizes) // len(sizes) // 1024, "KB  max", max(sizes) // 1024,
           "KB  total", sum(sizes) // 1024 // 1024, "MB")
-    return dict(count=N, width=W, height=H, path=f"{name}/", pad=4, ext="webp", focus=P["focus"])
+    return dict(count=N, width=W, height=H, path=f"{name}/", pad=4, ext="webp", version=int(__import__("time").time()), focus=P["focus"])
 
 
 if __name__ == "__main__":

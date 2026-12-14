@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -44,7 +45,7 @@
   <section class="scene" id="inicio" data-scene="hero" data-frames="frames/hero/" data-preload style="--track: 360vh; --focus-d: 50% 45%; --focus-m: 50% 36%">
     <div class="stage">
       <picture class="poster">
-        <source media="(orientation: portrait)" srcset="frames/hero/mobile/0001.webp" width="720" height="1280">
+        <source media="(orientation: portrait)" srcset="frames/hero/mobile/0001.webp" width="960" height="1704">
         <img src="frames/hero/desktop/0001.webp" width="1600" height="900" alt="Retrato cinematográfico de PH Fernandes em fundo marinho com luz dourada" fetchpriority="high">
       </picture>
       <canvas class="film" aria-hidden="true"></canvas>
@@ -78,26 +79,26 @@
   <section class="scene chain" id="lyra" data-scene="lyra" data-frames="frames/lyra/" style="--track: 420vh; --focus-d: 50% 50%; --focus-m: 50% 36%">
     <div class="stage">
       <picture class="poster">
-        <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/lyra/mobile/0044.webp" width="720" height="1280">
-        <source media="(prefers-reduced-motion: reduce)" srcset="frames/lyra/desktop/0063.webp" width="1600" height="900">
-        <source media="(orientation: portrait)" srcset="frames/lyra/mobile/0001.webp" width="720" height="1280">
+        <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/lyra/mobile/0025.webp" width="960" height="1704">
+        <source media="(prefers-reduced-motion: reduce)" srcset="frames/lyra/desktop/0046.webp" width="1600" height="900">
+        <source media="(orientation: portrait)" srcset="frames/lyra/mobile/0001.webp" width="960" height="1704">
         <img src="frames/lyra/desktop/0001.webp" width="1600" height="900" loading="lazy" alt="Celular girando em um estúdio marinho com luz dourada; na tela, o aplicativo LYRA ONE Finance mostrando saldo, dívidas e relatórios">
       </picture>
       <canvas class="film" aria-hidden="true"></canvas>
       <div class="scrim" aria-hidden="true"></div>
 
       <div class="copy">
-        <div class="beat with-caption" data-in="0.15" data-out="0.86">
+        <div class="beat with-caption" data-in="0.08" data-out="0.86">
           <p class="eyebrow"><span class="line"><span>Aplicativo · Finanças pessoais</span></span></p>
           <h2 class="title"><span class="line"><span>Lyra <span class="gold">One</span></span></span></h2>
         </div>
-        <div class="beat caption" data-in="0.30" data-out="0.50">
+        <div class="beat caption" data-in="0.18" data-out="0.43">
           <p class="cap"><span class="line"><span><b>01</b>Saldo</span></span></p>
         </div>
-        <div class="beat caption" data-in="0.55" data-out="0.69">
+        <div class="beat caption" data-in="0.47" data-out="0.63">
           <p class="cap"><span class="line"><span><b>02</b>Dívidas</span></span></p>
         </div>
-        <div class="beat caption" data-in="0.73" data-out="0.86">
+        <div class="beat caption" data-in="0.67" data-out="0.86">
           <p class="cap"><span class="line"><span><b>03</b>Relatórios</span></span></p>
         </div>
       </div>
@@ -109,20 +110,20 @@
   <section class="scene chain" id="nexus" data-scene="nexus" data-frames="frames/nexus/" style="--track: 420vh; --focus-d: 50% 42%; --focus-m: 50% 45%">
     <div class="stage">
       <picture class="poster">
-        <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/nexus/mobile/0058.webp" width="720" height="1280">
+        <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/nexus/mobile/0039.webp" width="960" height="1704">
         <source media="(prefers-reduced-motion: reduce)" srcset="frames/nexus/desktop/0084.webp" width="1600" height="900">
-        <source media="(orientation: portrait)" srcset="frames/nexus/mobile/0001.webp" width="720" height="1280">
+        <source media="(orientation: portrait)" srcset="frames/nexus/mobile/0001.webp" width="960" height="1704">
         <img src="frames/nexus/desktop/0001.webp" width="1600" height="900" loading="lazy" alt="Globo terrestre holográfico em marinho e dourado girando sobre a plataforma da câmara do Nexus, com arcos de dados saindo de Natal">
       </picture>
       <canvas class="film" aria-hidden="true"></canvas>
       <div class="scrim" data-out="0.84" aria-hidden="true"></div>
 
       <div class="copy">
-        <div class="beat with-lead" data-in="0.17" data-out="0.80">
-          <p class="eyebrow"><span class="line"><span>Assistente pessoal com IA · em desenvolvimento</span></span></p>
+        <div class="beat with-lead" data-in="0.08" data-out="0.80">
+          <p class="eyebrow"><span class="line"><span>Assistente pessoal com IA</span></span><span class="line"><span>Em desenvolvimento</span></span></p>
           <h2 class="title"><span class="line"><span>Nexus</span></span></h2>
         </div>
-        <div class="beat caption" data-in="0.40" data-out="0.78">
+        <div class="beat caption" data-in="0.28" data-out="0.78">
           <p class="lead">
             <span class="line"><span>Voz, memória e presença —</span></span>
             <span class="line"><span>agenda, mensagens, estudos e a casa</span></span>
@@ -134,27 +135,28 @@
   </section>
 
   <!-- ============ CENA 4 · SERVIÇOS ============
-       Marinho limpo, tipografia editorial, sem filme. Assume a tela no marinho em que o NEXUS termina
-       e termina em marinho puro (ponto de partida da Cena 5). -->
-  <section class="scene chain typo" id="servicos" data-scene="servicos" style="--track: 340vh">
+       Marinho limpo, tipografia editorial, sem filme. Assume a tela no marinho em que o NEXUS termina.
+       Por ora é a última cena: a lista completa fica na tela até o fim (sem rolagem vazia).
+       Com a Cena 5, os itens ganham data-out e a cena volta a terminar em marinho puro. -->
+  <section class="scene chain typo" id="servicos" data-scene="servicos" style="--track: 300vh">
     <div class="stage">
       <div class="services">
-        <p class="eyebrow item" data-in="0.03" data-out="0.90"><span class="line"><span>Serviços · o que eu construo</span></span></p>
+        <p class="eyebrow item" data-in="0.03"><span class="line"><span>Serviços · o que eu construo</span></span></p>
         <ol class="svc-list">
-          <li class="item" data-in="0.07" data-dim="0.23" data-relight="0.70" data-out="0.90">
+          <li class="item" data-in="0.07" data-dim="0.23" data-relight="0.70">
             <p class="svc"><span class="line n"><span>01</span></span><span class="line"><span>Landing pages</span></span></p>
           </li>
-          <li class="item" data-in="0.23" data-dim="0.39" data-relight="0.70" data-out="0.90">
+          <li class="item" data-in="0.23" data-dim="0.39" data-relight="0.70">
             <p class="svc"><span class="line n"><span>02</span></span><span class="line"><span>Sites institucionais e premium</span></span></p>
           </li>
-          <li class="item" data-in="0.39" data-dim="0.55" data-relight="0.70" data-out="0.90">
+          <li class="item" data-in="0.39" data-dim="0.55" data-relight="0.70">
             <p class="svc"><span class="line n"><span>03</span></span><span class="line"><span>Aplicativos web sob medida</span></span></p>
           </li>
-          <li class="item" data-in="0.55" data-out="0.90">
+          <li class="item" data-in="0.55">
             <p class="svc"><span class="line n"><span>04</span></span><span class="line"><span>Manutenção</span></span></p>
           </li>
         </ol>
-        <p class="case item" data-in="0.74" data-out="0.92"><span class="line"><span><span class="tag">Case</span>&nbsp;&nbsp;<strong>SAPATOSA</strong> — aplicativo sob medida para cliente, em produção</span></span></p>
+        <p class="case item" data-in="0.74"><span class="line"><span><span class="tag">Case</span>&nbsp;&nbsp;<strong>SAPATOSA</strong> — aplicativo sob medida para cliente, em produção</span></span></p>
       </div>
     </div>
   </section>
@@ -162,13 +164,6 @@
   <!-- CENA 5 · QUEM CONSTRÓI → <section class="scene" id="sobre"    data-scene="sobre"    data-frames="frames/sobre/"> -->
   <!-- LOJA (futura)          → <section class="plain" id="loja">  o link "Loja" da nav aparece sozinho quando a seção existir -->
 
-  <!-- Fecho provisório (será substituído pela Cena 6 · Contato) -->
-  <section class="plain endcap" id="contato">
-    <img class="endcap-mono" src="assets/monograma-560.webp" alt="Monograma PH FERNANDES" width="280" height="278" loading="lazy">
-    <p class="eyebrow">Etapa 4 · prévia</p>
-    <p class="endcap-text">Próxima cena: <strong>QUEM CONSTRÓI</strong></p>
-    <a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a>
-  </section>
 
 </main>
 

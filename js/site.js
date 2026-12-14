@@ -1,7 +1,7 @@
 /* PH FERNANDES — motor de scrollytelling
  * Cada <section data-scene data-frames="pasta/"> é um filme controlado pela rolagem:
  *   - lê pasta/manifest.json  { desktop:{count,width,height,path,pad,ext,focus}, mobile:{...} }
- *   - quadro = min(total - 1, floor(progresso * total)), desenhado num <canvas> (cover) via rAF
+ *   - quadro = floor(progresso * (total - 1)) + mistura com o seguinte pela fração; playhead suavizado (scrub)
  *   - textos .beat[data-in][data-out] entram por linhas com máscara e saem com fade,
  *     na MESMA timeline (scrub) do filme
  * Trocar os quadros de uma cena = trocar a pasta + manifest. O código não muda.
@@ -9,7 +9,10 @@
 (() => {
   'use strict';
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = navigator.connection || {};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    || conn.saveData === true || /(^|-)2g$|^3g$/.test(conn.effectiveType || '');
+  if (reduced) document.documentElement.classList.add('static');   // pôster por cena, sem pin
   const isPortrait = () => innerHeight > innerWidth;
 
   // Links da nav só aparecem se a seção existir (Loja futura entra sem rebuild)
@@ -17,10 +20,14 @@
     if (!document.querySelector(a.getAttribute('href'))) a.hidden = true;
   });
 
-  if (reduced || !window.gsap || !window.ScrollTrigger) return; // fica o pôster estático
+  if (reduced || !window.gsap || !window.ScrollTrigger) {   // fica o pôster estático de cada cena
+    document.documentElement.classList.add('static'); return;
+  }
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // fontes chegam depois do 1º cálculo: recalcula as pistas (SKILL-06)
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
   // ---------- Lenis (rolagem suave) acoplado ao ticker do GSAP ----------
   let lenis = null;
@@ -39,34 +46,49 @@
   }));
 
   // ---------- Sequência de quadros ----------
+  // Rede: todos os quadros chegam como Blob comprimido (30–60 KB cada), do grosso ao fino.
+  // RAM: só uma JANELA em volta do quadro atual fica decodificada (ImageBitmap);
+  //      o resto é liberado (bitmap.close()). Um quadro 960×1704 decodificado ocupa ~6,5 MB.
+  // Imagem: o quadro atual é misturado com o próximo pela fração da rolagem (parece vídeo).
+  const DEEP = '#050c17';
+  const canBitmap = 'createImageBitmap' in window;
   class FrameFilm {
     constructor(section) {
       this.section = section;
       this.base = section.dataset.frames;
       this.canvas = section.querySelector('.film');
       this.ctx = this.canvas.getContext('2d', { alpha: false });
-      this.poster = section.querySelector('.poster');
-      this.target = 0; this.drawn = -1; this.dirty = true;
-      this.frames = []; this.loaded = []; this.started = false;
-      this.manifest = null; this.profile = null;
+      this.pos = 0; this.drawnPos = -1; this.dirty = true; this.near = false;
+      this.started = false; this.manifest = null; this.profile = null;
+      this.blobs = []; this.req = new Uint8Array(0); this.bmps = new Map(); this.decoding = new Set();
       this.ready = fetch(this.base + 'manifest.json').then(r => r.json()).then(m => {
         this.manifest = m; this.pickProfile();
       });
       new ResizeObserver(() => this.resize()).observe(this.canvas);
+      new IntersectionObserver(es => {
+        this.near = es.some(e => e.isIntersecting); this.dirty = true;
+        if (!this.near) this.release();   // cena longe da tela: devolve toda a RAM decodificada (SKILL-28)
+      }, { rootMargin: '100% 0px' }).observe(section);
     }
+    // janela de residência: mobile 11 quadros × 960×1704×4 B ≈ 72 MB; desktop 17 × 1600×900×4 B ≈ 98 MB
+    get radius() { return this.profileName === 'mobile' ? 5 : 8; }
+    release() { for (const b of this.bmps.values()) b.close && b.close(); this.bmps.clear(); }
     pickProfile() {
       const m = this.manifest;
       const name = isPortrait() && m.mobile ? 'mobile' : (m.desktop ? 'desktop' : 'mobile');
       if (this.profileName === name) return;
       this.profileName = name; this.profile = m[name];
-      const n = this.profile.count;
-      this.frames = new Array(n); this.loaded = new Uint8Array(n);
-      this.drawn = -1; this.dirty = true;
+      this.layout = null;
+      for (const b of this.bmps.values()) b.close && b.close();
+      this.bmps.clear(); this.decoding.clear();
+      this.blobs = new Array(this.profile.count); this.req = new Uint8Array(this.profile.count);
+      this.drawnPos = -1; this.dirty = true;
       if (this.started) { this.loadToken = null; this.load(); }   // girou a tela: troca o conjunto
     }
     url(i) {
       const p = this.profile;
-      return this.base + p.path + String(i + 1).padStart(p.pad, '0') + '.' + p.ext;
+      // ?v= versão do manifest: quadros regerados nunca se misturam com os do cache antigo
+      return this.base + p.path + String(i + 1).padStart(p.pad, '0') + '.' + p.ext + (p.version ? '?v=' + p.version : '');
     }
     // ordem "grosso → fino": a rolagem já funciona com poucos quadros e vai refinando
     order(n) {
@@ -80,63 +102,120 @@
       if (this.started && this.loadToken) return;
       this.started = true;
       this.ready.then(() => {
-        const p = this.profile, list = this.order(p.count), token = {};
+        const list = this.order(this.profile.count), token = {};
         this.loadToken = token;
         let next = 0, done = 0;
         const finished = () => { if (++done === list.length && this.onDone) this.onDone(); };
+        // prioridade: se a pessoa pulou para o meio da cena, os quadros em volta do playhead vêm antes (SKILL-04)
+        const urgent = () => {
+          if (!this.near) return -1;
+          const c = Math.floor(this.pos), n = this.profile.count;
+          for (let d = 0; d <= this.radius + 2; d++) {
+            if (c + d < n && !this.req[c + d]) return c + d;
+            if (c - d >= 0 && !this.req[c - d]) return c - d;
+          }
+          return -1;
+        };
         const pump = () => {
-          if (this.loadToken !== token || next >= list.length) return;
-          const i = list[next++], img = new Image();
-          img.decoding = 'async';
-          img.onload = () => {
+          if (this.loadToken !== token) return;
+          let i = urgent();
+          if (i < 0) { while (next < list.length && this.req[list[next]]) next++; if (next >= list.length) return; i = list[next++]; }
+          this.req[i] = 1;
+          fetch(this.url(i)).then(r => r.ok ? r.blob() : null).then(b => {
             if (this.loadToken !== token) return;
-            this.frames[i] = img; this.loaded[i] = 1;
-            if (Math.abs(i - this.target) < 24 || this.drawn < 0) this.dirty = true;
+            if (b) { this.blobs[i] = b; this.dirty = true; }
             finished(); pump();
-          };
-          img.onerror = () => { finished(); pump(); };
-          img.src = this.url(i);
+          }).catch(() => { finished(); pump(); });
         };
         for (let k = 0; k < 6; k++) pump();
       });
     }
-    nearest(i) {
-      const n = this.loaded.length;
-      for (let d = 0; d < n; d++) {
-        if (i - d >= 0 && this.loaded[i - d]) return i - d;
-        if (i + d < n && this.loaded[i + d]) return i + d;
+    decode(i) {
+      const blob = this.blobs[i];
+      if (!blob || this.bmps.has(i) || this.decoding.has(i)) return;
+      this.decoding.add(i);
+      const set = this.profileName;
+      const ok = bmp => {
+        this.decoding.delete(i);
+        if (set !== this.profileName) { bmp.close && bmp.close(); return; }
+        this.bmps.set(i, bmp); this.dirty = true;
+      };
+      if (canBitmap) createImageBitmap(blob).then(ok, () => this.decoding.delete(i));
+      else {
+        const img = new Image(), u = URL.createObjectURL(blob);
+        img.onload = () => { URL.revokeObjectURL(u); ok(img); };
+        img.onerror = () => { URL.revokeObjectURL(u); this.decoding.delete(i); };
+        img.src = u;
       }
-      return -1;
+    }
+    // mantém decodificada só a janela em volta do playhead; libera o resto
+    keepWindow() {
+      if (!this.profile) return;
+      const c = Math.floor(this.pos), r = this.radius, n = this.profile.count;
+      for (const [k, b] of this.bmps) if (k < c - r - 2 || k > c + r + 2) { b.close && b.close(); this.bmps.delete(k); }
+      if (!this.near) return;
+      for (let d = 0; d <= r && this.decoding.size < 3; d++) {
+        if (c + d < n) this.decode(c + d);
+        if (d && c - d >= 0 && this.decoding.size < 3) this.decode(c - d);
+      }
     }
     setProgress(p) {
       if (!this.profile) return;
-      const n = this.profile.count;
-      // floor(progresso × total), limitado ao último: cada quadro (inclusive o último) ocupa o mesmo trecho de rolagem,
-      // então a cena termina exatamente no quadro que a próxima usa como primeiro
-      const i = Math.min(n - 1, Math.max(0, Math.floor(p * n)));
-      if (i !== this.target) { this.target = i; this.dirty = true; }
+      // quadro = floor(progresso × (total − 1)); a fração mistura com o quadro seguinte
+      const pos = Math.min(1, Math.max(0, p)) * (this.profile.count - 1);
+      if (Math.abs(pos - this.pos) > 1e-4) { this.pos = pos; this.dirty = true; }
     }
     resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.round(this.canvas.clientWidth * dpr), h = Math.round(this.canvas.clientHeight * dpr);
       if (w && h && (w !== this.canvas.width || h !== this.canvas.height)) {
-        this.canvas.width = w; this.canvas.height = h; this.dirty = true; this.drawn = -1;
+        this.canvas.width = w; this.canvas.height = h; this.layout = null; this.dirty = true; this.drawnPos = -1;
       }
       if (this.manifest) this.pickProfile();
     }
+    // cover + object-position (focus), mas a caixa "safe" (rosto) nunca sai da tela:
+    // se não couber, reduz a escala; se encostar na borda, desloca.
+    place(iw, ih) {
+      if (this.layout) return this.layout;
+      const c = this.canvas, cw = c.width, ch = c.height, P = this.profile;
+      const [fx, fy] = P.focus || [0.5, 0.5];
+      let s = Math.max(cw / iw, ch / ih);
+      const sb = P.safe;
+      if (sb) {
+        const bw = (sb[2] - sb[0]) * iw, bh = (sb[3] - sb[1]) * ih;
+        s = Math.min(s, (cw * 0.96) / bw, (ch * 0.96) / bh);
+      }
+      const dw = iw * s, dh = ih * s;
+      let dx = (cw - dw) * fx, dy = (ch - dh) * fy;
+      if (sb) {
+        const m = Math.min(cw, ch) * 0.02;
+        dx = Math.min(dx, cw - m - sb[2] * dw); dx = Math.max(dx, m - sb[0] * dw);
+        dy = Math.min(dy, ch - m - sb[3] * dh); dy = Math.max(dy, m - sb[1] * dh);
+      }
+      return (this.layout = { dx, dy, dw, dh, gap: dw < cw - 0.5 || dh < ch - 0.5 || dx > 0.5 || dy > 0.5 });
+    }
+    pick(i) {
+      if (this.bmps.has(i)) return [i, this.bmps.get(i)];
+      for (let d = 1; d <= this.radius + 2; d++) {      // pulou rápido: usa o vizinho mais próximo já pronto
+        if (this.bmps.has(i - d)) return [i - d, this.bmps.get(i - d)];
+        if (this.bmps.has(i + d)) return [i + d, this.bmps.get(i + d)];
+      }
+      return [-1, null];
+    }
     draw() {
-      if (!this.dirty || !this.profile) return;
-      const i = this.nearest(this.target);
-      if (i < 0) return;
-      if (i === this.drawn) { this.dirty = i !== this.target; return; }
-      const img = this.frames[i], c = this.canvas, cw = c.width, ch = c.height;
-      const iw = img.naturalWidth, ih = img.naturalHeight;
-      const s = Math.max(cw / iw, ch / ih), dw = iw * s, dh = ih * s;
-      const [fx, fy] = this.profile.focus || [0.5, 0.5];
-      // object-fit: cover + object-position (fx, fy): mesma regra do pôster, recorte idêntico
-      const dx = (cw - dw) * fx, dy = (ch - dh) * fy;
-      this.ctx.drawImage(img, dx, dy, dw, dh);
-      this.drawn = i; this.dirty = i !== this.target;
+      if (!this.dirty || !this.profile || !this.near) return;
+      const i = Math.floor(this.pos), f = this.pos - i;
+      const [ia, a] = this.pick(i);
+      if (!a) return;
+      const b = ia === i && f > 0.004 ? this.bmps.get(i + 1) : null;
+      const ctx = this.ctx, L = this.place(a.width || a.naturalWidth, a.height || a.naturalHeight);
+      if (L.gap) { ctx.fillStyle = DEEP; ctx.fillRect(0, 0, this.canvas.width, this.canvas.height); }
+      ctx.imageSmoothingQuality = 'high';
+      ctx.globalAlpha = 1; ctx.drawImage(a, L.dx, L.dy, L.dw, L.dh);
+      if (b) { ctx.globalAlpha = f; ctx.drawImage(b, L.dx, L.dy, L.dw, L.dh); ctx.globalAlpha = 1; }
+      this.drawnPos = this.pos;
+      // fica "sujo" enquanto o quadro exato ou o seguinte ainda não estiverem decodificados
+      this.dirty = ia !== i || (f > 0.004 && !b);
       if (!this.canvas.classList.contains('on')) this.canvas.classList.add('on');
     }
   }
@@ -147,9 +226,8 @@
 
   document.querySelectorAll('[data-scene]').forEach(section => {
     const film = section.querySelector('.film') ? new FrameFilm(section) : null;
-    if (film) films.push(film);
-
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
+    if (film) { film.tl = tl; films.push(film); }
     tl.set({}, {}, 1); // duração normalizada = 1 (progresso da rolagem)
 
     // .beat = bloco posicionado no palco; .item = bloco em fluxo (lista editorial). Mesma regra de tempo.
@@ -183,16 +261,13 @@
     if (!chained) section.classList.add('live');
     ScrollTrigger.create({
       trigger: section, start: 'top top', end: 'bottom bottom',
-      animation: tl, scrub: true,
+      // scrub suavizado: a timeline (texto + filme) persegue a rolagem com ~0,7 s de inércia
+      animation: tl, scrub: 0.7,
       // cena encadeada: assume a tela exatamente quando a anterior chega ao último quadro
       onToggle: self => chained && section.classList.toggle('live', self.progress > 0 || self.isActive),
       onLeaveBack: () => chained && section.classList.remove('live'),
       onEnter: () => section.classList.add('live'),
-      onUpdate: self => film && film.setProgress(self.progress),
-      onRefresh: self => {
-        if (chained) section.classList.toggle('live', self.progress > 0);
-        if (film) film.setProgress(self.progress);
-      },
+      onRefresh: self => { if (chained) section.classList.toggle('live', self.progress > 0); },
     });
 
     if (film) {
@@ -210,6 +285,8 @@
     }
   });
 
-  // um único laço de desenho para todos os filmes
-  gsap.ticker.add(() => { for (const f of films) f.draw(); });
+  // um único laço (ticker do GSAP, que também move o Lenis): playhead suavizado -> janela -> desenho
+  gsap.ticker.add(() => {
+    for (const f of films) { f.setProgress(f.tl.progress()); f.keepWindow(); f.draw(); }
+  });
 })();

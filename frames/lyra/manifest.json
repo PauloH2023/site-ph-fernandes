@@ -1,11 +1,12 @@
 {
   "mobile": {
-    "count": 90,
-    "width": 720,
-    "height": 1280,
+    "count": 70,
+    "width": 960,
+    "height": 1704,
     "path": "mobile/",
     "pad": 4,
     "ext": "webp",
+    "version": 1797203555,
     "focus": [
       0.5,
       0.36
@@ -23,6 +24,7 @@
       0.5,
       0.5
     ],
-    "screens": "provisorias"
+    "screens": "provisorias",
+    "version": 1797206571
   }
 }

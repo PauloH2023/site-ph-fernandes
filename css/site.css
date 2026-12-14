@@ -81,8 +81,8 @@ a { color: inherit; }
 /* cenas encadeadas: a seguinte sobrepõe o último quadro da anterior (sem corte seco).
    O palco só aparece quando a cena assume a tela; antes disso, a anterior segue visível. */
 .scene.chain { margin-top: calc(-1 * var(--vh)); }
-.scene.chain > .stage { visibility: hidden; }
-.scene.chain.live > .stage { visibility: visible; }
+.js .scene.chain > .stage { visibility: hidden; }
+.js .scene.chain.live > .stage, .static .scene.chain > .stage { visibility: visible; }
 .film { opacity: 0; transition: opacity .4s ease; }
 .film.on { opacity: 1; }
 
@@ -119,7 +119,8 @@ a { color: inherit; }
 .beat.caption { top: calc(50% + 4.6vw); bottom: auto; display: block; }
 .beat.with-caption { padding-bottom: 2vw; }
 .beat.with-lead { padding-bottom: 6vw; }
-.beat.caption .lead { margin-top: 1.4vw; max-width: 30vw; }
+.beat.caption .lead { margin-top: 1.4vw; max-width: 40vw; }
+.lead .line > span { white-space: nowrap; }
 .cap { font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--cream); }
 .cap b { color: var(--gold); font-weight: 700; margin-right: 14px; }
 .eyebrow .line > span { white-space: nowrap; }
@@ -212,3 +213,15 @@ a { color: inherit; }
   .copy { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) 5vh; }
   @media (orientation: landscape) { .copy { justify-content: center; } }
 }
+
+/* mesmo tratamento quando o JS liga o modo estático (Save-Data, rede lenta, falha de JS) */
+html.static .scene { height: auto; }
+html.static .scene.chain { margin-top: 0; }
+html.static .scene.chain > .stage { visibility: visible; }
+html.static .stage { position: relative; }
+html.static .beat.caption, html.static .beat.with-caption, html.static .beat.with-lead { padding: 0; }
+html.static .services { position: relative; min-height: var(--vh); }
+html.static .film, html.static .cue { display: none; }
+html.static .beat { position: relative; left: auto; top: auto; bottom: auto; transform: none; margin: 0 0 18px; }
+html.static .copy { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) 5vh; }
+@media (orientation: landscape) { html.static .copy { justify-content: center; } }
