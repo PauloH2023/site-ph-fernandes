@@ -125,15 +125,16 @@ def globe(W, H, cx, cy, R, lon0, grid_k, land_k, arc_k, pulse, seed=1):
             facing = np.clip(Z, 0, 1)
             dots = dot * land * on * inside * (0.35 + 0.65 * facing)
             limb = np.clip(1 - Z, 0, 1) ** 5 * inside
-            out += GOLD_HI * (dots * 1.35)[..., None] + GOLD * (g * 0.55 * (0.4 + 0.6 * facing))[..., None]
-            out += GOLD * (limb * 0.35 * grid_k)[..., None]
-            bod = np.maximum(bod, inside * 0.72 * smooth(0.0, 0.5, grid_k))
+            shade = 0.25 + 0.75 * facing ** 0.8          # luz lateral: relevo de esfera
+            out += GOLD_HI * (dots * 1.15 * shade)[..., None] + GOLD * (g * 0.32 * (0.3 + 0.7 * facing))[..., None]
+            out += GOLD * (limb * 0.16 * grid_k)[..., None]
+            bod = np.maximum(bod, inside * 0.86 * smooth(0.0, 0.5, grid_k))   # corpo escuro: a esfera se lê
         else:
             out += GOLD * (g * 0.16)[..., None]   # grade do hemisfério de trás, transparente
     # halo externo: dourado + ciano discreto (~10%)
     halo = np.exp(-((r - 1) / 0.022) ** 2)
     halo2 = np.exp(-np.clip(r - 1, 0, None) / 0.18) * (r >= 1)
-    out += (GOLD_HI * (halo * 0.38)[..., None] + GOLD * (halo2 * 0.16)[..., None] + CYAN * (halo2 * 0.07)[..., None]) * smooth(0, 0.6, grid_k)
+    out += (GOLD_HI * (halo * 0.22)[..., None] + GOLD * (halo2 * 0.08)[..., None] + CYAN * (halo2 * 0.05)[..., None]) * smooth(0, 0.6, grid_k)
     # arcos de dados a partir de Natal
     if arc_k > 0:
         acc = np.zeros(X.shape, np.float32)
@@ -158,7 +159,7 @@ def globe(W, H, cx, cy, R, lon0, grid_k, land_k, arc_k, pulse, seed=1):
             # cabeça do arco brilhante
             if 0 < p < 1 and ok[-1]:
                 acc[int(py[-1]), int(px[-1])] += 6
-        acc = gaussian_filter(acc, 0.8 * ss) * 2.2 + gaussian_filter(acc, 4 * ss) * 3
+        acc = gaussian_filter(acc, 0.8 * ss) * 1.8 + gaussian_filter(acc, 4 * ss) * 1.4
         out += GOLD_HI * acc[..., None]
     # Natal: ponto pulsante
     nv = ll2xyz(*CITIES["Natal"]) @ rot_mats(lon0, -18).T
@@ -229,7 +230,7 @@ def render(P, name):
             add, body = globe(W, H, gcx, gcy, R, lon0, grid_k, land_k, arc_k, pulse)
             frame = frame * (1 - body[..., None]) + NAVY * 0.6 * body[..., None] + add
             bloom = gaussian_filter(add.mean(2), 10 * (W / 1600) + 3)
-            frame = frame + GOLD_HI * (bloom * 0.9)[..., None]
+            frame = frame + GOLD_HI * (bloom * 0.30)[..., None]
         # partículas subindo da plataforma para o globo
         pk = smooth(0.02, 0.10, t) * (1 - smooth(0.50, 0.70, t))
         if pk > 0:
@@ -248,7 +249,7 @@ def render(P, name):
             r = lerp(0.09 * min(W, H), R * 0.9, ease_io(smooth(0.06, 0.18, t)))
             dd = np.sqrt((xx - ocx) ** 2 + (yy - ocy) ** 2) / r
             core = np.exp(-dd ** 2 * 2.2); halo = np.exp(-dd ** 2 * 0.25); cy_ = np.exp(-((dd - 1.6) / 0.5) ** 2)
-            frame = frame + (GOLD_HI * (core * 1.6)[..., None] + GOLD * (halo * 0.45)[..., None] + CYAN * (cy_ * 0.10)[..., None]) * orb_k
+            frame = frame + (GOLD_HI * (core * 1.0)[..., None] + GOLD * (halo * 0.25)[..., None] + CYAN * (cy_ * 0.06)[..., None]) * orb_k
         # entrada: começa idêntico ao último quadro da Cena 2
         a = smooth(0.0, 0.04, t)
         frame = L0 * (1 - a) + frame * a
