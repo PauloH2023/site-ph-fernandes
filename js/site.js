@@ -10,8 +10,12 @@
   'use strict';
 
   const conn = navigator.connection || {};
+  // Estático só quando a pessoa pediu (movimento reduzido / economia de dados) ou a rede é 2G de fato.
+  // '3g' saiu daqui: o Chrome rotula assim qualquer desktop com rede um pouco lenta, e o site inteiro
+  // virava pôster parado (foi o "site estático" da inspeção do MAPA-CENAS-SITE). Os quadros já
+  // carregam progressivos e com pôster-first; rede lenta só demora mais a ficar nítida.
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    || conn.saveData === true || /(^|-)2g$|^3g$/.test(conn.effectiveType || '');
+    || conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || '');
   if (reduced) document.documentElement.classList.add('static');   // pôster por cena, sem pin
   const isPortrait = () => innerHeight > innerWidth;
 
@@ -47,6 +51,63 @@
   ScrollTrigger.config({ ignoreMobileResize: true });
   // fontes chegam depois do 1º cálculo: recalcula as pistas (SKILL-06)
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+  // ---------- CENA 4 · SERVIÇOS: cartões pousam um por vez, o preço pousa por último ----------
+  // O pouso é um estado (.pousou), nunca uma posição do scrub: entrou, pousou, ficou (sem replay).
+  // Desktop com altura suficiente: cena presa de 300vh e os 5 cartões pousam na timeline da pista.
+  // Senão: fluxo normal e cada cartão pousa ao entrar na tela.
+  const svc = document.getElementById('servicos');
+  const vit = document.getElementById('vitrine');
+  const vh = () => innerHeight;
+  if (svc) {
+    document.documentElement.classList.add('seq');
+    const cards = [...svc.querySelectorAll('.pkg')];
+    const stage = svc.querySelector('.svc-stage');
+    const pousa = c => c.classList.add('pousou');
+    const ate = p => cards.forEach((c, i) => { if (p >= 0.05 + i * 0.12) pousa(c); });
+    let triggers = [];
+    svc._monta = () => {
+      triggers.forEach(t => t.kill()); triggers = [];
+      svc.classList.toggle('pin-on', innerWidth >= 1024 && vh() >= 640);
+      if (svc.classList.contains('pin-on') && stage.scrollHeight > vh() + 2) svc.classList.remove('pin-on');   // não cabe: sem pin
+      if (svc.classList.contains('pin-on')) {
+        triggers.push(ScrollTrigger.create({ trigger: svc, start: 'top top', end: 'bottom bottom',
+          onUpdate: s => ate(s.progress), onRefresh: s => ate(s.progress), onLeave: () => cards.forEach(pousa) }));
+      } else {
+        cards.forEach(c => triggers.push(ScrollTrigger.create({ trigger: c, start: 'top 90%', once: true, onEnter: () => pousa(c) })));
+      }
+    };
+    svc._monta();
+  }
+
+  // ---------- CENA 5 · VITRINE: trilho horizontal preso, dirigido pela rolagem vertical ----------
+  if (vit) {
+    const track = vit.querySelector('.vit-track');
+    let tw = null;
+    vit._monta = () => {
+      if (tw) { tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); tw = null; }
+      gsap.set(track, { x: 0 });
+      vit.classList.toggle('pin-on', innerWidth >= 1024 && vh() >= 600);
+      if (!vit.classList.contains('pin-on')) { vit.style.height = ''; return; }
+      const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+      vit.style.height = (vh() + dist()) + 'px';
+      vit.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));   // os cartões entram pelo trilho
+      tw = gsap.to(track, { x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: vit, start: 'top top', end: 'bottom bottom', scrub: 0.7, invalidateOnRefresh: true } });
+    };
+    vit._monta();
+  }
+  // trocou de faixa (girou o tablet, redimensionou a janela): remonta as duas cenas e remede tudo
+  let faixa = [innerWidth >= 1024, vh() >= 640];
+  addEventListener('resize', () => {
+    clearTimeout(vit && vit._t);
+    const t = setTimeout(() => {
+      const f = [innerWidth >= 1024, vh() >= 640];
+      if (f[0] !== faixa[0] || f[1] !== faixa[1]) { faixa = f; svc && svc._monta(); vit && vit._monta(); ScrollTrigger.refresh(); }
+      else if (vit && vit.classList.contains('pin-on')) { vit._monta(); ScrollTrigger.refresh(); }
+    }, 250);
+    if (vit) vit._t = t;
+  });
 
   // ---------- Lenis (rolagem suave) acoplado ao ticker do GSAP ----------
   let lenis = null;

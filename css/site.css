@@ -350,3 +350,70 @@ html.static .h-scene .h-fade { display: none; }
 .demo-abrir { transition: color .2s, border-color .2s; }
 .demo-abrir:hover { color: var(--gold-hi); border-color: var(--gold-hi); }
 @media (prefers-reduced-motion: reduce) { .flow-section .demo:hover, .flow-section .pkg:hover, .pill:active { transform: none; } }
+
+/* ======================================================================
+   CENA 4 · SERVIÇOS — "o preço pousa por último" (MAPA-CENAS-SITE.md)
+   CSS base PARADO: tudo visível. O movimento só existe com JS + movimento
+   permitido (html.seq). Easing único expo-out; sem back/elástico/bounce.
+   O preço nunca depende do scrub: o cartão recebe .pousou uma vez e fica.
+   ====================================================================== */
+:root { --expo: cubic-bezier(.16, 1, .3, 1); --sobe: 24px; --d-card: .6s; --d-in: .45s; --k: 1; }
+@media (max-width: 1023px) { :root { --sobe: 16px; --d-card: .51s; --d-in: .38s; --k: .85; } }
+.pkg-preco { overflow: hidden; }
+.pkg-preco .pm { display: block; font: inherit; color: inherit; letter-spacing: normal; }  /* a máscara não herda a regra do rótulo "a partir de" */
+.pkg-premium .pkg-preco { position: relative; padding-bottom: 7px; }
+@media (prefers-reduced-motion: no-preference) {
+  html.seq #servicos .pkg { opacity: 0; transform: translateY(var(--sobe));
+    transition: opacity var(--d-card) var(--expo), transform var(--d-card) var(--expo), border-color .25s; }
+  html.seq #servicos .pkg > :not(.pkg-preco) { opacity: 0; transform: translateY(10px);
+    transition: opacity var(--d-in) var(--expo), transform var(--d-in) var(--expo); }
+  html.seq #servicos .pkg .pm { transform: translateY(110%); transition: transform var(--d-in) var(--expo); }
+  /* follow-through: nome -> descrição -> botão -> PREÇO por último (stagger ~70ms) */
+  html.seq #servicos .pkg .selo { transition-delay: calc(.06s * var(--k)); }
+  html.seq #servicos .pkg .pkg-nome { transition-delay: calc(.13s * var(--k)); }
+  html.seq #servicos .pkg .demo-desc { transition-delay: calc(.20s * var(--k)); }
+  html.seq #servicos .pkg .demo-acoes { transition-delay: calc(.27s * var(--k)); }
+  html.seq #servicos .pkg .pm { transition-delay: calc(.34s * var(--k)); }
+  html.seq #servicos .pkg.pousou, html.seq #servicos .pkg.pousou > * { opacity: 1; transform: none; }
+  html.seq #servicos .pkg.pousou .pm { transform: none; }
+  html.seq #servicos .pkg.pousou:hover { transform: translateY(-2px); }
+}
+/* filete dourado único sob o preço do Premium: uma passada, sem loop; desligado abaixo de 1024px */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  html.seq #servicos .pkg-premium .pkg-preco::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; opacity: 0;
+    background: linear-gradient(90deg, rgba(201,162,39,0), rgba(201,162,39,.35), rgba(201,162,39,0)) no-repeat; background-size: 45% 100%; background-position: -60% 0; }
+  html.seq #servicos .pkg-premium.pousou .pkg-preco::after { animation: filete .6s var(--expo) .82s 1 both; }
+}
+@keyframes filete { 0% { opacity: 1; background-position: -60% 0; } 100% { opacity: 0; background-position: 160% 0; } }
+
+/* desktop: cena presa (pista 300vh). O JS só liga .pin-on se o palco couber na tela. */
+.svc-cena.pin-on { height: 300vh; padding: 0; }
+.svc-cena.pin-on .svc-stage { position: sticky; top: 0; height: var(--vh, 100vh); display: grid; grid-template-columns: minmax(250px, .75fr) 2.25fr;
+  gap: 3.5vw; align-items: center; padding: 84px var(--pad) 3vh; }
+.svc-cena.pin-on .sec-intro { margin-bottom: 0; }
+.svc-cena.pin-on .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.svc-cena.pin-on .pkg { padding: 22px 22px 20px; gap: 8px; }
+.svc-cena.pin-on .pkg-nome { font-size: clamp(22px, 1.8vw, 34px); }
+.svc-cena.pin-on .pkg-preco { font-size: clamp(24px, 1.9vw, 34px); }
+.svc-cena.pin-on .demo-desc { font-size: 14.5px; }
+@media (min-width: 1600px) { .svc-cena.pin-on .svc-stage { padding-left: max(var(--pad), calc((100vw - 1640px) / 2)); padding-right: max(var(--pad), calc((100vw - 1640px) / 2)); } .svc-cena.pin-on .pkg { padding: 28px 28px 24px; gap: 10px; } .svc-cena.pin-on .demo-desc { font-size: 15.5px; } }
+
+/* ======================================================================
+   CENA 5 · VITRINE — trilho horizontal preso, dirigido pela rolagem vertical
+   (SKILL-31). Celular/tela baixa/movimento reduzido: pilha vertical.
+   ====================================================================== */
+.vit-img { overflow: hidden; border-radius: 14px; border: 1px solid rgba(201,162,39,.25); background: var(--navy-deep); }
+.vit-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; display: block; }
+.demo .vit-img { margin-bottom: 6px; }
+.case-card .vit-img { border-radius: 0; border: 0; margin-bottom: 18px; }
+.case-card .vit-img img { aspect-ratio: 16 / 10; object-position: 50% 50%; margin: 0; }
+.cards-vit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .cards-vit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .cards-vit { grid-template-columns: 1fr; gap: 18px; } }
+.vit.pin-on { padding: 0; }
+.vit.pin-on .vit-stage { position: sticky; top: 0; height: var(--vh, 100vh); overflow: hidden; display: flex; align-items: center; }
+.vit.pin-on .vit-track { display: flex; align-items: center; gap: 5vw; padding: 70px var(--pad) 0; will-change: transform; }
+.vit.pin-on .sec-intro { flex: 0 0 min(30vw, 480px); margin: 0; }
+.vit.pin-on .cards-vit { display: flex; gap: 3vw; }
+.vit.pin-on .cards-vit > article { flex: 0 0 min(34vw, 560px, 58vh); opacity: 1; transform: none; }
+.vit.pin-on .vit-img img { aspect-ratio: 16 / 11; }

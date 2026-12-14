@@ -145,72 +145,74 @@
   </section>
 
   <!-- ============ CENA 4 · SERVIÇOS ============
-       Seção em fluxo normal (sem pin): todos os cartões estão no documento e surgem um a um na rolagem
-       (IntersectionObserver). Nasce do marinho em que o NEXUS termina. -->
-  <section class="flow-section" id="servicos">
+       Cena presa no desktop (pista ~300vh): os cartões pousam um por vez na timeline da rolagem e o
+       PREÇO POUSA POR ÚLTIMO, por máscara (MAPA-CENAS-SITE.md, Cena 4). O preço nunca depende do scrub:
+       entrou, pousou, ficou. Celular/tela baixa: fluxo normal, cada cartão pousa ao entrar na tela.
+       Sem JS ou com movimento reduzido: tudo visível de imediato. -->
+  <section class="flow-section svc-cena" id="servicos">
+   <div class="svc-stage">
     <div class="sec-intro reveal">
             <p class="eyebrow"><span class="line"><span>Serviços · o que eu construo</span></span></p>
             <h2 class="title"><span class="line"><span>Do site</span></span><span class="line"><span class="gold">ao app</span></span></h2>
             <p class="lead"><span class="line"><span>Landing pages, sites institucionais e</span></span><span class="line"><span>premium, aplicativos web sob medida</span></span><span class="line"><span>e manutenção. Fale direto com quem constrói.</span></span></p>
           </div>
     <div class="cards cards-3">
-          <article class="reveal pkg">
+          <article class="pkg">
             <p class="selo">Pacote 01</p>
             <h3 class="pkg-nome">Landing page</h3>
-            <p class="pkg-preco"><span>a partir de</span> R$ 790</p>
+            <p class="pkg-preco"><span class="pm"><span>a partir de</span> R$ 790</span></p>
             <p class="demo-desc">Uma página única e rápida que apresenta a sua oferta e leva o cliente direto para o seu WhatsApp.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20landing%20page." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="reveal pkg">
+          <article class="pkg">
             <p class="selo">Pacote 02</p>
             <h3 class="pkg-nome">Site institucional</h3>
-            <p class="pkg-preco"><span>a partir de</span> R$ 1.900</p>
+            <p class="pkg-preco"><span class="pm"><span>a partir de</span> R$ 1.900</span></p>
             <p class="demo-desc">O endereço do seu negócio na internet: serviços, sobre, localização e contato, com o seu domínio.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20institucional." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="reveal pkg">
+          <article class="pkg pkg-premium">
             <p class="selo">Pacote 03</p>
             <h3 class="pkg-nome">Site premium</h3>
-            <p class="pkg-preco"><span>a partir de</span> R$ 3.900</p>
+            <p class="pkg-preco"><span class="pm"><span>a partir de</span> R$ 3.900</span></p>
             <p class="demo-desc">Direção de arte, fotografia e animação cinematográfica sob medida — no padrão deste site.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20premium." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="reveal pkg">
+          <article class="pkg">
             <p class="selo">Pacote 04</p>
             <h3 class="pkg-nome">Aplicativo web sob medida</h3>
-            <p class="pkg-preco"><span>a partir de</span> R$ 4.900</p>
+            <p class="pkg-preco"><span class="pm"><span>a partir de</span> R$ 4.900</span></p>
             <p class="demo-desc">Um sistema feito para o processo do seu negócio, com login, painel e dados organizados.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20aplicativo%20web%20sob%20medida." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="reveal pkg">
+          <article class="pkg">
             <p class="selo">Contínuo</p>
             <h3 class="pkg-nome">Manutenção</h3>
-            <p class="pkg-preco">sob consulta</p>
+            <p class="pkg-preco"><span class="pm">sob consulta</span></p>
             <p class="demo-desc">Ajustes, atualizações e suporte para manter o seu site ou aplicativo no ar e em dia.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20falar%20sobre%20manuten%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="reveal pkg case-card">
-            <img src="assets/sapatosa-case.webp" alt="Boutique de calçados com o celular sobre o balcão — case SAPATOSA" width="960" height="540" loading="lazy">
-            <p class="selo">Case · em produção</p>
-            <h3 class="pkg-nome">SAPATOSA</h3>
-            <p class="demo-desc">Aplicativo sob medida para cliente, em produção.</p>
-          </article>
     </div>
+   </div>
   </section>
 
 
 
   <!-- ============ VITRINE · demonstrações (entre Serviços e Sobre) ============
-       Fluxo normal, cartões surgem na rolagem. As demos (fictícias) ficam em /demos/ desta mesma prévia;
+       Desktop: trilho horizontal preso, dirigido pela rolagem vertical (SKILL-31): os cartões desfilam
+       de lado. Celular/tela baixa/movimento reduzido: pilha vertical, cartões surgem na rolagem. As demos (fictícias) ficam em /demos/ desta mesma prévia;
        para trocar por outra URL, edite data-demo. Vazio = "link em breve", sem link. -->
-  <section class="flow-section" id="vitrine">
+  <section class="flow-section vit" id="vitrine">
+   <div class="vit-stage">
+    <div class="vit-track">
     <div class="sec-intro reveal">
             <p class="eyebrow"><span class="line"><span>Vitrine · demonstrações</span></span></p>
             <h2 class="title"><span class="line"><span>Toque</span></span><span class="line"><span class="gold">e teste</span></span></h2>
             <p class="lead"><span class="line"><span>Sites de demonstração prontos para</span></span><span class="line"><span>abrir no celular. Seu negócio pode ter</span></span><span class="line"><span>um assim — <strong class="preco">a partir de R$ 790</strong>.</span></span></p>
           </div>
-    <div class="cards cards-2">
+    <div class="cards cards-vit">
           <article class="reveal demo" data-demo="demos/barbearia/">
+            <div class="vit-img"><img src="assets/demo-barbearia.webp" alt="Tela inicial da demonstração de barbearia" width="960" height="600" loading="lazy"></div>
             <p class="selo"><span class="on">Demonstração — toque e teste</span><span class="off">Demonstração — link em breve</span></p>
             <h3 class="demo-nome">Barbearia</h3>
             <p class="demo-desc">Agenda, serviços e preços para barbearias.</p>
@@ -220,6 +222,7 @@
             </div>
           </article>
           <article class="reveal demo" data-demo="demos/petshop/">
+            <div class="vit-img"><img src="assets/demo-petshop.webp" alt="Tela inicial da demonstração de pet shop" width="960" height="600" loading="lazy"></div>
             <p class="selo"><span class="on">Demonstração — toque e teste</span><span class="off">Demonstração — link em breve</span></p>
             <h3 class="demo-nome">Pet Shop</h3>
             <p class="demo-desc">Banho, tosa e produtos para pet shops.</p>
@@ -228,7 +231,15 @@
               <a class="demo-abrir" href="#" target="_blank" rel="noopener">Abrir demonstração ↗</a>
             </div>
           </article>
+          <article class="reveal pkg case-card">
+            <div class="vit-img"><img src="assets/sapatosa-case.webp" alt="Boutique de calçados com o celular sobre o balcão — case SAPATOSA" width="960" height="540" loading="lazy"></div>
+            <p class="selo">Case · em produção</p>
+            <h3 class="pkg-nome">SAPATOSA</h3>
+            <p class="demo-desc">Aplicativo sob medida para cliente, em produção.</p>
+          </article>
     </div>
+    </div>
+   </div>
   </section>
 
 
