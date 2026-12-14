@@ -7,7 +7,7 @@ Nada vai para a `main` nem para o domínio oficial sem o "pode publicar" do PH.
 
 | # | Item | O que falta | Onde mexer |
 |---|---|---|---|
-| B1 | Vitrine — links das demos Barbearia e Pet Shop | As demos foram construídas em 14/12 (`~/workspace/demo-don-cortez-barbearia`, pet shop em seguida), mas a criação dos repositórios no GitHub ficou bloqueada nesta sessão — sem repo, sem prévia na Vercel, sem URL. Os cartões seguem com "Demonstração — link em breve"; o "Quero um assim" (WhatsApp) funciona. | `index.html`, atributo `data-demo="https://..."` de cada `<article class="demo">`. Com a URL preenchida, o selo vira "toque e teste" e aparece "Abrir demonstração ↗". |
+| B1 | ~~Vitrine — links das demos~~ **RESOLVIDO em 14/12** | As duas demos fictícias (Don Cortez e Patinhas & Cia) agora são servidas dentro desta prévia em `/demos/barbearia/` e `/demos/petshop/` (com noindex). Os cartões mostram "toque e teste" e "Abrir demonstração ↗". Quando as demos ganharem repositório e URL próprios, basta trocar o `data-demo`. | `index.html`, `data-demo` de cada `<article class="demo">`. |
 | B2 | ~~Briefs das landings~~ | **Resolvido em 14/12:** briefs lidos do repo privado `PauloH2023/ph-briefs`. | — |
 | B3 | Telas reais do LYRA ONE | Aguardam o PR de tema do app (decisão do PH). Hoje: telas provisórias com valores fictícios. | Salvar `saldo.png`, `dividas.png`, `relatorios.png` em `assets/src/lyra-telas/` e rodar `python tools/gen_lyra.py`. |
 | B4 | Demo "Gêmeas" | Citada no índice da biblioteca como demo ASSINATURA, mas sem nicho/URL conhecidos — não entrou na Vitrine. | Novo `<article class="demo">` na seção `#vitrine`. |
@@ -66,3 +66,13 @@ Mantidos de propósito (conflitam com o briefing do PH — decisão dele):
 | Retrato do hero cortado à direita / close extremo | Resolvido na origem (quadros refeitos): retrato inteiro dentro do quadro, bordas esfumadas, zoom final 1,04 |
 | Retrato do Sobre cortado à direita | Resolvido (quadros refeitos): foto esfumada também à direita, um pouco menor e mais ao centro |
 | Emenda hero → LYRA após refazer o hero | 8 primeiros quadros de transição do LYRA refeitos (conteúdo aprovado do LYRA intocado); diferença na emenda < 1 nível |
+
+## Maratona — Fase A (14/12, commits 556132b e dec1931)
+
+- **Imagem de compartilhamento (OG):** `og:image` aponta para `https://site-ph-fernandes.vercel.app/assets/og.jpg` (endereço absoluto, exigido pelo WhatsApp e pelas redes). Ela só aparece depois do merge na main. Na prévia, o cartão do link fica sem imagem, e isso é esperado.
+- **QA 390/1920 (dec1931):** sem erro de JS, sem requisição falha, sem rolagem lateral. Corrigido: (1) tela e meia só de marinho entre o fim do NEXUS e o Serviços (agora o Serviços sobe por cima da metade final do NEXUS, só no modo animado); (2) o link "Abrir demonstração ↗" tinha 33 px de altura e passou a ter 44 px. Os alertas de "tela vazia" que sobraram são telas tipográficas (Serviços e Contato) sobre fundo marinho, com texto: não são vazio de verdade. O alerta "canvas não desenhou" no topo do celular é falso: a captura sai antes do primeiro quadro e o pôster com o retrato já está na tela.
+- **Prévia:** https://site-ph-fernandes-nkhjszx6j-paulofjsan-9223.vercel.app/ (link de acesso válido até 15/12, 08:59).
+
+## Incidente — prévia da Gêmeas ficou pública por ~1 minuto (14/12)
+
+O primeiro deploy por API do projeto `landing-gemeas-salao` virou "production", e a Vercel não protege produção por padrão. Por cerca de 1 minuto, `landing-gemeas-salao.vercel.app` respondeu 200 (aberto, com noindex). Corrigido na hora: proteção da Vercel em **todos** os endereços. Os três endereços agora respondem 302 (login). A página não tem preço nem dado sensível além do WhatsApp e do endereço públicos do salão. Regra adotada: projeto de cliente real é criado já protegido, antes do primeiro deploy (feito assim com a Águia Cell).
