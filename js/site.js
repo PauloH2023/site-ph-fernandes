@@ -65,6 +65,9 @@
         this.manifest = m; this.pickProfile();
       });
       new ResizeObserver(() => this.resize()).observe(this.canvas);
+      // visível: só a cena na tela desenha. near (±1 tela): decodifica/mantém a janela.
+      new IntersectionObserver(es => { this.visible = es.some(e => e.isIntersecting); this.dirty = true; })
+        .observe(section);
       new IntersectionObserver(es => {
         this.near = es.some(e => e.isIntersecting); this.dirty = true;
         if (!this.near) this.release();   // cena longe da tela: devolve toda a RAM decodificada (SKILL-28)
@@ -161,9 +164,11 @@
     }
     setProgress(p) {
       if (!this.profile) return;
-      // quadro = floor(progresso × (total − 1)); a fração mistura com o quadro seguinte
-      const pos = Math.min(1, Math.max(0, p)) * (this.profile.count - 1);
-      if (Math.abs(pos - this.pos) > 1e-4) { this.pos = pos; this.dirty = true; }
+      // quadro = floor(progresso × (total − 1)); a fração mistura com o seguinte em SUB degraus fixos:
+      // o canvas só redesenha quando muda de degrau (SKILL-02: nada de draw sem mudança)
+      const SUB = 4;
+      const pos = Math.round(Math.min(1, Math.max(0, p)) * (this.profile.count - 1) * SUB) / SUB;
+      if (pos !== this.pos) { this.pos = pos; this.dirty = true; }
     }
     resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -203,19 +208,18 @@
       return [-1, null];
     }
     draw() {
-      if (!this.dirty || !this.profile || !this.near) return;
+      if (!this.dirty || !this.profile || !this.visible) return;
       const i = Math.floor(this.pos), f = this.pos - i;
       const [ia, a] = this.pick(i);
       if (!a) return;
       const b = ia === i && f > 0.004 ? this.bmps.get(i + 1) : null;
       const ctx = this.ctx, L = this.place(a.width || a.naturalWidth, a.height || a.naturalHeight);
       if (L.gap) { ctx.fillStyle = DEEP; ctx.fillRect(0, 0, this.canvas.width, this.canvas.height); }
-      ctx.imageSmoothingQuality = 'high';
       ctx.globalAlpha = 1; ctx.drawImage(a, L.dx, L.dy, L.dw, L.dh);
       if (b) { ctx.globalAlpha = f; ctx.drawImage(b, L.dx, L.dy, L.dw, L.dh); ctx.globalAlpha = 1; }
       this.drawnPos = this.pos;
-      // fica "sujo" enquanto o quadro exato ou o seguinte ainda não estiverem decodificados
-      this.dirty = ia !== i || (f > 0.004 && !b);
+      // quando o quadro exato/seguinte terminar de decodificar, decode() marca dirty de novo
+      this.dirty = false;
       if (!this.canvas.classList.contains('on')) this.canvas.classList.add('on');
     }
   }
@@ -253,6 +257,9 @@
         tl.to(beat, { autoAlpha: 0, duration: AT.out * 0.35, ease: 'none' }, tOut + AT.out * 0.75);
       }
     });
+    // véu que só entra depois da emenda (cena que nasce do marinho liso da anterior)
+    section.querySelectorAll('.scrim[data-in]').forEach(el =>
+      tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.10 }, parseFloat(el.dataset.in)));
     // elementos que só saem de cena (dica "Role", véu no fim da cena que deságua no marinho)
     section.querySelectorAll('.cue[data-out], .scrim[data-out]').forEach(el =>
       tl.to(el, { autoAlpha: 0, duration: el.classList.contains('scrim') ? 0.12 : 0.03 }, parseFloat(el.dataset.out)));

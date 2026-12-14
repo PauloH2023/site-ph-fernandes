@@ -135,33 +135,60 @@
   </section>
 
   <!-- ============ CENA 4 · SERVIÇOS ============
-       Marinho limpo, tipografia editorial, sem filme. Assume a tela no marinho em que o NEXUS termina.
-       Por ora é a última cena: a lista completa fica na tela até o fim (sem rolagem vazia).
-       Com a Cena 5, os itens ganham data-out e a cena volta a terminar em marinho puro. -->
-  <section class="scene chain typo" id="servicos" data-scene="servicos" style="--track: 300vh">
+       Marinho limpo, tipografia editorial, sem filme. Assume a tela no marinho em que o NEXUS termina
+       e termina em marinho puro (ponto de partida da Cena 5). -->
+  <section class="scene chain typo" id="servicos" data-scene="servicos" style="--track: 340vh">
     <div class="stage">
       <div class="services">
-        <p class="eyebrow item" data-in="0.03"><span class="line"><span>Serviços · o que eu construo</span></span></p>
+        <p class="eyebrow item" data-in="0.03" data-out="0.88"><span class="line"><span>Serviços · o que eu construo</span></span></p>
         <ol class="svc-list">
-          <li class="item" data-in="0.07" data-dim="0.23" data-relight="0.70">
+          <li class="item" data-in="0.07" data-dim="0.23" data-relight="0.70" data-out="0.88">
             <p class="svc"><span class="line n"><span>01</span></span><span class="line"><span>Landing pages</span></span></p>
           </li>
-          <li class="item" data-in="0.23" data-dim="0.39" data-relight="0.70">
+          <li class="item" data-in="0.23" data-dim="0.39" data-relight="0.70" data-out="0.88">
             <p class="svc"><span class="line n"><span>02</span></span><span class="line"><span>Sites institucionais e premium</span></span></p>
           </li>
-          <li class="item" data-in="0.39" data-dim="0.55" data-relight="0.70">
+          <li class="item" data-in="0.39" data-dim="0.55" data-relight="0.70" data-out="0.88">
             <p class="svc"><span class="line n"><span>03</span></span><span class="line"><span>Aplicativos web sob medida</span></span></p>
           </li>
-          <li class="item" data-in="0.55">
+          <li class="item" data-in="0.55" data-out="0.88">
             <p class="svc"><span class="line n"><span>04</span></span><span class="line"><span>Manutenção</span></span></p>
           </li>
         </ol>
-        <p class="case item" data-in="0.74"><span class="line"><span><span class="tag">Case</span>&nbsp;&nbsp;<strong>SAPATOSA</strong> — aplicativo sob medida para cliente, em produção</span></span></p>
+        <p class="case item" data-in="0.74" data-out="0.90"><span class="line"><span><span class="tag">Case</span>&nbsp;&nbsp;<strong>SAPATOSA</strong> — aplicativo sob medida para cliente, em produção</span></span></p>
       </div>
     </div>
   </section>
 
-  <!-- CENA 5 · QUEM CONSTRÓI → <section class="scene" id="sobre"    data-scene="sobre"    data-frames="frames/sobre/"> -->
+  <!-- ============ CENA 5 · QUEM CONSTRÓI ============
+       Nasce do marinho da Cena 4: contorno de luz -> retrato real do PH sorrindo -> volta à sombra
+       e o monograma se forma (gancho da Cena 6). Por ora é a última cena: o monograma fica na tela até o fim. -->
+  <section class="scene chain" id="sobre" data-scene="sobre" data-frames="frames/sobre/" style="--track: 360vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
+    <div class="stage">
+      <picture class="poster">
+        <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/sobre/mobile/0035.webp" width="960" height="1704">
+        <source media="(prefers-reduced-motion: reduce)" srcset="frames/sobre/desktop/0060.webp" width="1600" height="900">
+        <source media="(orientation: portrait)" srcset="frames/sobre/mobile/0001.webp" width="960" height="1704">
+        <img src="frames/sobre/desktop/0001.webp" width="1600" height="900" loading="lazy" alt="Paulo Henrique Fernandes sorrindo, de camiseta vinho, em retrato com luz dourada sobre fundo marinho">
+      </picture>
+      <canvas class="film" aria-hidden="true"></canvas>
+      <div class="scrim" data-in="0.04" data-out="0.80" aria-hidden="true"></div>
+
+      <div class="copy">
+        <div class="beat with-lead" data-in="0.20" data-out="0.76" style="--lead-h: 64px">
+          <p class="eyebrow"><span class="line"><span>Sobre</span></span></p>
+          <h2 class="title"><span class="line"><span>Quem</span></span><span class="line"><span class="gold">constrói</span></span></h2>
+        </div>
+        <div class="beat caption" data-in="0.30" data-out="0.74">
+          <p class="lead">
+            <span class="line"><span>Paulo Henrique Fernandes —</span></span>
+            <span class="line"><span>Desenvolvedor de Produtos com IA, Natal/RN.</span></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- LOJA (futura)          → <section class="plain" id="loja">  o link "Loja" da nav aparece sozinho quando a seção existir -->
 
 

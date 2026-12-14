@@ -119,6 +119,9 @@ a { color: inherit; }
 .beat.caption { top: calc(50% + 4.6vw); bottom: auto; display: block; }
 .beat.with-caption { padding-bottom: 2vw; }
 .beat.with-lead { padding-bottom: 6vw; }
+.beat.caption .lead + .lead { margin-top: 0; }
+#sobre .beat.caption { top: calc(50% + 7.2vw); }   /* título em 2 linhas */
+#sobre .beat.with-lead { padding-bottom: 4vw; }
 .beat.caption .lead { margin-top: 1.4vw; max-width: 40vw; }
 .lead .line > span { white-space: nowrap; }
 .cap { font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--cream); }
@@ -146,7 +149,8 @@ a { color: inherit; }
   .cue { display: none; }
   .beat.caption { top: auto; bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
   .beat.with-caption { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + 34px); }
-  .beat.with-lead { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + 96px); }
+  .beat.with-lead { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + var(--lead-h, 96px)); }
+  #sobre .beat.caption { top: auto; }
   .beat.caption .lead { margin-top: 0; max-width: none; font-size: 15.5px; }
   .cap { font-size: 11px; }
 }
