@@ -22,6 +22,18 @@
     if (open) { if (url) open.href = url; else open.remove(); }
   });
 
+  // Cartões e blocos em fluxo: surgem um a um ao entrar na tela (funciona sem pin e sem GSAP)
+  const rv = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const sib = [...e.target.parentElement.children].filter(x => x.classList.contains('reveal'));
+      e.target.style.transitionDelay = (Math.max(0, sib.indexOf(e.target)) % 3) * 0.09 + 's';
+      e.target.classList.add('in'); io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    rv.forEach(el => io.observe(el));
+  } else rv.forEach(el => el.classList.add('in'));
+
   // Links da nav só aparecem se a seção existir (Loja futura entra sem rebuild)
   document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
     if (!document.querySelector(a.getAttribute('href'))) a.hidden = true;

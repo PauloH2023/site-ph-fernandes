@@ -27,10 +27,11 @@ GOLD_HI = np.array([255, 222, 140], np.float32) / 255
 PROFILES = {
     # foco = ponto da imagem mantido no recorte "cover" (x, y em 0..1)
     # safe = caixa do rosto (já com o zoom máximo): o site nunca a deixa sair da tela
-    "desktop": dict(W=1600, H=900, N=120, q=72, focus=[0.5, 0.45], safe=[0.60, 0.09, 0.90, 0.79],
-                    ph=1.25, pcx=None, pcy=0.47, mono_h=0.48, mono_c=(0.555, 0.5)),
-    "mobile": dict(W=960, H=1704, N=70, q=70, cap=36, focus=[0.5, 0.36], safe=[0.15, 0.07, 0.85, 0.64],
-                   ph=1.0, pcx=0.5, pcy=0.38, mono_w=0.74, mono_c=(0.5, 0.38)),
+    # retrato inteiro DENTRO do quadro (bordas esfumadas): respiro à direita em qualquer tela
+    "desktop": dict(W=1600, H=900, N=120, q=72, focus=[0.5, 0.45], safe=[0.57, 0.15, 0.83, 0.73],
+                    ph=1.02, pcx=0.70, pcy=0.47, mono_h=0.48, mono_c=(0.555, 0.5)),
+    "mobile": dict(W=960, H=1704, N=70, q=70, cap=36, focus=[0.5, 0.36], safe=[0.24, 0.15, 0.76, 0.57],
+                   pw=0.94, pcx=0.5, pcy=0.38, mono_w=0.74, mono_c=(0.5, 0.38)),
 }
 
 
@@ -57,25 +58,28 @@ def build_plate(P):
     plate = DEEP * (1 - g) + NAVY * 0.55 * g
     img = Image.open(os.path.join(SRC, "retrato-hero.webp")).convert("RGB")
     iw, ih = img.size
-    if P["pcx"] is None:  # desktop: retrato à direita, maior que a altura
+    if "pw" in P:   # mobile: largura fixa, menor que o quadro (bordas esfumadas)
+        w = int(W * P["pw"]); h = int(ih * w / iw)
+    else:           # desktop: altura do quadro, retrato à direita mas inteiro dentro dele
         h = int(H * P["ph"]); w = int(iw * h / ih)
-        cx = W + 20 - w / 2
-    else:  # mobile: cover pela altura
-        h = int(H * P["ph"]); w = int(iw * h / ih)
-        if w < W:
-            w = W; h = int(ih * w / iw)
-        cx = W * P["pcx"]
+    cx = W * P["pcx"]
     face_y = 0.40 * h
     x0 = int(round(cx - w / 2)); y0 = int(round(P["pcy"] * H - face_y))
     por = np.asarray(img.resize((w, h), Image.LANCZOS), np.float32) / 255
     # máscara de borda suave (só nas bordas que ficam dentro do quadro)
     m = np.ones((h, w), np.float32)
-    fx = max(40, int(w * 0.22))
+    fx = max(40, int(w * 0.30))
     ramp = np.linspace(0, 1, fx, dtype=np.float32) ** 1.6
     if x0 > 0:
         m[:, :fx] *= ramp[None, :]
     if x0 + w < W:
         m[:, -fx:] *= ramp[::-1][None, :]
+    ft = max(40, int(h * 0.16))
+    if y0 > 0:       # topo da foto dentro do quadro: esfuma (sem "retângulo colado")
+        m[:ft, :] *= (np.linspace(0, 1, ft, dtype=np.float32) ** 1.4)[:, None]
+    fy = max(40, int(h * 0.20))
+    if y0 + h < H:   # base da foto dentro do quadro: some no marinho (onde fica o texto no celular)
+        m[-fy:, :] *= (np.linspace(0, 1, fy, dtype=np.float32) ** 1.4)[::-1][:, None]
     # recorta na área do quadro
     sx0, sy0 = max(0, -x0), max(0, -y0)
     dx0, dy0 = max(0, x0), max(0, y0)
@@ -155,7 +159,7 @@ def render(P, name):
     for i in range(N):
         t = i / (N - 1)
         # 1) retrato: push-in lento + escurece para o marinho
-        z = 1 + 0.10 * float(ease_io(t))
+        z = 1 + 0.04 * float(ease_io(t))   # zoom final contido: olhos sempre no quadro
         fx, fy = face
         cw, ch = W / z, H / z
         x0 = min(max(fx - (fx / W) * cw, 0), W - cw); y0 = min(max(fy - (fy / H) * ch, 0), H - ch)

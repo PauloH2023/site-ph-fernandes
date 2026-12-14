@@ -135,78 +135,72 @@
   </section>
 
   <!-- ============ CENA 4 · SERVIÇOS ============
-       Marinho limpo, sem filme. Trilho horizontal dirigido pela rolagem (SKILL-31): pacotes com preço,
-       manutenção e o case SAPATOSA. Assume a tela no marinho do NEXUS e termina em marinho puro. -->
-  <section class="scene chain typo h-scene" id="servicos" data-scene="servicos" style="--track: 340vh">
-    <div class="stage">
-      <div class="h-wrap">
-        <div class="h-track" data-h="0.10,0.86">
-          <div class="h-intro">
-            <p class="eyebrow item" data-in="0.0" data-out="0.90"><span class="line"><span>Serviços · o que eu construo</span></span></p>
-            <h2 class="title item" data-in="0.012" data-out="0.90"><span class="line"><span>Do site</span></span><span class="line"><span class="gold">ao app</span></span></h2>
-            <p class="lead item" data-in="0.025" data-out="0.90"><span class="line"><span>Landing pages, sites institucionais e</span></span><span class="line"><span>premium, aplicativos web sob medida</span></span><span class="line"><span>e manutenção. Fale direto com quem constrói.</span></span></p>
+       Seção em fluxo normal (sem pin): todos os cartões estão no documento e surgem um a um na rolagem
+       (IntersectionObserver). Nasce do marinho em que o NEXUS termina. -->
+  <section class="flow-section" id="servicos">
+    <div class="sec-intro reveal">
+            <p class="eyebrow"><span class="line"><span>Serviços · o que eu construo</span></span></p>
+            <h2 class="title"><span class="line"><span>Do site</span></span><span class="line"><span class="gold">ao app</span></span></h2>
+            <p class="lead"><span class="line"><span>Landing pages, sites institucionais e</span></span><span class="line"><span>premium, aplicativos web sob medida</span></span><span class="line"><span>e manutenção. Fale direto com quem constrói.</span></span></p>
           </div>
-          <article class="pkg" data-fade="0.01,0.06">
+    <div class="cards cards-3">
+          <article class="reveal pkg">
             <p class="selo">Pacote 01</p>
             <h3 class="pkg-nome">Landing page</h3>
             <p class="pkg-preco"><span>a partir de</span> R$ 790</p>
             <p class="demo-desc">Uma página única e rápida que apresenta a sua oferta e leva o cliente direto para o seu WhatsApp.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20landing%20page." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="pkg" data-fade="0.01,0.06">
+          <article class="reveal pkg">
             <p class="selo">Pacote 02</p>
             <h3 class="pkg-nome">Site institucional</h3>
             <p class="pkg-preco"><span>a partir de</span> R$ 1.900</p>
             <p class="demo-desc">O endereço do seu negócio na internet: serviços, sobre, localização e contato, com o seu domínio.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20institucional." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="pkg" data-fade="0.01,0.06">
+          <article class="reveal pkg">
             <p class="selo">Pacote 03</p>
             <h3 class="pkg-nome">Site premium</h3>
             <p class="pkg-preco"><span>a partir de</span> R$ 3.900</p>
             <p class="demo-desc">Direção de arte, fotografia e animação cinematográfica sob medida — no padrão deste site.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20premium." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="pkg" data-fade="0.01,0.06">
+          <article class="reveal pkg">
             <p class="selo">Pacote 04</p>
             <h3 class="pkg-nome">Aplicativo web sob medida</h3>
             <p class="pkg-preco"><span>a partir de</span> R$ 4.900</p>
             <p class="demo-desc">Um sistema feito para o processo do seu negócio, com login, painel e dados organizados.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20aplicativo%20web%20sob%20medida." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="pkg" data-fade="0.01,0.06">
+          <article class="reveal pkg">
             <p class="selo">Contínuo</p>
             <h3 class="pkg-nome">Manutenção</h3>
             <p class="pkg-preco">sob consulta</p>
             <p class="demo-desc">Ajustes, atualizações e suporte para manter o seu site ou aplicativo no ar e em dia.</p>
             <div class="demo-acoes"><a class="pill pill-solid" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH%21%20Vim%20pelo%20seu%20site%20e%20quero%20falar%20sobre%20manuten%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero este</a></div>
           </article>
-          <article class="pkg case-card" data-fade="0.01,0.06">
+          <article class="reveal pkg case-card">
             <img src="assets/sapatosa-case.webp" alt="Boutique de calçados com o celular sobre o balcão — case SAPATOSA" width="960" height="540" loading="lazy">
             <p class="selo">Case · em produção</p>
             <h3 class="pkg-nome">SAPATOSA</h3>
             <p class="demo-desc">Aplicativo sob medida para cliente, em produção.</p>
           </article>
-        </div>
-      </div>
-      <div class="h-fade" data-fade="0.88,0.97" aria-hidden="true"></div>
     </div>
   </section>
 
 
+
   <!-- ============ VITRINE · demonstrações (entre Serviços e Sobre) ============
-       Pista horizontal dirigida pela rolagem (SKILL-31). Nasce e termina no marinho: emendas intactas.
-       LINKS: preencha data-demo="https://..." em cada <article class="demo">. Vazio = "link em breve", sem link. -->
-  <section class="scene chain typo vitrine h-scene" id="vitrine" data-scene="vitrine" style="--track: 260vh">
-    <div class="stage">
-      <div class="h-wrap">
-        <div class="h-track" data-h="0.10,0.84">
-          <div class="h-intro">
-            <p class="eyebrow item" data-in="0.03" data-out="0.90"><span class="line"><span>Vitrine · demonstrações</span></span></p>
-            <h2 class="title item" data-in="0.05" data-out="0.90"><span class="line"><span>Toque</span></span><span class="line"><span class="gold">e teste</span></span></h2>
-            <p class="lead item" data-in="0.08" data-out="0.90"><span class="line"><span>Sites de demonstração prontos para</span></span><span class="line"><span>abrir no celular. Seu negócio pode ter</span></span><span class="line"><span>um assim — <strong class="preco">a partir de R$ 790</strong>.</span></span></p>
+       Fluxo normal, cartões surgem na rolagem. LINKS: preencha data-demo="https://..." em cada <article class="demo">.
+       Vazio = "link em breve", sem link. -->
+  <section class="flow-section" id="vitrine">
+    <div class="sec-intro reveal">
+            <p class="eyebrow"><span class="line"><span>Vitrine · demonstrações</span></span></p>
+            <h2 class="title"><span class="line"><span>Toque</span></span><span class="line"><span class="gold">e teste</span></span></h2>
+            <p class="lead"><span class="line"><span>Sites de demonstração prontos para</span></span><span class="line"><span>abrir no celular. Seu negócio pode ter</span></span><span class="line"><span>um assim — <strong class="preco">a partir de R$ 790</strong>.</span></span></p>
           </div>
-          <article class="demo" data-demo="" data-fade="0.05,0.12">
+    <div class="cards cards-2">
+          <article class="reveal demo" data-demo="">
             <p class="selo"><span class="on">Demonstração — toque e teste</span><span class="off">Demonstração — link em breve</span></p>
             <h3 class="demo-nome">Barbearia</h3>
             <p class="demo-desc">Agenda, serviços e preços para barbearias.</p>
@@ -215,7 +209,7 @@
               <a class="demo-abrir" href="#" target="_blank" rel="noopener">Abrir demonstração ↗</a>
             </div>
           </article>
-          <article class="demo" data-demo="" data-fade="0.05,0.12">
+          <article class="reveal demo" data-demo="">
             <p class="selo"><span class="on">Demonstração — toque e teste</span><span class="off">Demonstração — link em breve</span></p>
             <h3 class="demo-nome">Pet Shop</h3>
             <p class="demo-desc">Banho, tosa e produtos para pet shops.</p>
@@ -224,16 +218,14 @@
               <a class="demo-abrir" href="#" target="_blank" rel="noopener">Abrir demonstração ↗</a>
             </div>
           </article>
-        </div>
-      </div>
-      <div class="h-fade" data-fade="0.88,0.97" aria-hidden="true"></div>
     </div>
   </section>
+
 
   <!-- ============ CENA 5 · QUEM CONSTRÓI ============
        Nasce do marinho da Cena 4: contorno de luz -> retrato real do PH sorrindo -> volta à sombra
        e o monograma se forma (gancho da Cena 6). -->
-  <section class="scene chain" id="sobre" data-scene="sobre" data-frames="frames/sobre/" style="--track: 300vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
+  <section class="scene" id="sobre" data-scene="sobre" data-frames="frames/sobre/" style="--track: 300vh; --focus-d: 50% 40%; --focus-m: 50% 30%">
     <div class="stage">
       <picture class="poster">
         <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/sobre/mobile/0035.webp" width="960" height="1704">

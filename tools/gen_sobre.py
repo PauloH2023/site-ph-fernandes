@@ -27,10 +27,11 @@ GOLD_HI = np.array([255, 222, 140], np.float32) / 255
 
 PROFILES = {
     # safe = caixa do rosto (com o zoom máximo): o site nunca a deixa sair da tela
-    "desktop": dict(W=1600, H=900, N=120, q=70, cap=44, focus=[0.5, 0.4], safe=[0.53, 0.02, 0.84, 0.66],
-                    ph=1.12, pcx=0.695, top=0.035, fade_l=0.30, fade_b=0.0, mono_c=(0.5, 0.5), mono_h=0.56),
-    "mobile": dict(W=960, H=1704, N=70, q=66, cap=34, focus=[0.5, 0.3], safe=[0.14, 0.02, 0.80, 0.48],
-                   pw=1.05, pcx=0.5, top=0.03, fade_l=0.0, fade_b=0.30, mono_c=(0.5, 0.36), mono_w=0.72),
+    # retrato inteiro dentro do quadro, esfumado dos dois lados: respiro à direita
+    "desktop": dict(W=1600, H=900, N=120, q=70, cap=44, focus=[0.5, 0.4], safe=[0.50, 0.03, 0.79, 0.61],
+                    ph=1.04, pcx=0.66, top=0.035, fade_l=0.30, fade_r=0.20, fade_b=0.0, mono_c=(0.5, 0.5), mono_h=0.56),
+    "mobile": dict(W=960, H=1704, N=70, q=66, cap=34, focus=[0.5, 0.3], safe=[0.18, 0.03, 0.74, 0.43],
+                   pw=0.92, pcx=0.5, top=0.03, fade_l=0.12, fade_r=0.18, fade_b=0.30, mono_c=(0.5, 0.36), mono_w=0.72),
 }
 
 
@@ -60,6 +61,8 @@ def build(P):
     edge = np.ones((h, w), np.float32)
     if P["fade_l"]:
         edge *= smooth(0, P["fade_l"], xx / w) ** 1.3
+    if P.get("fade_r"):
+        edge *= (1 - smooth(1 - P["fade_r"], 1.0, xx / w)) ** 1.3
     if P["fade_b"]:
         edge *= 1 - smooth(1 - P["fade_b"], 1.0, yy / h) ** 0.8
     a = mkr * edge
