@@ -128,8 +128,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 .beat.with-caption { padding-bottom: 2vw; }
 .beat.with-lead { padding-bottom: 6vw; }
 .beat.caption .lead + .lead { margin-top: 0; }
-#sobre .beat.caption { top: calc(50% + 7.2vw); }   /* título em 2 linhas */
-#sobre .beat.with-lead { padding-bottom: 4vw; }
 .beat.caption .lead { margin-top: 1.4vw; max-width: 40vw; }
 .lead .line > span { white-space: nowrap; }
 .cap { font-size: 15px; font-weight: 500; letter-spacing: .01em; color: var(--cream); }
@@ -158,7 +156,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
   .beat.caption { top: auto; bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
   .beat.with-caption { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + 34px); }
   .beat.with-lead { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + var(--lead-h, 96px)); }
-  #sobre .beat.caption { top: auto; }
   .beat.caption .lead { margin-top: 0; max-width: none; font-size: 15.5px; }
   .cap { font-size: 11px; }
 }
@@ -472,4 +469,29 @@ html.js:not(.static) #servicos::before {
 #vitrine::after {
   content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(.3 * var(--vh)); pointer-events: none;
   background: linear-gradient(to bottom, var(--navy), rgba(10, 22, 40, .55) 45%, rgba(10, 22, 40, 0));
+}
+
+/* ======================================================================
+   CENA 5 · QUEM CONSTRÓI + CONTATO (15/12, sem foto — decisão do PH)
+   O monograma surge e fica parado; abaixo dele, "Quem constrói" sai e o contato entra
+   no MESMO lugar (os dois grupos dividem a mesma célula da grade: o monograma nunca pula).
+   ====================================================================== */
+.about > .stage { background: radial-gradient(ellipse at 50% 36%, rgba(201, 162, 39, .10), transparent 62%), var(--navy); }
+.about-grupos { display: grid; justify-items: center; align-items: start; width: 100%; }
+.about-grupos > * { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; }
+.about .title { font-size: clamp(40px, 4.4vw, 84px); }
+.about .about-quem .lead { margin-top: 2.4vh; max-width: none; }
+@media (orientation: portrait) {
+  .about .title { font-size: min(12vw, 6.2vh); }
+  .about .about-quem .lead { font-size: 15.5px; }
+}
+/* modo parado (movimento reduzido / rede fraca / sem JS): os dois grupos empilhados, nada sobreposto */
+html.static .about > .stage, html:not(.js) .about > .stage { height: auto; min-height: var(--vh); }
+html.static .about .contact-wrap, html:not(.js) .about .contact-wrap { position: relative; }
+html.static .about-grupos, html:not(.js) .about-grupos { row-gap: 6vh; }
+html.static .about-grupos > *, html:not(.js) .about-grupos > * { grid-area: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .about > .stage { height: auto; min-height: var(--vh); }
+  .about .contact-wrap { position: relative; }
+  .about-grupos { row-gap: 6vh; } .about-grupos > * { grid-area: auto; }
 }

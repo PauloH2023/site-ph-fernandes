@@ -192,7 +192,7 @@
       const p = this.profile;
       // ?v= versão do manifest: quadros regerados nunca se misturam com os do cache antigo
       // first: deslocamento do índice — permite uma cena reaproveitar quadros de outra pasta
-      // (ex.: o Contato abre no último quadro da Cena 5, lido de frames/sobre/)
+      // (hoje nenhuma cena usa; o Contato deixou de reaproveitar frames/sobre/ quando o Sobre ficou sem foto)
       return this.base + p.path + String((p.first || 0) + i + 1).padStart(p.pad, '0') + '.' + p.ext + (p.version ? '?v=' + p.version : '');
     }
     // ordem "grosso → fino": a rolagem já funciona com poucos quadros e vai refinando
