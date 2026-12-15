@@ -86,3 +86,7 @@ O primeiro deploy por API do projeto `landing-gemeas-salao` virou "production", 
 - **Cena 5 · Vitrine:** trilho horizontal preso no desktop, dirigido pela rolagem vertical. Os 3 cartões (Barbearia, Pet Shop, SAPATOSA) desfilam e abrem as demos de verdade. O SAPATOSA saiu de Serviços e veio para a Vitrine, como diz o mapa, ainda discreto (nome + categoria + foto da boutique, sem telas do app). Os cartões das demos ganharam a captura da tela inicial de cada demo (38 KB e 22 KB). No celular: pilha vertical com revelação.
 - **QA (Playwright com GPU, 1920×1080, 1366×768, 390×844):** os 5 cartões pousam, o preço fica sempre inteiro dentro da máscara, há 5 botões "Quero este" com destino, os 3 cartões da Vitrine aparecem inteiros, os links das demos funcionam, não há rolagem lateral nem erro de JS. Movimento reduzido: tudo visível, sem pin. Rede `3g`: animado.
 - Hero/LYRA/NEXUS/Sobre: sem mudança de quadros nesta rodada (os filmes já existiam e seguem o orçamento: hero mobile 70 quadros / desktop 120; NEXUS 2,16 MB mobile / 4,31 MB desktop).
+
+## QA cruzado 390px (15/12, prévia 72z85you7)
+- Sem erro de JS, sem requisição falhando, sem rolagem lateral; filmes, pouso dos cartões de Serviços e Vitrine em pilha conferidos.
+- **Defeito novo:** o topo (logo + "Falar comigo") é transparente. Nas seções em fluxo (Serviços, Vitrine), o texto dos cartões passa por baixo da pílula "Falar comigo" e fica sobreposto durante a rolagem. Sugestão: dar fundo marinho translúcido ao topo quando ele estiver sobre `.flow-section`.
