@@ -114,6 +114,9 @@
     };
     vit._monta();
   }
+  // prender ou não depende da altura real do texto: refaz a conta quando as fontes terminam de carregar
+  // (antes a decisão saía com a fonte provisória e o palco podia ficar mais alto que a tela, cortando cartões)
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { svc && svc._monta(); vit && vit._monta(); ScrollTrigger.refresh(); });
   // trocou de faixa (girou o tablet, redimensionou a janela): remonta as duas cenas e remede tudo
   let faixa = [innerWidth >= 1024, vh() >= 640];
   addEventListener('resize', () => {

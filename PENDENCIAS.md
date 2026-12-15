@@ -98,3 +98,26 @@ O primeiro deploy por API do projeto `landing-gemeas-salao` virou "production", 
 - WhatsApp: Águia (84) 98621-7014, Gêmeas (84) 98853-7314 e Impacto (84) 99603-9644 conferem. Site (84) 99412-8005; CoxinhAmor (84) 99191-7681.
 - **Só anotado (conteúdo):** Barbearia e Pet Shop com WhatsApp `[WHATSAPP DO CLIENTE]` (link `wa.me` inválido até virar cliente real); marcadores de conteúdo a validar na CoxinhAmor, na Gêmeas e na Impacto (lista no relatório).
 - Nenhum código alterado e nenhuma prévia nova. A CoxinhAmor segue sem prévia na Vercel.
+
+## Veredito do PH no iPhone (15/12) — alinhamento, foto do Sobre, animação
+**Alinhamento (corrigido, medido em 390, 1024, 1366, 1440 e 1920px):**
+- Serviços: nos cartões da mesma fileira, nome, preço, descrição e botão ficavam em alturas diferentes (até 73px de diferença no botão em 1920px). Agora as 5 linhas de cada cartão seguem a fileira (subgrid): diferença 0px.
+- Serviços (desktop): o título quebrava em 4 linhas (DO / SITE / AO / APP). Agora fica em 2, como no celular e na Vitrine.
+- Serviços e Vitrine: o texto de apoio tinha quebras fixas que, na coluna estreita, deixavam palavra sozinha ("medida", "constrói."). Agora corre como parágrafo. No HTML, entre as linhas, entrou só espaço em branco; o texto é o mesmo.
+- Vitrine: o cartão SAPATOSA era 58 a 61px mais baixo que os outros. Agora os 3 têm a mesma altura.
+- SAPATOSA: o texto ficava 2px para dentro da margem dos outros cartões. Agora está na mesma margem.
+- Contato e rodapé: "PH FERNANDES" ficava 2 a 4px à esquerda do centro (espaçamento largo depois da última letra). Agora o desvio é 0px. O mesmo vale para o "Role" do hero.
+- Serviços preso em 1366×768: o palco media 788px numa tela de 768, e o fim dos cartões de baixo ficava cortado. Espaços internos menores só em telas baixas (até 820px de altura), e o JS refaz a decisão de prender depois que as fontes carregam: antes ela saía com a fonte provisória. Agora toda cena presa cabe na tela; 1280×720 continua em fluxo, como antes.
+- Sem mudança na margem esquerda das cenas de filme, das introduções e do topo: já batiam com a margem da página (21px no celular, 79px em 1440).
+
+**Foto do Sobre (NÃO corrigido; decisão do PH):** a região estranha do pescoço não é o enquadramento da página. Na foto original há uma segunda pessoa ao fundo, de camiseta vinho, e a máscara `assets/src/retrato-sorrindo-mascara.png` incluiu um pedaço do ombro dela, colado ao pescoço do PH. Nos quadros gerados (`frames/sobre/`, 70 no celular e 120 no desktop), isso vira uma mancha vinho-escura com contorno duro entre a orelha e o ombro. O `object-position` não remove isso sem cortar a cabeça, e não há véu nem sombra da página sobre o pescoço. Caminho possível sem trocar a foto: corrigir a máscara (tirar a faixa da outra pessoa) e regerar os quadros com `tools/gen_sobre.py`, medindo o desempenho antes e depois. Aguarda o OK do PH.
+
+**Animação × MAPA-CENAS-SITE (o que ainda falta; não está pronto):**
+- Hero: monograma se forma e título entra por linhas. Falta o movimento de câmera sobre o retrato: nos primeiros ~420px de rolagem a imagem quase não muda.
+- LYRA: a costura monograma → luz → celular existe. Falta o celular girar enquanto o app se monta: ele fica quase de frente e parado, e as telas trocam (Saldo → Dívidas → Relatórios) em vez de se montar. As telas são provisórias (decisão registrada).
+- NEXUS: celular → luz → orbe → globo funciona e o globo gira. Não há WebGL (usa sequência de quadros, alternativa permitida pelo mapa).
+- Serviços: no desktop, cena presa com pouso um a um. No celular não é cena presa (desvio consciente). A entrada vinda do NEXUS é um corte para marinho liso, sem a costura de luz das outras trocas.
+- Vitrine: trilho horizontal só no desktop. No celular é sempre pilha vertical; o mapa previa isso só se a memória apertasse. Também não tem costura com as cenas vizinhas.
+- Sobre: contorno de luz → retrato → monograma funciona. O movimento é sutil (deriva quase imperceptível). Não há o botão "Falar comigo" dentro da cena (só o do topo). O mapa pedia "sem sequência pesada", e a cena é uma sequência de 70/120 quadros. Há ainda o defeito do pescoço acima.
+- Contato/rodapé: o mapa marcava 🟢, mas a decisão registrada do PH (WhatsApp/telefone e Instagram lado a lado, com ícone de celular e glifo oficial do Instagram) não está cumprida. Hoje são links de texto (WhatsApp, Instagram, GitHub).
+- Não medido nesta rodada: desempenho e memória no iPhone real. A QA da SKILL-25 (3 passagens no iPhone, 4G, Reduzir Movimento) continua pendente.

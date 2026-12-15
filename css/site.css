@@ -424,3 +424,37 @@ html.static .h-scene .h-fade { display: none; }
 .vit.pin-on .cards-vit { display: flex; gap: 3vw; }
 .vit.pin-on .cards-vit > article { flex: 0 0 min(34vw, 560px, 58vh); opacity: 1; transform: none; }
 .vit.pin-on .vit-img img { aspect-ratio: 16 / 11; }
+
+/* ======================================================================
+   ALINHAMENTO (15/12, veredito do PH no iPhone) — só grade, espaçamento,
+   centralização e tamanho; nenhum texto ou cor muda.
+   ====================================================================== */
+/* 1) Serviços: dentro de cada fileira, selo / nome / preço / descrição / botão na mesma linha
+   (subgrid: as 5 linhas do cartão seguem a fileira inteira). Sem subgrid: cartões só com a mesma altura. */
+#servicos .cards-3 { align-items: stretch; }
+@supports (grid-template-rows: subgrid) {
+  #servicos .cards-3 > .pkg { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; }
+}
+/* 2) Serviços preso (desktop): título no tamanho que cabe na coluna em 2 linhas, "DO SITE / AO APP",
+   como no celular e na Vitrine (antes quebrava em 4: DO / SITE / AO / APP). A coluna não muda. */
+.svc-cena.pin-on .sec-intro .title { font-size: clamp(44px, 4.6vw, 96px); }
+/* 3) Texto de apoio de Serviços e Vitrine corre como parágrafo (as quebras fixas + coluna estreita
+   deixavam palavra sozinha na linha, ex.: "medida", "constrói.") */
+.sec-intro .lead .line, .sec-intro .lead .line > span { display: inline; }
+.sec-intro .lead { text-wrap: pretty; }
+/* 4) Vitrine: os 3 cartões com a mesma altura (o SAPATOSA terminava 58px acima dos outros) */
+.cards-vit { align-items: stretch; }
+/* 5) SAPATOSA: texto na mesma margem interna dos outros cartões (estava 2px para dentro) */
+.flow-section .case-card .selo, .flow-section .case-card .pkg-nome, .flow-section .case-card .demo-desc { padding: 0 28px; }
+@media (max-width: 700px) { .flow-section .case-card .selo, .flow-section .case-card .pkg-nome, .flow-section .case-card .demo-desc { padding: 0 22px; } }
+/* 6) Textos centralizados com espaçamento largo: o espaço depois da última letra empurrava a palavra
+   para a esquerda do centro. Compensa com o mesmo espaço antes da primeira letra. */
+.wordmark, .sf-nome { padding-left: .22em; }
+.cue span { padding-left: .4em; }
+/* 7) Serviços preso em tela baixa (notebook 1366×768): o palco media 788px numa tela de 768 e o fim
+   dos cartões de baixo ficava cortado. Espaços internos um pouco menores só nessa faixa, para caber. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .svc-cena.pin-on .svc-stage { padding-top: 78px; padding-bottom: 2vh; }
+  .svc-cena.pin-on .cards-3 { gap: 14px; }
+  .svc-cena.pin-on .pkg { padding: 18px 20px 16px; gap: 6px; }
+}
