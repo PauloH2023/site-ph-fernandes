@@ -151,13 +151,19 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 /* 11. cta final + rodapé */
 .cta-final { padding: 80px var(--pad) 70px; text-align: center; border-top: 1px solid var(--line); }
 .cta-final h2 { font-size: clamp(32px, 9vw, 60px); margin-bottom: 22px; }
-.rodape { padding: 36px var(--pad) calc(env(safe-area-inset-bottom) + 100px); border-top: 1px solid var(--line); color: var(--tx-3); font-size: 14px; display: grid; gap: 6px; }
+.rodape { padding: 36px var(--pad) 32px; border-top: 1px solid var(--line); color: var(--tx-3); font-size: 14px; display: grid; gap: 6px; }
 .rodape-marca { font-family: var(--serif); color: var(--tx); font-size: 18px; }
 .rodape-credito { margin-top: 10px; color: var(--tx-2); }
 .rodape-demo { margin-top: 10px; color: var(--tx-2); max-width: 60ch; }
 
 /* botão flutuante (presente na rolagem toda) */
-.fab { position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 16px); z-index: 50; display: inline-flex; align-items: center; gap: 8px;
+/* Botão do WhatsApp no canto inferior direito, sobre uma faixa própria (doca) com a mesma altura
+   reservada no fim da página: o botão nunca fica por cima de texto (mesma correção da Gêmeas, 15/12). */
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.fab-doca { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; justify-content: flex-end; align-items: center;
+  min-height: calc(76px + env(safe-area-inset-bottom)); padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg); border-top: 1px solid var(--line); }
+.fab { position: static; display: inline-flex; align-items: center; gap: 8px;
   min-height: 52px; padding: 0 20px; border-radius: 999px; background: var(--brass); color: #16120c; font-weight: 700; text-decoration: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
 .fab:hover { background: var(--brass-hi); }
