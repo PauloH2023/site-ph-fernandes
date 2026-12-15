@@ -91,3 +91,10 @@ O primeiro deploy por API do projeto `landing-gemeas-salao` virou "production", 
 - Sem erro de JS, sem requisição falhando, sem rolagem lateral; filmes, pouso dos cartões de Serviços e Vitrine em pilha conferidos.
 - **Defeito novo:** o topo (logo + "Falar comigo") é transparente. Nas seções em fluxo (Serviços, Vitrine), o texto dos cartões passa por baixo da pílula "Falar comigo" e fica sobreposto durante a rolagem. Sugestão: dar fundo marinho translúcido ao topo quando ele estiver sobre `.flow-section`.
 - **Corrigido (15/12):** o topo ganha fundo marinho translúcido (com desfoque e filete dourado) só enquanto está sobre Serviços ou Vitrine; sobre os filmes continua transparente. Testado em 390 e 1920px e com movimento reduzido: transparente no hero, NEXUS e Sobre; com fundo em Serviços e Vitrine; sem erros.
+
+## QA completa 390px (15/12, 7 prévias) — ver RELATORIO-QA.md
+- Toques < 44px: **0** nas 7 prévias (site, Águia, Gêmeas, CoxinhAmor, Impacto, Barbearia, Pet Shop; menor altura medida: 44px em todas). Os rodapés da Impacto e da CoxinhAmor (41–42px na QA anterior) já estavam corrigidos (`6c829db`, `069aa8a`) e foram medidos de novo.
+- Texto coberto: nenhum. Os alertas eram barras fixas opacas, palavras dos filmes com opacidade zero, trocas de cena ou FAQ fechado, todos conferidos em captura. Rolagem lateral: nenhuma. Imagens e requisições: 0 falhas. Erros de JS: 0.
+- WhatsApp: Águia (84) 98621-7014, Gêmeas (84) 98853-7314 e Impacto (84) 99603-9644 conferem. Site (84) 99412-8005; CoxinhAmor (84) 99191-7681.
+- **Só anotado (conteúdo):** Barbearia e Pet Shop com WhatsApp `[WHATSAPP DO CLIENTE]` (link `wa.me` inválido até virar cliente real); marcadores de conteúdo a validar na CoxinhAmor, na Gêmeas e na Impacto (lista no relatório).
+- Nenhum código alterado e nenhuma prévia nova. A CoxinhAmor segue sem prévia na Vercel.
