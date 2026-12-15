@@ -30,8 +30,10 @@ PROFILES = {
     # retrato inteiro DENTRO do quadro (bordas esfumadas): respiro à direita em qualquer tela
     "desktop": dict(W=1600, H=900, N=120, q=72, focus=[0.5, 0.45], safe=[0.57, 0.15, 0.83, 0.73],
                     ph=1.02, pcx=0.70, pcy=0.47, mono_h=0.48, mono_c=(0.555, 0.5)),
-    "mobile": dict(W=960, H=1704, N=70, q=70, cap=36, focus=[0.5, 0.36], safe=[0.24, 0.15, 0.76, 0.57],
-                   pw=0.94, pcx=0.5, pcy=0.38, mono_w=0.74, mono_c=(0.5, 0.38)),
+    # celular em pé (15/12, veredito do PH): foto em largura TOTAL (sem esfumar as laterais, que apagava
+    # os ombros) e um pouco mais alta, para aparecer inteira — cabeça, ombros e peito até a borda da foto
+    "mobile": dict(W=960, H=1704, N=70, q=70, cap=36, focus=[0.5, 0.36], safe=[0.22, 0.10, 0.78, 0.56],
+                   pw=1.0, pcx=0.5, pcy=0.36, mono_w=0.74, mono_c=(0.5, 0.38)),
 }
 
 

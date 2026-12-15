@@ -495,3 +495,9 @@ html.static .about-grupos > *, html:not(.js) .about-grupos > * { grid-area: auto
   .about .contact-wrap { position: relative; }
   .about-grupos { row-gap: 6vh; } .about-grupos > * { grid-area: auto; }
 }
+
+/* HERO EM PÉ (15/12, veredito do PH): o véu cobria a metade de baixo da tela e a foto parecia cortada
+   ao meio. Agora ele fica só atrás do título; a foto aparece inteira. Desktop/horizontal: sem mudança. */
+@media (orientation: portrait) {
+  #inicio .scrim { background: linear-gradient(0deg, rgba(5,12,23,.88) 0%, rgba(5,12,23,.62) 17%, rgba(5,12,23,.2) 29%, rgba(5,12,23,0) 37%); }
+}
