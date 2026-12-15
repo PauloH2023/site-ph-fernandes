@@ -90,3 +90,4 @@ O primeiro deploy por API do projeto `landing-gemeas-salao` virou "production", 
 ## QA cruzado 390px (15/12, prévia 72z85you7)
 - Sem erro de JS, sem requisição falhando, sem rolagem lateral; filmes, pouso dos cartões de Serviços e Vitrine em pilha conferidos.
 - **Defeito novo:** o topo (logo + "Falar comigo") é transparente. Nas seções em fluxo (Serviços, Vitrine), o texto dos cartões passa por baixo da pílula "Falar comigo" e fica sobreposto durante a rolagem. Sugestão: dar fundo marinho translúcido ao topo quando ele estiver sobre `.flow-section`.
+- **Corrigido (15/12):** o topo ganha fundo marinho translúcido (com desfoque e filete dourado) só enquanto está sobre Serviços ou Vitrine; sobre os filmes continua transparente. Testado em 390 e 1920px e com movimento reduzido: transparente no hero, NEXUS e Sobre; com fundo em Serviços e Vitrine; sem erros.

@@ -38,6 +38,23 @@
     rv.forEach(el => io.observe(el));
   } else rv.forEach(el => el.classList.add('in'));
 
+  // Topo com fundo só quando está sobre Serviços/Vitrine (fluxo): ali o texto passa por baixo dele.
+  // Vale também no modo estático (fica antes do retorno).
+  const nav = document.querySelector('.nav');
+  const fluxos = [...document.querySelectorAll('.flow-section')];
+  if (nav && fluxos.length) {
+    let pendente = false;
+    const confere = () => {
+      pendente = false;
+      const base = nav.getBoundingClientRect().bottom;
+      nav.classList.toggle('nav-solida', fluxos.some(sec => { const r = sec.getBoundingClientRect(); return r.top < base && r.bottom > 0; }));
+    };
+    const agenda = () => { if (!pendente) { pendente = true; requestAnimationFrame(confere); } };
+    addEventListener('scroll', agenda, { passive: true });
+    addEventListener('resize', agenda);
+    confere();
+  }
+
   // Links da nav só aparecem se a seção existir (Loja futura entra sem rebuild)
   document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
     if (!document.querySelector(a.getAttribute('href'))) a.hidden = true;
