@@ -103,13 +103,16 @@ def build_mono(P):
     rgb = np.zeros((H, W, 3), np.float32); a = np.zeros((H, W), np.float32)
     rgb[y0:y0 + mh, x0:x0 + mw] = arr[..., :3]
     a[y0:y0 + mh, x0:x0 + mw] = arr[..., 3]
-    # chave de revelação: ângulo em torno do centro (traço "desenhado" em varredura)
+    # chave de revelação: varredura SIMÉTRICA do alto para baixo, pelos dois lados ao mesmo tempo.
+    # (A versão anterior girava como ponteiro de relógio: a frente e o ponto de partida eram retas
+    # que cortavam o monograma ao meio durante a formação. Agora não há costura, e a frente é
+    # orgânica: ruído largo com peso maior.)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    ang = (np.arctan2(yy - cy, xx - cx) + math.pi * 0.5) % (2 * math.pi) / (2 * math.pi)
+    sym = np.abs(np.arctan2(xx - cx, -(yy - cy))) / math.pi          # 0 no alto, 1 embaixo, contínuo
     rng = np.random.default_rng(7)
-    noise = gaussian_filter(rng.random((H, W)).astype(np.float32), 6)
+    noise = gaussian_filter(rng.random((H, W)).astype(np.float32), 0.03 * min(W, H))
     noise = (noise - noise.min()) / (noise.max() - noise.min() + 1e-6)
-    key = np.clip(ang * 0.85 + noise * 0.15, 0, 1)
+    key = np.clip(sym * 0.62 + noise * 0.38, 0, 1)
     return rgb, a, key, (cx, cy)
 
 
@@ -173,7 +176,7 @@ def render(P, name):
         hal = 0.05 * float(smooth(0.35, 0.7, t)) + 0.55 * float(smooth(0.80, 1.0, t))
         frame = frame + GOLD * halo * hal
         # 3) monograma revelado em varredura, sincronizado com as partículas
-        rev = np.clip((t - (0.44 + 0.26 * key)) / 0.07, 0, 1) * ma
+        rev = np.clip((t - (0.44 + 0.26 * key)) / 0.15, 0, 1) * ma   # transição macia (antes 0.07: borda dura)
         glow_k = 0.35 * float(smooth(0.5, 0.8, t)) + 1.3 * float(smooth(0.82, 1.0, t))
         glow = gaussian_filter(rev, 10 * s) * 1.6
         frame = frame * (1 - rev[..., None]) + (mrgb * (1 + 0.6 * float(smooth(0.85, 1, t)))) * rev[..., None]

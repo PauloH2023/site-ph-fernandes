@@ -458,3 +458,18 @@ html.static .h-scene .h-fade { display: none; }
   .svc-cena.pin-on .cards-3 { gap: 14px; }
   .svc-cena.pin-on .pkg { padding: 18px 20px 16px; gap: 6px; }
 }
+
+/* ======================================================================
+   COSTURA ENTRE CENAS (15/12) — sem linha de emenda onde dois fundos se encontram
+   ====================================================================== */
+/* NEXUS -> Serviços: o fim do filme (marinho levemente diferente) dissolve no marinho de Serviços.
+   Só no modo animado: no modo parado o texto do NEXUS fica embaixo e não pode ser escurecido. */
+html.js:not(.static) #servicos::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(.3 * var(--vh)); pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10, 22, 40, 0), rgba(10, 22, 40, .55) 55%, var(--navy));
+}
+/* Vitrine -> Sobre: o marinho da Vitrine dissolve no início escuro do Sobre (antes, corte reto) */
+#vitrine::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(.3 * var(--vh)); pointer-events: none;
+  background: linear-gradient(to bottom, var(--navy), rgba(10, 22, 40, .55) 45%, rgba(10, 22, 40, 0));
+}
