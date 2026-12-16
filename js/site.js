@@ -17,6 +17,16 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     || conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || '');
   if (reduced) document.documentElement.classList.add('static');   // pôster por cena, sem pin
+  const motivoParado = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'o aparelho pede movimento reduzido'
+    : conn.saveData === true ? 'economia de dados (Save-Data) ligada' : /(^|-)2g$/.test(conn.effectiveType || '') ? 'rede 2G' : '';
+  // ?diag=1 no link: painel com o estado do filme do hero, para conferir no aparelho de quem testa
+  const diag = /[?&]diag=1/.test(location.search) ? (() => {
+    const el = document.createElement('pre');
+    el.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99;margin:0;padding:8px 10px;max-width:92vw;white-space:pre-wrap;'
+      + 'font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#f4efe4;background:rgba(5,12,23,.88);border:1px solid #c9a227;border-radius:8px;pointer-events:none';
+    document.body.appendChild(el); return txt => { el.textContent = txt; };
+  })() : null;
+  if (diag) diag('modo: ' + (reduced ? 'PARADO — ' + motivoParado : 'animado (carregando…)'));
   const isPortrait = () => innerHeight > innerWidth;
 
   // Vitrine: cada demo lê o link de data-demo. Vazio = "link em breve" e nada clicável além do WhatsApp.
@@ -61,6 +71,7 @@
   });
 
   if (reduced || !window.gsap || !window.ScrollTrigger) {   // fica o pôster estático de cada cena
+    if (diag) diag('modo: PARADO — ' + (motivoParado || 'GSAP/ScrollTrigger não carregaram'));
     document.documentElement.classList.add('static'); return;
   }
 
@@ -188,7 +199,7 @@
       this.layout = null;
       for (const b of this.bmps.values()) b.close && b.close();
       this.bmps.clear(); this.decoding.clear();
-      this.blobs = new Array(this.profile.count); this.req = new Uint8Array(this.profile.count);
+      this.blobs = new Array(this.profile.count); this.req = new Uint8Array(this.profile.count); this.contig = 0;
       this.drawnPos = -1; this.dirty = true;
       if (this.started && trocou) { this.loadToken = null; this.load(); }   // girou a tela: troca o conjunto
     }
@@ -201,6 +212,7 @@
     }
     // ordem "grosso → fino": a rolagem já funciona com poucos quadros e vai refinando
     order(n) {
+      if (this.auto) return Array.from({ length: n }, (_, i) => i);   // filme automático: na ordem do filme
       const seen = new Uint8Array(n), out = [];
       for (let step = 16; step >= 1; step >>= 1)
         for (let i = 0; i < n; i += step) if (!seen[i]) { seen[i] = 1; out.push(i); }
@@ -230,9 +242,11 @@
           let i = urgent();
           if (i < 0) { while (next < list.length && this.req[list[next]]) next++; if (next >= list.length) return; i = list[next++]; }
           this.req[i] = 1;
+          if (!this.t0rede) this.t0rede = performance.now();
           fetch(this.url(i)).then(r => r.ok ? r.blob() : null).then(b => {
+            if (b) this.bytes = (this.bytes || 0) + b.size;
             if (this.loadToken !== token) return;
-            if (b) { this.blobs[i] = b; this.dirty = true; }
+            if (b) { this.blobs[i] = b; this.dirty = true; while (this.contig < this.profile.count && this.blobs[this.contig]) this.contig++; }
             finished(); pump();
           }).catch(() => { finished(); pump(); });
         };
@@ -414,7 +428,9 @@
         prev.onDone = () => { prevDone && prevDone(); film.load(); };
         new IntersectionObserver((es, io) => {
           if (es.some(e => e.isIntersecting)) { film.load(); io.disconnect(); }
-        }, { rootMargin: '50% 0px' }).observe(section);
+        }, { rootMargin: prev.auto ? '0px 0px -15% 0px' : '50% 0px' }).observe(section);
+        // depois do hero (filme automático): o topo desta cena já encosta na borda da tela ao abrir a página,
+        // e "encostar" conta como visível. Só baixa quando a pessoa rola ~15% da tela (ou quando o hero termina).
       }
     }
   });
@@ -426,12 +442,32 @@
     if (!P) return 0;
     if (sp >= 0.98) { a.saiu = true; a.t0 = null; return 0; }   // foi para a cena seguinte: na volta, toca de novo
     if (a.t0 === null) {
-      // começa no topo, com TODOS os quadros já baixados (não engasga) e depois da entrada do título
-      if (f.allLoaded && sp < 0.03 && now - a.desde > 1200 && f.bmps.has(0)) { a.t0 = now; a.saiu = false; }
+      // começa sozinho no topo assim que o 1º quadro está pronto e há 15 quadros seguidos baixados
+      // (antes esperava TODOS: em rede real eram segundos de pôster parado, e um pedido preso travava tudo)
+      const fpsI = +f.section.dataset[f.profileName === 'mobile' ? 'fpsM' : 'fpsD'] || 24;
+      const rec = f.blobs.filter(Boolean).length, seg = (now - (f.t0rede || now)) / 1000;
+      const taxa = seg > 0.3 && f.bytes ? f.bytes / seg : 0;                       // bytes/s medidos
+      const falta = (P.count - rec) * (f.bytes && rec ? f.bytes / rec : 30000);     // bytes que faltam
+      const chegaAntes = taxa > 0 && falta / taxa <= 0.85 * (P.count - 1) / fpsI;   // termina de baixar antes do fim do filme
+      const pronto = f.bmps.has(0) && (f.allLoaded || (f.contig >= Math.min(P.count, 15) && chegaAntes));
+      if (pronto && sp < 0.03 && now - a.desde > 600) { a.t0 = now; a.last = now; a.tempo = 0; a.saiu = false; }
       else return 0;
     }
     const fps = +f.section.dataset[f.profileName === 'mobile' ? 'fpsM' : 'fpsD'] || 24;
-    return Math.min(1, (now - a.t0) / 1000 * fps / (P.count - 1));   // assenta em 1 (último quadro)
+    // relógio com buffer: só avança se o quadro seguinte já chegou (nunca pula, nunca trava)
+    const dt = Math.min(0.1, (now - a.last) / 1000); a.last = now;
+    const limite = f.allLoaded ? P.count - 1 : Math.max(0, f.contig - 1);
+    a.tempo = Math.min(a.tempo + dt, limite / fps);   // avança até o limite e espera ali; no fim, para EXATAMENTE no último quadro
+    return Math.min(1, Math.min(a.tempo * fps, limite) / (P.count - 1));   // assenta em 1 (último quadro)
+  };
+  // painel de diagnóstico (?diag=1)
+  let diagT = 0;
+  const diagHero = now => {
+    const f = films.find(x => x.auto); if (!f || now - diagT < 250) return; diagT = now;
+    const P = f.profile, a = f.auto, n = P ? P.count : 0, rec = f.blobs.filter(Boolean).length;
+    const estado = !P ? 'lendo manifest' : a.saiu ? 'saiu (toca de novo ao voltar ao topo)' : a.t0 === null ? 'esperando (quadros ' + f.contig + '/15 seguidos, 1º decodificado: ' + f.bmps.has(0) + ')'
+      : f.pos >= n - 1 ? 'ASSENTOU no último quadro' : 'TOCANDO';
+    diag('modo: animado · perfil ' + f.profileName + '\nquadros recebidos ' + rec + '/' + n + ' · seguidos ' + f.contig + '\nfilme: ' + estado + ' · quadro ' + Math.floor(f.pos + 1) + '/' + n);
   };
   gsap.ticker.add(() => {
     const now = performance.now();
@@ -440,5 +476,6 @@
       f.setProgress(f.auto ? Math.max(sp, autoProgress(f, sp, now)) : sp);
       f.keepWindow(); f.draw();
     }
+    if (diag) diagHero(now);
   });
 })();
