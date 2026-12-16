@@ -180,13 +180,17 @@
       const m = this.manifest;
       const name = isPortrait() && m.mobile ? 'mobile' : (m.desktop ? 'desktop' : 'mobile');
       if (this.profileName === name) return;
+      // troca de verdade (girou a tela) só quando já havia um perfil. Na 1ª escolha, a carga que já
+      // está esperando o manifest segue sozinha: recarregar aqui criava uma 2ª carga que descartava
+      // os 6 primeiros quadros pedidos pela 1ª (e eles nunca eram pedidos de novo).
+      const trocou = !!this.profileName;
       this.profileName = name; this.profile = m[name];
       this.layout = null;
       for (const b of this.bmps.values()) b.close && b.close();
       this.bmps.clear(); this.decoding.clear();
       this.blobs = new Array(this.profile.count); this.req = new Uint8Array(this.profile.count);
       this.drawnPos = -1; this.dirty = true;
-      if (this.started) { this.loadToken = null; this.load(); }   // girou a tela: troca o conjunto
+      if (this.started && trocou) { this.loadToken = null; this.load(); }   // girou a tela: troca o conjunto
     }
     url(i) {
       const p = this.profile;
@@ -210,7 +214,7 @@
         const list = this.order(this.profile.count), token = {};
         this.loadToken = token;
         let next = 0, done = 0;
-        const finished = () => { if (++done === list.length && this.onDone) this.onDone(); };
+        const finished = () => { if (++done === list.length) { this.allLoaded = true; if (this.onDone) this.onDone(); } };
         // prioridade: se a pessoa pulou para o meio da cena, os quadros em volta do playhead vêm antes (SKILL-04)
         const urgent = () => {
           if (!this.near) return -1;
@@ -337,6 +341,10 @@
     const film = section.querySelector('.film') ? new FrameFilm(section) : null;
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
     if (film) { film.tl = tl; films.push(film); }
+    // HERO HÍBRIDO (data-autoplay): o filme toca SOZINHO em fps fixo e assenta no último quadro (sem loop).
+    // A rolagem só pode adiantá-lo (se a pessoa rolar antes do fim, ele corre junto e entrega a cena
+    // seguinte no quadro certo, sem corte). Saiu da cena e voltou ao topo: toca de novo.
+    if (film && section.hasAttribute('data-autoplay')) film.auto = { t0: null, saiu: false, desde: performance.now() };
     tl.set({}, {}, 1); // duração normalizada = 1 (progresso da rolagem)
 
     // .beat = bloco posicionado no palco; .item = bloco em fluxo (lista editorial). Mesma regra de tempo.
@@ -412,7 +420,25 @@
   });
 
   // um único laço (ticker do GSAP, que também move o Lenis): playhead suavizado -> janela -> desenho
+  // relógio do filme automático: 0..1 pelo tempo, ou 0 enquanto não pode tocar
+  const autoProgress = (f, sp, now) => {
+    const a = f.auto, P = f.profile;
+    if (!P) return 0;
+    if (sp >= 0.98) { a.saiu = true; a.t0 = null; return 0; }   // foi para a cena seguinte: na volta, toca de novo
+    if (a.t0 === null) {
+      // começa no topo, com TODOS os quadros já baixados (não engasga) e depois da entrada do título
+      if (f.allLoaded && sp < 0.03 && now - a.desde > 1200 && f.bmps.has(0)) { a.t0 = now; a.saiu = false; }
+      else return 0;
+    }
+    const fps = +f.section.dataset[f.profileName === 'mobile' ? 'fpsM' : 'fpsD'] || 24;
+    return Math.min(1, (now - a.t0) / 1000 * fps / (P.count - 1));   // assenta em 1 (último quadro)
+  };
   gsap.ticker.add(() => {
-    for (const f of films) { f.setProgress(f.tl.progress()); f.keepWindow(); f.draw(); }
+    const now = performance.now();
+    for (const f of films) {
+      const sp = f.tl.progress();
+      f.setProgress(f.auto ? Math.max(sp, autoProgress(f, sp, now)) : sp);
+      f.keepWindow(); f.draw();
+    }
   });
 })();
