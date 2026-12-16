@@ -92,6 +92,17 @@
     const cards = [...svc.querySelectorAll('.pkg')];
     const stage = svc.querySelector('.svc-stage');
     const pousa = c => c.classList.add('pousou');
+    // "Quero este": filete de luz dourada atravessa o cartão (Premium ~1 s, demais ~0,6 s) AO MESMO TEMPO que o
+    // WhatsApp abre — o link segue normal e imediato (sem preventDefault, sem espera: abrir depois de um atraso
+    // o Safari bloquearia). 2º toque durante a luz: vai direto, sem repetir a transição.
+    cards.forEach(c => {
+      const a = c.querySelector('.demo-acoes .pill'); if (!a) return;
+      a.addEventListener('click', () => {
+        if (c.classList.contains('cta-luz')) { c.classList.remove('cta-luz'); return; }
+        c.classList.add('cta-luz');
+        clearTimeout(c._luz); c._luz = setTimeout(() => c.classList.remove('cta-luz'), c.classList.contains('pkg-premium') ? 1100 : 700);
+      });
+    });
     let triggers = [];
     svc._monta = () => {
       triggers.forEach(t => t.kill()); triggers = [];

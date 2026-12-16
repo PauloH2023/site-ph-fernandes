@@ -593,3 +593,17 @@ html.static #lyra .copy, html.static #nexus .copy { padding-bottom: calc(5vh + m
 html.static #lyra .beat, html.static #nexus .beat { bottom: auto; }
 /* Serviços: os cartões pousam sozinhos ao entrar; a pista presa encurta (não precisa mais da rolagem para pousar) */
 .svc-cena.pin-on { height: 160vh; }
+
+/* ======================================================================
+   "QUERO ESTE" (maratona, etapa 4): filete de luz dourada atravessa o cartão enquanto o WhatsApp abre.
+   Premium ~1 s, demais ~0,6 s. Só enfeite: nunca segura a ida ao WhatsApp. Sem animação com movimento reduzido.
+   ====================================================================== */
+#servicos .pkg { position: relative; }
+#servicos .pkg.cta-luz::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, rgba(230,198,90,0) 38%, rgba(230,198,90,.08) 44%, rgba(255,230,150,.62) 50%, rgba(230,198,90,.08) 56%, rgba(230,198,90,0) 62%) no-repeat;
+  background-size: 260% 100%; box-shadow: inset 0 0 0 1px rgba(230,198,90,.75); animation: cta-luz .6s cubic-bezier(.45,.05,.35,1) 1 both; }
+#servicos .pkg-premium.cta-luz::after { animation-duration: 1s; }
+#servicos .pkg.cta-luz .pill-solid { box-shadow: 0 0 0 1px rgba(255,230,150,.9), 0 0 22px rgba(230,198,90,.55); transition: box-shadow .25s; }
+/* o filete entra logo antes da borda esquerda e sai logo depois da direita, usando a duração inteira */
+@keyframes cta-luz { 0% { background-position: 95% 0; opacity: 1; } 85% { opacity: 1; } 100% { background-position: 5% 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #servicos .pkg.cta-luz::after { animation: none; display: none; } }

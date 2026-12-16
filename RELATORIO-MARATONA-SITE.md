@@ -69,7 +69,18 @@ Antes, no 4G lento, a versão publicada não tinha começado em 30 s. O que aind
 - "O PH inteiro no quadro": só o hero tem o retrato do PH (feito na rodada anterior). As outras cenas não mostram pessoa.
 - Agora são 15 links de WhatsApp, todos em `wa.me/5584994128005`.
 
-## Etapas 4 a 6
+## Etapa 4 — Microtransição do "Quero este" (status: feito)
+- **Conflito do pedido, como resolvi:** "filete de ~1 s e abre o WhatsApp" contra "a transição nunca pode atrasar a ida ao WhatsApp". Esperar 1 s para abrir também faria o Safari do iPhone **bloquear** a abertura (janela aberta fora do toque). Por isso **o toque abre o WhatsApp na hora** (link normal) e o filete de luz dourada atravessa o cartão **ao mesmo tempo**: ~1 s no Premium e ~0,6 s nos demais. A borda do cartão e o botão acendem junto.
+- **2º toque** durante a luz vai direto, sem repetir a transição.
+- **Mensagem do Premium:** "Quero o Site Premium" (as dos outros pacotes não mudaram).
+- **Testado** (390 e 1440px):
+  - o WhatsApp abre em 150 a 475 ms, que é o tempo do próprio teste abrir a aba, nunca depois da luz;
+  - a luz aparece no toque e some no tempo previsto;
+  - o 2º toque abre sem repetir a transição;
+  - nenhum erro.
+- Com movimento reduzido, não há filete.
+
+## Etapas 5 e 6
 (pendentes — atualizadas conforme a maratona avança)
 
 ## O que falta para o julgamento do PH no iPhone
