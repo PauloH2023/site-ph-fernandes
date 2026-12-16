@@ -545,3 +545,31 @@ html.static #inicio .beat { bottom: auto; }
   html.static #inicio .beat + .beat { position: absolute !important; width: 1px; height: 1px; margin: 0; overflow: hidden;
     clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* ======================================================================
+   SOBRE + CONTATO (maratona, etapa 2): "Falar comigo" também no Sobre; no Contato,
+   WhatsApp/telefone e Instagram lado a lado (ícone de celular + glifo do Instagram)
+   ====================================================================== */
+.about-quem .cta { margin-top: calc(26 * var(--u)); }
+.contato-canais { margin-top: calc(14 * var(--u)); }
+.contato-canais .line { padding: 4px 8px; margin: -4px -8px; }
+.contato-canais .line > span { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: calc(4 * var(--u)) calc(22 * var(--u)); }
+.canal { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); min-height: 44px; padding: 0 calc(4 * var(--u));
+  color: var(--cream); text-decoration: none; font-size: calc(15 * var(--u)); letter-spacing: .01em; transition: color .2s; }
+.canal svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); flex: none; fill: none; stroke: var(--gold-hi);
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.canal svg .ponto, .canal svg circle[r=".9"] { fill: var(--gold-hi); stroke: none; }
+.canal:hover, .canal:focus-visible { color: var(--gold-hi); }
+@media (orientation: portrait) {
+  /* em pé: número e @ cabem lado a lado (antes quebravam em 2 linhas) */
+  .contato-canais .line > span { gap: calc(4 * var(--u)) calc(14 * var(--u)); }
+  .canal { font-size: calc(13.5 * var(--u)); gap: calc(7 * var(--u)); padding: 0 calc(2 * var(--u)); }
+  .canal svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+}
+/* celular deitado (tela baixa): monograma à esquerda e textos à direita — empilhado não cabia na altura */
+@media (orientation: landscape) and (max-height: 500px) {
+  #sobre .contact-wrap { flex-direction: row; justify-content: center; gap: 6vw; padding-top: calc(env(safe-area-inset-top) + 56px); padding-bottom: 4vh; }
+  #sobre .mono-big { width: min(56vh, 30vw); margin-bottom: 0; }
+  #sobre .wordmark { margin-bottom: 2.5vh; }
+  #sobre .foot { margin-top: 1.6vh; }
+}

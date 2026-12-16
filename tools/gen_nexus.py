@@ -29,7 +29,8 @@ PROFILES = {
     "desktop": dict(W=1600, H=900, N=130, q=64, cap=42, blur=1.7, focus=[0.5, 0.42], photo="camara-orbe.webp", pan=0.0,
                     g_c=(0.5625, 0.41), R=0.15, from_c=(0.645, 0.49), base=(0.5, 0.86), hide_photo_globe=False),
     "mobile": dict(W=960, H=1704, N=60, q=60, cap=34, blur=2.3, focus=[0.5, 0.45], photo="camara-globo.webp", pan=0.5,
-                   g_c=(0.5, 0.468), R=0.118, from_c=(0.5, 0.385), base=(0.5, 0.71), hide_photo_globe=True),
+                   g_c=(0.5, 0.468), R=0.118, from_c=(0.5, 0.385), base=(0.5, 0.71), hide_photo_globe=True,
+                   lit_end=0.26),   # celular (60 quadros): a câmara acende em ~15 quadros (com 0.15 eram 8 e "estalava")
 }
 # R: raio do globo em fração de max(W, H)
 
@@ -218,7 +219,7 @@ def render(P, name):
         cw, ch = W / z, H / z
         bx0 = gcx - (gcx / W) * cw; by0 = gcy - (gcy / H) * ch
         bg = np.asarray(photo_img.resize((W, H), Image.BICUBIC, box=(bx0, by0, bx0 + cw, by0 + ch)), np.float32) / 255
-        lit = smooth(0.01, 0.15, t)
+        lit = smooth(0.01, P.get("lit_end", 0.15), t)
         bg = bg * (0.08 + 0.92 * lit) * (1 - 0.35 * (1 - lit))
         # globo
         R = R0 * z

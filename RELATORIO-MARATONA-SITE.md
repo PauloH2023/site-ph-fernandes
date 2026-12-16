@@ -38,9 +38,22 @@ Também vale saber: o link de compartilhamento das 5h30 passou a mandar para o l
 
 Antes, no 4G lento, a versão publicada não tinha começado em 30 s. O que ainda sobra no 4G lento é limite físico do peso dos quadros: atacado na Etapa 6.
 
-**(d) Aceitação na prévia publicada:** (preenchido após o push desta etapa)
+**(d) Aceitação na prévia publicada** (`site-ph-fernandes-exycsxe1m`, commit `efc778c`): **PASSOU.**
+- 12 s parado no topo. A mudança da imagem a cada segundo foi:
+  - 390px: 7 → 15 → 31 → 2 → **0, 0, 0…** (o filme toca e assenta);
+  - 1440px: 0,5 → 5 → 15 → 18 → **0, 0, 0…** (idem).
+- Pelo painel: com rede livre começa em 3,8 s (celular) e 2,4 s (desktop) e assenta em 7,3 s nos dois. Com 4G (9 Mb/s): 2,2 s / 6,3 s no celular e 2,5 s / 7,4 s no desktop.
+- Quadros recebidos: 70/70 e 120/120, sem falha e sem erro de JS.
+- **WhatsApp no link publicado:** 11 links (topo, hero, 5 pacotes, 2 da Vitrine, Sobre/Contato, rodapé), todos em `wa.me/5584994128005`. O número 98210710 aparece 0 vezes no HTML montado.
 
-## Etapas 2 a 6
+## Etapa 2 — Fila conhecida (status: feito)
+- **Sobre:** "Falar comigo" logo abaixo da bio ("Quem constrói").
+- **Contato:** WhatsApp/telefone e Instagram lado a lado. O ícone de celular desenhado acompanha "(84) 99412-8005" e leva ao WhatsApp; o glifo do Instagram acompanha "@phfernandes.dev.br". Toque de 44px, lado a lado de 360 a 1440px. No celular deitado, a cena passa a monograma à esquerda e textos à direita (empilhada não cabia em 390px de altura).
+- O monograma continua parado durante a cena e os grupos de texto nunca se sobrepõem (360×640, 390×844, 1440×900).
+- **Entrada do Nexus:** a emenda LYRA → NEXUS já era contínua (0,3 nível). O "corte seco" era no celular: a câmara acendia em só 8 quadros (do 5 ao 9), com saltos de até 23,5 níveis por quadro. Agora acende em ~15 quadros, e o maior salto caiu para 14,3 (−39%). Primeiro e último quadro idênticos; desktop intocado; peso no celular 2.209 → 2.128 KB.
+- Agora são 13 links de WhatsApp, todos em `wa.me/5584994128005`.
+
+## Etapas 3 a 6
 (pendentes — atualizadas conforme a maratona avança)
 
 ## O que falta para o julgamento do PH no iPhone
