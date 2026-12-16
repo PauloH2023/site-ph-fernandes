@@ -573,3 +573,23 @@ html.static #inicio .beat { bottom: auto; }
   #sobre .wordmark { margin-bottom: 2.5vh; }
   #sobre .foot { margin-top: 1.6vh; }
 }
+
+/* ======================================================================
+   HÍBRIDO NAS CENAS LYRA e NEXUS (maratona, etapa 3): botão real por cima do filme
+   ====================================================================== */
+.cena-acoes { position: absolute; z-index: 3; left: var(--pad); bottom: calc(env(safe-area-inset-bottom) + 9vh); pointer-events: auto; }
+.cena-acoes .pill { height: max(44px, calc(52 * var(--u))); padding: 0 calc(28 * var(--u)); font-size: calc(16 * var(--u)); }
+@media (orientation: portrait) {
+  .cena-acoes { bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
+  .cena-acoes .pill { padding: 0 calc(24 * var(--u)); }
+  /* os textos sobem para dar lugar ao botão */
+  #lyra .beat.caption, #nexus .beat.caption { bottom: calc(env(safe-area-inset-bottom) + 4.5vh + max(44px, calc(52 * var(--u))) + calc(22 * var(--u))); }
+  #lyra .beat.with-caption { bottom: calc(env(safe-area-inset-bottom) + 4.5vh + 34px + max(44px, calc(52 * var(--u))) + calc(22 * var(--u))); }
+  #nexus .beat.with-lead { bottom: calc(env(safe-area-inset-bottom) + 4.5vh + var(--lead-h, 96px) + max(44px, calc(52 * var(--u))) + calc(22 * var(--u))); }
+}
+/* modo parado: botão embaixo, textos em fluxo acima dele */
+html.static .cena-acoes { bottom: calc(env(safe-area-inset-bottom) + 5vh); }
+html.static #lyra .copy, html.static #nexus .copy { padding-bottom: calc(5vh + max(44px, calc(52 * var(--u))) + calc(26 * var(--u))); }
+html.static #lyra .beat, html.static #nexus .beat { bottom: auto; }
+/* Serviços: os cartões pousam sozinhos ao entrar; a pista presa encurta (não precisa mais da rolagem para pousar) */
+.svc-cena.pin-on { height: 160vh; }

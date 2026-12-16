@@ -92,15 +92,15 @@
     const cards = [...svc.querySelectorAll('.pkg')];
     const stage = svc.querySelector('.svc-stage');
     const pousa = c => c.classList.add('pousou');
-    const ate = p => cards.forEach((c, i) => { if (p >= 0.05 + i * 0.12) pousa(c); });
     let triggers = [];
     svc._monta = () => {
       triggers.forEach(t => t.kill()); triggers = [];
       svc.classList.toggle('pin-on', innerWidth >= 1024 && vh() >= 640);
       if (svc.classList.contains('pin-on') && stage.scrollHeight > vh() + 2) svc.classList.remove('pin-on');   // não cabe: sem pin
       if (svc.classList.contains('pin-on')) {
-        triggers.push(ScrollTrigger.create({ trigger: svc, start: 'top top', end: 'bottom bottom',
-          onUpdate: s => ate(s.progress), onRefresh: s => ate(s.progress), onLeave: () => cards.forEach(pousa) }));
+        // híbrido: entrou na cena, os cartões pousam sozinhos, um a um (o preço por último em cada um), e assentam
+        triggers.push(ScrollTrigger.create({ trigger: svc, start: 'top 65%', once: true,
+          onEnter: () => cards.forEach((c, i) => setTimeout(() => pousa(c), 120 + i * 260)) }));
       } else {
         cards.forEach(c => triggers.push(ScrollTrigger.create({ trigger: c, start: 'top 90%', once: true, onEnter: () => pousa(c) })));
       }
@@ -359,6 +359,11 @@
     // A rolagem só pode adiantá-lo (se a pessoa rolar antes do fim, ele corre junto e entrega a cena
     // seguinte no quadro certo, sem corte). Saiu da cena e voltou ao topo: toca de novo.
     if (film && section.hasAttribute('data-autoplay')) film.auto = { t0: null, saiu: false, desde: performance.now() };
+    // data-assenta: fração do filme onde o automático para (o resto, a passagem para a cena seguinte, é da rolagem)
+    // data-textos="filme": os textos andam com o filme (senão, com a rolagem, como no hero)
+    if (film && film.auto) { film.rest = parseFloat(section.dataset.assenta) || 1; film.textosFilme = section.dataset.textos === 'filme'; }
+    const proxy = film && film.textosFilme ? gsap.timeline().set({}, {}, 1) : null;   // só mede a rolagem (suavizada)
+    if (proxy) { tl.pause(); film.spSrc = proxy; }
     tl.set({}, {}, 1); // duração normalizada = 1 (progresso da rolagem)
 
     // .beat = bloco posicionado no palco; .item = bloco em fluxo (lista editorial). Mesma regra de tempo.
@@ -410,7 +415,7 @@
       // só o trilho horizontal precisa remedir (largura muda); nas demais cenas isso desfaria o estado inicial das máscaras
       invalidateOnRefresh: !!section.querySelector('[data-h]'),
       // scrub suavizado: a timeline (texto + filme) persegue a rolagem com ~0,7 s de inércia
-      animation: tl, scrub: 0.7,
+      animation: proxy || tl, scrub: 0.7,
       // cena encadeada: assume a tela exatamente quando a anterior chega ao último quadro
       onToggle: self => chained && section.classList.toggle('live', self.progress > 0 || self.isActive),
       onLeaveBack: () => chained && section.classList.remove('live'),
@@ -440,25 +445,26 @@
   const autoProgress = (f, sp, now) => {
     const a = f.auto, P = f.profile;
     if (!P) return 0;
-    if (sp >= 0.98) { a.saiu = true; a.t0 = null; return 0; }   // foi para a cena seguinte: na volta, toca de novo
+    if (sp >= 0.98 || f.visible === false) { a.saiu = true; a.t0 = null; return 0; }   // saiu: na volta, toca de novo
+    const fim = f.rest * (P.count - 1);                                   // quadro de descanso do automático
     if (a.t0 === null) {
       // começa sozinho no topo assim que o 1º quadro está pronto e há 15 quadros seguidos baixados
       // (antes esperava TODOS: em rede real eram segundos de pôster parado, e um pedido preso travava tudo)
       const fpsI = +f.section.dataset[f.profileName === 'mobile' ? 'fpsM' : 'fpsD'] || 24;
       const rec = f.blobs.filter(Boolean).length, seg = (now - (f.t0rede || now)) / 1000;
       const taxa = seg > 0.3 && f.bytes ? f.bytes / seg : 0;                       // bytes/s medidos
-      const falta = (P.count - rec) * (f.bytes && rec ? f.bytes / rec : 30000);     // bytes que faltam
-      const chegaAntes = taxa > 0 && falta / taxa <= 0.85 * (P.count - 1) / fpsI;   // termina de baixar antes do fim do filme
+      const falta = Math.max(0, Math.ceil(fim) + 1 - f.contig) * (f.bytes && rec ? f.bytes / rec : 30000);   // bytes que faltam até o descanso
+      const chegaAntes = taxa > 0 && falta / taxa <= 0.85 * fim / fpsI;   // termina de baixar antes de o filme chegar lá
       const pronto = f.bmps.has(0) && (f.allLoaded || (f.contig >= Math.min(P.count, 15) && chegaAntes));
-      if (pronto && sp < 0.03 && now - a.desde > 600) { a.t0 = now; a.last = now; a.tempo = 0; a.saiu = false; }
+      if (pronto && sp < 0.03 && now - a.desde > 600 && f.section.classList.contains('live')) { a.t0 = now; a.last = now; a.tempo = 0; a.saiu = false; }
       else return 0;
     }
     const fps = +f.section.dataset[f.profileName === 'mobile' ? 'fpsM' : 'fpsD'] || 24;
     // relógio com buffer: só avança se o quadro seguinte já chegou (nunca pula, nunca trava)
     const dt = Math.min(0.1, (now - a.last) / 1000); a.last = now;
-    const limite = f.allLoaded ? P.count - 1 : Math.max(0, f.contig - 1);
+    const limite = Math.min(fim, f.allLoaded ? P.count - 1 : Math.max(0, f.contig - 1));
     a.tempo = Math.min(a.tempo + dt, limite / fps);   // avança até o limite e espera ali; no fim, para EXATAMENTE no último quadro
-    return Math.min(1, Math.min(a.tempo * fps, limite) / (P.count - 1));   // assenta em 1 (último quadro)
+    return Math.min(a.tempo * fps, limite) / (P.count - 1);   // assenta no quadro de descanso
   };
   // painel de diagnóstico (?diag=1)
   let diagT = 0;
@@ -466,14 +472,16 @@
     const f = films.find(x => x.auto); if (!f || now - diagT < 250) return; diagT = now;
     const P = f.profile, a = f.auto, n = P ? P.count : 0, rec = f.blobs.filter(Boolean).length;
     const estado = !P ? 'lendo manifest' : a.saiu ? 'saiu (toca de novo ao voltar ao topo)' : a.t0 === null ? 'esperando (quadros ' + f.contig + '/15 seguidos, 1º decodificado: ' + f.bmps.has(0) + ')'
-      : f.pos >= n - 1 ? 'ASSENTOU no último quadro' : 'TOCANDO';
+      : f.pos >= f.rest * (n - 1) - 0.01 ? 'ASSENTOU no quadro ' + Math.round(f.rest * (n - 1) + 1) : 'TOCANDO';
     diag('modo: animado · perfil ' + f.profileName + '\nquadros recebidos ' + rec + '/' + n + ' · seguidos ' + f.contig + '\nfilme: ' + estado + ' · quadro ' + Math.floor(f.pos + 1) + '/' + n);
   };
   gsap.ticker.add(() => {
     const now = performance.now();
     for (const f of films) {
-      const sp = f.tl.progress();
-      f.setProgress(f.auto ? Math.max(sp, autoProgress(f, sp, now)) : sp);
+      const sp = (f.spSrc || f.tl).progress();
+      const p = f.auto ? Math.max(sp, autoProgress(f, sp, now)) : sp;
+      if (f.textosFilme) f.tl.progress(p);
+      f.setProgress(p);
       f.keepWindow(); f.draw();
     }
     if (diag) diagHero(now);

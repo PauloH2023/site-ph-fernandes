@@ -53,7 +53,23 @@ Antes, no 4G lento, a versão publicada não tinha começado em 30 s. O que aind
 - **Entrada do Nexus:** a emenda LYRA → NEXUS já era contínua (0,3 nível). O "corte seco" era no celular: a câmara acendia em só 8 quadros (do 5 ao 9), com saltos de até 23,5 níveis por quadro. Agora acende em ~15 quadros, e o maior salto caiu para 14,3 (−39%). Primeiro e último quadro idênticos; desktop intocado; peso no celular 2.209 → 2.128 KB.
 - Agora são 13 links de WhatsApp, todos em `wa.me/5584994128005`.
 
-## Etapas 3 a 6
+## Etapa 3 — Híbrido nas outras cenas (status: feito)
+- **LYRA e NEXUS** ganharam o motor do hero, com uma diferença necessária: o filme toca sozinho até um **quadro de descanso**, e não até o último quadro.
+  - LYRA descansa nas telas do app, com o título e "03 Relatórios"; NEXUS descansa no globo, com o título e o texto.
+  - Depois, a **rolagem** leva a passagem para a cena seguinte, como antes (LYRA vira luz; NEXUS mergulha no globo). Assim as costuras sem corte continuam.
+  - Se o filme fosse até o fim sozinho, o NEXUS assentaria no marinho vazio do mergulho, e os textos "01/02/03" do LYRA se desencontrariam das telas. Por isso, nessas duas cenas, os **textos andam com o filme**.
+  - Pista de rolagem: 340vh → 240vh nas duas.
+- **Botões reais por cima**, tocáveis o tempo todo e levando ao WhatsApp com mensagem própria: "Quero um app assim" (LYRA) e "Acompanhar o Nexus" (NEXUS). No celular em pé, os textos sobem para dar lugar ao botão.
+- **Serviços/Premium** não tem filme. A engrenagem equivalente: **ao entrar na cena, os 5 cartões pousam sozinhos**, um a um, com o preço por último em cada um, e assentam. No desktop, a pista presa caiu de 300vh para 160vh. No celular, cada cartão pousa ao entrar na tela.
+- **Testado** (390 e 1440px, parado após chegar em cada cena):
+  - LYRA e NEXUS tocam sozinhos e assentam em 2 a 4 s, com os textos certos visíveis;
+  - botão tocável, com 52px;
+  - Serviços no desktop: 5/5 cartões pousados sem rolar;
+  - regressão: o hero toca, assenta e repete ao voltar; QA de 390px com 21 tocáveis, nenhum abaixo de 44px, sem rolagem lateral e sem erro; no modo parado os botões não cobrem texto (360, 390, 1440).
+- "O PH inteiro no quadro": só o hero tem o retrato do PH (feito na rodada anterior). As outras cenas não mostram pessoa.
+- Agora são 15 links de WhatsApp, todos em `wa.me/5584994128005`.
+
+## Etapas 4 a 6
 (pendentes — atualizadas conforme a maratona avança)
 
 ## O que falta para o julgamento do PH no iPhone
