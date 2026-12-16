@@ -607,3 +607,5 @@ html.static #lyra .beat, html.static #nexus .beat { bottom: auto; }
 /* o filete entra logo antes da borda esquerda e sai logo depois da direita, usando a duração inteira */
 @keyframes cta-luz { 0% { background-position: 95% 0; opacity: 1; } 85% { opacity: 1; } 100% { background-position: 5% 0; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #servicos .pkg.cta-luz::after { animation: none; display: none; } }
+/* links da navegação (aparecem de 900px para cima, inclusive no celular grande deitado): área de toque de 44px */
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; }

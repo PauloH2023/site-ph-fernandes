@@ -80,8 +80,23 @@ Antes, no 4G lento, a versão publicada não tinha começado em 30 s. O que aind
   - nenhum erro.
 - Com movimento reduzido, não há filete.
 
-## Etapas 5 e 6
-(pendentes — atualizadas conforme a maratona avança)
+## Etapa 5 — QA completo (status: feito)
+Página inteira em 360×740, 390×844 e 430×932 (em pé) e 740×360, 844×390 e 932×430 (deitado), mais 1024×768:
+
+| Item | Resultado |
+|---|---|
+| Toque < 44px | **0** em todos os tamanhos (21 a 25 tocáveis) |
+| Rolagem lateral | **nenhuma** (scrollWidth = largura da tela; rolagem forçada 0px) |
+| Imagens / requisições falhas | 10/10 carregadas; 0 falhas |
+| Erros de JS (rolando a página toda) | **0** nos 6 tamanhos |
+| Movimento reduzido (390 e 844×390) | modo parado; **0 quadros de filme baixados**; só pôsteres |
+| Save-Data (390 e 844×390) | idem: modo parado, 0 quadros de filme |
+| Escala fluida | botões, textos e cartões acompanham a largura (em pé) e a altura (deitado); medição da rodada anterior, sem mudança de regra desde então |
+
+- **Achado e corrigido:** em 932×430 (iPhone grande deitado) aparecem os links de navegação do topo, e eles tinham **15px** de altura de toque. Agora têm 44px, sem mudança visual.
+
+## Etapa 6
+(pendente)
 
 ## O que falta para o julgamento do PH no iPhone
 (atualizado no fim)
