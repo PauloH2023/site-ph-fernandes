@@ -32,7 +32,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   display: flex; align-items: center; gap: 28px;
-  padding: calc(env(safe-area-inset-top) + 18px) var(--pad) 18px;
+  padding: calc(env(safe-area-inset-top) + calc(18 * var(--u))) var(--pad) calc(18 * var(--u));
   pointer-events: none;
 }
 .nav > * { pointer-events: auto; }
@@ -44,7 +44,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 .nav.nav-solida::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .nav::before { transition: none; } }
 .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; min-width: 44px; }
-.nav-brand img { width: 40px; height: 40px; }
+.nav-brand img { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
 .nav-brand span { font-size: 12px; font-weight: 600; letter-spacing: .32em; color: var(--cream); }
 .nav-links { display: flex; gap: 30px; margin-left: auto; }
 .nav-links a {
@@ -56,21 +56,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 
 .pill {
   display: inline-flex; align-items: center; justify-content: center;
-  height: 44px; padding: 0 22px; border-radius: 999px;
+  height: max(44px, calc(44 * var(--u))); padding: 0 calc(22 * var(--u)); border-radius: 999px;
   border: 1px solid var(--gold); color: var(--gold-hi);
-  font-size: 15px; font-weight: 600; letter-spacing: .01em;
+  font-size: calc(15 * var(--u)); font-weight: 600; letter-spacing: .01em;
   text-decoration: none; white-space: nowrap;
   background: rgba(10, 22, 40, .25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   transition: background .3s, color .3s;
 }
 .pill:hover, .pill-solid { background: var(--gold); color: var(--navy); }
-.pill-solid { height: 52px; padding: 0 34px; font-size: 16px; }
+.pill-solid { height: max(44px, calc(52 * var(--u))); padding: 0 calc(34 * var(--u)); font-size: calc(16 * var(--u)); }
 .pill-solid:hover { background: var(--gold-hi); }
 
 @media (max-width: 900px) {
   .nav-links { display: none; }
   .nav-brand span { display: none; }
-  .nav .pill { margin-left: auto; height: 44px; padding: 0 20px; font-size: 14px; }
+  .nav .pill { margin-left: auto; height: max(44px, calc(44 * var(--u))); padding: 0 calc(20 * var(--u)); font-size: calc(14 * var(--u)); }
 }
 
 /* ---------- CENA: pista de rolagem + palco fixo (sticky) ---------- */
@@ -113,7 +113,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 .line > span { display: inline-block; will-change: transform; }
 
 .eyebrow {
-  font-size: 15px; font-weight: 500; letter-spacing: .01em;
+  font-size: calc(15 * var(--u)); font-weight: 500; letter-spacing: .01em;
   color: var(--gold); margin-bottom: 18px;
 }
 .title {
@@ -130,14 +130,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 .beat.caption .lead + .lead { margin-top: 0; }
 .beat.caption .lead { margin-top: 1.4vw; max-width: 40vw; }
 .lead .line > span { white-space: nowrap; }
-.cap { font-size: 15px; font-weight: 500; letter-spacing: .01em; color: var(--cream); }
-.cap b { color: var(--gold); font-weight: 600; margin-right: 12px; font-variant-numeric: tabular-nums; }
+.cap { font-size: calc(15 * var(--u)); font-weight: 500; letter-spacing: .01em; color: var(--cream); }
+.cap b { color: var(--gold); font-weight: 600; margin-right: calc(12 * var(--u)); font-variant-numeric: tabular-nums; }
 .eyebrow .line > span { white-space: nowrap; }
 
 .cue {
   position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 26px);
   transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px;
-  font-size: 10px; letter-spacing: .4em; text-transform: uppercase; color: var(--mist);
+  font-size: calc(10 * var(--u)); letter-spacing: .4em; text-transform: uppercase; color: var(--mist);
 }
 .cue i { width: 1px; height: 38px; background: linear-gradient(var(--gold), transparent); animation: cue 2s ease-in-out infinite; transform-origin: top; }
 @keyframes cue { 0%,100% { transform: scaleY(.35); opacity: .5 } 50% { transform: scaleY(1); opacity: 1 } }
@@ -150,14 +150,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
     max-width: calc(100vw - 2 * var(--pad));
   }
   .title { font-size: min(14.5vw, 7.6vh); }
-  .eyebrow { font-size: 13.5px; letter-spacing: .01em; margin-bottom: 10px; }
-  .lead { font-size: 17px; max-width: none; }
+  .eyebrow { font-size: calc(13.5 * var(--u)); letter-spacing: .01em; margin-bottom: calc(10 * var(--u)); }
+  .lead { font-size: calc(17 * var(--u)); max-width: none; }
   .cue { display: none; }
   .beat.caption { top: auto; bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
   .beat.with-caption { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + 34px); }
   .beat.with-lead { padding-bottom: 0; bottom: calc(env(safe-area-inset-bottom) + 4.5vh + var(--lead-h, 96px)); }
-  .beat.caption .lead { margin-top: 0; max-width: none; font-size: 15.5px; }
-  .cap { font-size: 11px; }
+  .beat.caption .lead { margin-top: 0; max-width: none; font-size: calc(15.5 * var(--u)); }
+  .cap { font-size: calc(11 * var(--u)); }
 }
 
 /* ---------- CENA 4 · SERVIÇOS: marinho limpo, tipografia editorial (sem filme) ---------- */
@@ -210,13 +210,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
   padding: 34px 30px; border: 1px solid rgba(201, 162, 39, .45); border-radius: 20px;
   background: linear-gradient(160deg, rgba(201, 162, 39, .07), rgba(10, 22, 40, 0) 55%), var(--navy);
 }
-.selo { font-size: 13.5px; font-weight: 600; letter-spacing: .01em; color: var(--gold); margin-bottom: auto; }
+.selo { font-size: calc(13.5 * var(--u)); font-weight: 600; letter-spacing: .01em; color: var(--gold); margin-bottom: auto; }
 .selo .on { display: none; } .demo.has-link .selo .on { display: inline; } .demo.has-link .selo .off { display: none; }
-.demo-nome { font-family: var(--serif); font-weight: 600; text-transform: uppercase; font-size: clamp(30px, 3vw, 52px); line-height: 1; }
-.demo-desc { color: var(--mist); font-size: 15px; line-height: 1.5; }
-.demo-acoes { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
-.demo .pill-solid { height: 48px; padding: 0 24px; }
-.demo-abrir { font-size: 13px; letter-spacing: .08em; color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(244,239,228,.4); padding: 12px 0 2px; display: inline-flex; align-items: flex-end; min-height: 44px; }
+.demo-nome { font-family: var(--serif); font-weight: 600; text-transform: uppercase; font-size: clamp(calc(30 * var(--u)), 3vw, 52px); line-height: 1; }
+.demo-desc { color: var(--mist); font-size: calc(15 * var(--u)); line-height: 1.5; }
+.demo-acoes { display: flex; align-items: center; gap: calc(18 * var(--u)); flex-wrap: wrap; margin-top: calc(8 * var(--u)); }
+.demo .pill-solid { height: max(44px, calc(48 * var(--u))); padding: 0 calc(24 * var(--u)); }
+.demo-abrir { font-size: calc(13 * var(--u)); letter-spacing: .08em; color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(244,239,228,.4); padding: 12px 0 2px; display: inline-flex; align-items: flex-end; min-height: 44px; }
 .h-scene .h-fade { position: absolute; inset: 0; background: var(--navy); pointer-events: none; }
 @media (orientation: portrait) {
   .h-track { gap: 5vw; }
@@ -227,9 +227,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 
 /* Serviços: pacotes e case */
 .pkg { min-height: min(56vh, 500px); }
-.pkg-nome { font-family: var(--serif); font-weight: 600; text-transform: uppercase; font-size: clamp(26px, 2.3vw, 40px); line-height: 1.02; }
-.pkg-preco { font-family: var(--serif); font-size: clamp(26px, 2.2vw, 36px); color: var(--gold); line-height: 1.1; }
-.pkg-preco span { display: block; font-family: var(--sans); font-size: 13px; letter-spacing: .01em; color: var(--mist); }
+.pkg-nome { font-family: var(--serif); font-weight: 600; text-transform: uppercase; font-size: clamp(calc(26 * var(--u)), 2.3vw, 40px); line-height: 1.02; }
+.pkg-preco { font-family: var(--serif); font-size: clamp(calc(26 * var(--u)), 2.2vw, 36px); color: var(--gold); line-height: 1.1; }
+.pkg-preco span { display: block; font-family: var(--sans); font-size: calc(13 * var(--u)); letter-spacing: .01em; color: var(--mist); }
 .case-card { padding: 0 0 30px; overflow: hidden; justify-content: flex-start; }
 .case-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 18px; }
 .case-card .selo, .case-card .pkg-nome, .case-card .demo-desc { padding: 0 30px; margin-bottom: 0; }
@@ -238,14 +238,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 /* ---------- Serviços e Vitrine: fluxo normal, cartões em grade, revelação na rolagem ---------- */
 .flow-section { position: relative; z-index: 1; background: var(--navy); padding: 9vh var(--pad) 8vh; }
 .sec-intro { max-width: 720px; margin-bottom: 7vh; }
-.sec-intro .lead { max-width: 34em; margin-top: 22px; }
+.sec-intro .lead { max-width: 34em; margin-top: calc(22 * var(--u)); }
 .sec-intro .lead .line, .flow-section .line { overflow: visible; }
 .sec-intro .lead .line > span { white-space: normal; }
-.cards { display: grid; gap: 24px; align-items: start; }   /* cada cartão na própria altura: sem vão interno */
+.cards { display: grid; gap: calc(24 * var(--u)); align-items: start; }   /* cada cartão na própria altura: sem vão interno */
 .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1000px; }
 .flow-section .demo, .flow-section .pkg {
-  width: auto; min-height: 0; justify-content: flex-start; gap: 12px; padding: 30px 28px 28px;
+  width: auto; min-height: 0; justify-content: flex-start; gap: calc(12 * var(--u)); padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u));
 }
 .flow-section .selo { margin-bottom: 6px; }
 .flow-section .demo-acoes { margin-top: 4px; padding-top: 6px; }
@@ -256,8 +256,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 @media (max-width: 1100px) { .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
   .flow-section { padding: 13vh var(--pad) 9vh; }
-  .cards-3, .cards-2 { grid-template-columns: 1fr; gap: 18px; }
-  .flow-section .demo, .flow-section .pkg { padding: 24px 22px; }
+  .cards-3, .cards-2 { grid-template-columns: 1fr; gap: calc(18 * var(--u)); }
+  .flow-section .demo, .flow-section .pkg { padding: calc(24 * var(--u)) calc(22 * var(--u)); }
   .flow-section .case-card { padding: 0 0 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } }
@@ -272,10 +272,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-hi); outli
 .mono-big img { position: absolute; display: block; }
 .mono-line { inset: 0; width: 100%; height: 100%; }
 .mono-glow { left: -15.46%; top: -15.58%; width: 130.93%; height: 131.17%; max-width: none; opacity: .55; }
-.contact .eyebrow { margin-bottom: 10px; }
-.wordmark { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.4vw, 36px); letter-spacing: .22em; margin-bottom: 4vh; }
+.contact .eyebrow { margin-bottom: calc(10 * var(--u)); }
+.wordmark { font-family: var(--serif); font-weight: 600; font-size: clamp(calc(22 * var(--u)), 2.4vw, 36px); letter-spacing: .22em; margin-bottom: 4vh; }
 .contact .cta .line { padding: 6px 8px; margin: -6px -8px; }   /* máscara com folga: a pill entra sem ter a borda cortada */
-.foot { margin-top: 3.2vh; font-size: 14px; letter-spacing: .01em; color: var(--mist); }
+.foot { margin-top: 3.2vh; font-size: calc(14 * var(--u)); letter-spacing: .01em; color: var(--mist); }
 
 /* Loja futura: estilo-base pronto (seção plana marinho, sem cards até existir conteúdo) */
 .shop { min-height: var(--vh); padding: 120px var(--pad); background: var(--navy); }
@@ -337,12 +337,12 @@ html.static .h-scene .h-fade { display: none; }
   position: relative; z-index: 2; background: var(--navy); text-align: center;
   padding: 7vh var(--pad) calc(env(safe-area-inset-bottom) + 6vh); border-top: 1px solid rgba(201, 162, 39, .18);
 }
-.site-foot img { margin: 0 auto 14px; width: 44px; height: 44px; }
-.sf-nome { font-family: var(--serif); font-weight: 600; letter-spacing: .22em; font-size: 18px; }
-.sf-linha { margin-top: 8px; color: var(--mist); font-size: 13px; }
-.sf-links { margin-top: 22px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
-.sf-links a { color: var(--gold-hi); text-decoration: none; font-size: 15px; letter-spacing: .01em; padding: 12px 4px; }
-.sf-copy { margin-top: 18px; color: #8fa1ba; font-size: 13px; letter-spacing: .02em; }
+.site-foot img { margin: 0 auto calc(14 * var(--u)); width: calc(44 * var(--u)); height: calc(44 * var(--u)); }
+.sf-nome { font-family: var(--serif); font-weight: 600; letter-spacing: .22em; font-size: calc(18 * var(--u)); }
+.sf-linha { margin-top: calc(8 * var(--u)); color: var(--mist); font-size: calc(13 * var(--u)); }
+.sf-links { margin-top: calc(22 * var(--u)); display: flex; justify-content: center; gap: calc(28 * var(--u)); flex-wrap: wrap; }
+.sf-links a { color: var(--gold-hi); text-decoration: none; font-size: calc(15 * var(--u)); letter-spacing: .01em; padding: calc(12 * var(--u)) calc(4 * var(--u)); display: inline-block; min-height: 44px; }
+.sf-copy { margin-top: calc(18 * var(--u)); color: #8fa1ba; font-size: calc(13 * var(--u)); letter-spacing: .02em; }
 
 /* micro-interações (só transform/opacity/cor; sem animação contínua) */
 .pill { transition: background .25s, color .25s, transform .15s; }
@@ -442,8 +442,8 @@ html.static .h-scene .h-fade { display: none; }
 /* 4) Vitrine: os 3 cartões com a mesma altura (o SAPATOSA terminava 58px acima dos outros) */
 .cards-vit { align-items: stretch; }
 /* 5) SAPATOSA: texto na mesma margem interna dos outros cartões (estava 2px para dentro) */
-.flow-section .case-card .selo, .flow-section .case-card .pkg-nome, .flow-section .case-card .demo-desc { padding: 0 28px; }
-@media (max-width: 700px) { .flow-section .case-card .selo, .flow-section .case-card .pkg-nome, .flow-section .case-card .demo-desc { padding: 0 22px; } }
+.flow-section .case-card .selo, .flow-section .case-card .pkg-nome, .flow-section .case-card .demo-desc { padding: 0 calc(28 * var(--u)); }
+@media (max-width: 700px) { .flow-section .case-card .selo, .flow-section .case-card .pkg-nome, .flow-section .case-card .demo-desc { padding: 0 calc(22 * var(--u)); } }
 /* 6) Textos centralizados com espaçamento largo: o espaço depois da última letra empurrava a palavra
    para a esquerda do centro. Compensa com o mesmo espaço antes da primeira letra. */
 .wordmark, .sf-nome { padding-left: .22em; }
@@ -483,7 +483,7 @@ html.js:not(.static) #servicos::before {
 .about .about-quem .lead { margin-top: 2.4vh; max-width: none; }
 @media (orientation: portrait) {
   .about .title { font-size: min(12vw, 6.2vh); }
-  .about .about-quem .lead { font-size: 15.5px; }
+  .about .about-quem .lead { font-size: calc(15.5 * var(--u)); }
 }
 /* modo parado (movimento reduzido / rede fraca / sem JS): os dois grupos empilhados, nada sobreposto */
 html.static .about > .stage, html:not(.js) .about > .stage { height: auto; min-height: var(--vh); }
@@ -501,3 +501,13 @@ html.static .about-grupos > *, html:not(.js) .about-grupos > * { grid-area: auto
 @media (orientation: portrait) {
   #inicio .scrim { background: linear-gradient(0deg, rgba(5,12,23,.88) 0%, rgba(5,12,23,.62) 17%, rgba(5,12,23,.2) 29%, rgba(5,12,23,0) 37%); }
 }
+
+/* ======================================================================
+   DIMENSIONAMENTO FLUIDO (15/12, veredito do PH no celular)
+   --u = 1px no desktop (composição aprovada, nada muda). No celular em pé acompanha a largura
+   (390px = os tamanhos de hoje; 360px encolhe 7,7%; 430px cresce 10%); no celular deitado
+   acompanha a altura. Botões e links nunca ficam abaixo de 44px de altura (max(44px, …)).
+   ====================================================================== */
+:root { --u: 1px; }
+@media (max-width: 700px) { :root { --u: clamp(.8px, calc(100vw / 390), 1.15px); } }
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) { :root { --u: clamp(.82px, calc(100vh / 430), 1px); } }
