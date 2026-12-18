@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0a1628; color:#f4efe4; font-family:'Manrope',system-ui,sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 20px; }
-  main { max-width:560px; text-align:center; }
+  body { background:#0a1628; color:#f4efe4; font-family:'Manrope',system-ui,sans-serif; min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:40px 20px 48px; }
+  main { max-width:560px; width:100%; text-align:center; }
   .foto { width:190px; height:190px; object-fit:cover; object-position:top; border-radius:50%; border:3px solid #c9a227; box-shadow:0 0 0 6px rgba(201,162,39,.15), 0 24px 60px rgba(0,0,0,.5); }
   .selo { margin-top:26px; letter-spacing:.32em; font-size:11px; font-weight:800; color:#c9a227; text-transform:uppercase; }
   h1 { font-family:'Fraunces',Georgia,serif; font-size:44px; line-height:1.08; margin-top:10px; font-weight:700; }
@@ -22,7 +22,19 @@
   .btn { display:inline-block; width:100%; max-width:340px; padding:16px 22px; border-radius:999px; font-weight:800; font-size:16px; text-decoration:none; }
   .btn-zap { background:#c9a227; color:#0a1628; }
   .btn-ig { border:1.5px solid #c9a227; color:#c9a227; }
-  .nota { margin-top:30px; font-size:13px; color:#8fa1ba; line-height:1.5; }
+  .btn-lyra { background:#12263f; border:1.5px solid #c9a227; color:#f4efe4; }
+  .secao { margin-top:44px; text-align:left; }
+  .secao .selo { text-align:center; margin-top:0; }
+  .secao h2 { font-family:'Fraunces',Georgia,serif; font-size:28px; font-weight:700; text-align:center; margin-top:8px; }
+  .cards { margin-top:20px; display:flex; flex-direction:column; gap:12px; }
+  .card { border:1px solid rgba(201,162,39,.35); border-radius:16px; padding:18px 20px; background:rgba(255,255,255,.02); }
+  .card h3 { font-size:17px; font-weight:800; }
+  .card .preco { font-family:'Fraunces',Georgia,serif; font-size:24px; color:#c9a227; margin-top:4px; }
+  .card p { margin-top:6px; font-size:14.5px; line-height:1.5; color:#cfd8e6; }
+  .lyra-box { margin-top:20px; border:1px solid rgba(201,162,39,.35); border-radius:16px; padding:22px 20px; background:rgba(255,255,255,.02); text-align:center; }
+  .lyra-box p { margin-top:8px; font-size:15px; line-height:1.55; color:#cfd8e6; }
+  .lyra-box .botoes { margin-top:18px; }
+  .nota { margin-top:34px; font-size:13px; color:#8fa1ba; line-height:1.5; }
   .local { margin-top:8px; font-size:12px; letter-spacing:.18em; color:#64748f; text-transform:uppercase; }
 </style>
 </head>
@@ -36,7 +48,49 @@
     <a class="btn btn-zap" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento.">Pedir orçamento no WhatsApp</a>
     <a class="btn btn-ig" href="https://instagram.com/phfernandes.dev.br">Instagram · @phfernandes.dev.br</a>
   </div>
-  <p class="nota">Meu site completo está sendo reconstruído e volta em breve, ainda melhor. Enquanto isso, fale comigo direto no WhatsApp.</p>
+
+  <section class="secao">
+    <div class="selo">Serviços</div>
+    <h2>O que eu construo pra você</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Landing Page</h3>
+        <div class="preco">R$ 790</div>
+        <p>Página única feita pra transformar visita em conversa no seu WhatsApp — rápida, bonita e direta ao ponto.</p>
+      </div>
+      <div class="card">
+        <h3>Site Institucional</h3>
+        <div class="preco">R$ 1.900</div>
+        <p>O site completo da sua empresa: páginas, serviços e presença profissional pra passar confiança a quem te procura.</p>
+      </div>
+      <div class="card">
+        <h3>Premium · Filme + Site</h3>
+        <div class="preco">R$ 3.900</div>
+        <p>A experiência completa: site com filme e cenas animadas que contam a história do seu negócio enquanto o cliente rola a página.</p>
+      </div>
+      <div class="card">
+        <h3>App / PWA</h3>
+        <div class="preco">R$ 4.900</div>
+        <p>Aplicativo web sob medida pro seu negócio, que o cliente instala no celular sem precisar de loja de aplicativos.</p>
+      </div>
+    </div>
+    <div class="botoes">
+      <a class="btn btn-zap" href="https://wa.me/5584994128005?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento.">Quero um orçamento no WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="selo">Produto próprio</div>
+    <h2>LYRA ONE</h2>
+    <div class="lyra-box">
+      <p>Meu aplicativo de finanças pessoais: organize receitas, despesas e metas num só lugar. Tem plano grátis e planos a partir de R$ 9,90/mês.</p>
+      <div class="botoes">
+        <a class="btn btn-lyra" href="https://lyraon.life">Conhecer o LYRA ONE</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="nota">Bem-vindo! Esta é a minha vitrine oficial: serviços, preços e contato direto, sem enrolação. O site completo, com filme e todas as demonstrações, está em construção — enquanto isso, tudo que você precisa já está aqui.</p>
   <p class="local">Natal — Parnamirim/RN · todo o Brasil</p>
 </main>
 </body>
