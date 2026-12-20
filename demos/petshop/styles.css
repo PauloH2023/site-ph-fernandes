@@ -262,6 +262,48 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 /* 20/12 · auditoria do HUNK — cabeçalho fixo SÓLIDO: nenhum título vaza por trás dele */
 .topo { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
+/* 20/12 · Complemento 5 ─────────────────────────────────────────────────────────────────────────
+   (1) capítulo com ARTE PENDENTE roda limpo: sem foto, sem legenda de cena, sem andaime no ar */
+.cap[data-arte="pendente"] .cap-legenda { display: none; }
+.anima .palco-fundo.vazio { background: var(--bg); }
+.anima .cap-5[data-arte="pendente"] { min-height: 0; }
+.anima .cap[data-arte="pendente"] > .painel:first-of-type { margin-top: 10svh; }
+/* palco LIMPO: quando os cartões sobem, a foto sai antes — nenhum cartão desliza por cima do cachorro */
+.anima .palco-fundo img, .anima .palco-filme { transition: opacity .45s ease; }
+.anima .palco.limpo .palco-fundo img, .anima .palco.limpo .palco-filme { opacity: 0; }
+/* (2) HERO: a foto sobe (e encolhe, se a tela for baixa) até a cabeça caber inteira acima do selo; o main.js
+   calcula --heroi-* e devolve ao enquadramento cheio conforme o texto do hero sai da tela */
+.anima .palco-fundo[data-cap="1"] img, .anima .palco-filme {
+  transform-origin: 50% var(--heroi-oy, 0px); transform: translateY(var(--heroi-ty, 0px)) scale(var(--heroi-s, 1)); }
+/* telas baixas em pé (Chrome do iPhone com as barras à mostra ≈ 390×660): hero compacto, para a cabeça do
+   cachorro caber inteira acima do texto sem encolher a foto */
+@media (orientation: portrait) and (max-height: 760px) {
+  .anima .hero-texto { padding-top: 22px; }
+  .hero-nome { font-size: min(8.4vw, 40px); white-space: nowrap; }
+  .hero-frase { font-size: 16px; margin-top: 6px; }
+  .selo-google { margin-bottom: 6px; padding: 4px 10px; font-size: 13px; }
+  .hero-ctas { flex-wrap: nowrap; gap: 8px; margin-top: 12px; }
+  .hero-ctas .btn { flex: 1 1 auto; min-height: 44px; padding: 0 10px; font-size: 14px; }
+  .anima .hero-micro { display: none; }
+}
+/* se ainda assim a foto precisar encolher, as laterais dela se dissolvem no fundo (sem contorno de retângulo) */
+.anima .palco.foto-estreita .palco-fundo[data-cap="1"] img, .anima .palco.foto-estreita .palco-fundo[data-cap="2"] img,
+.anima .palco.foto-estreita .palco-filme,
+.anima .palco.heroi-encolhido .palco-fundo[data-cap="1"] img, .anima .palco.heroi-encolhido .palco-filme {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+/* (3) FILME 1→2: o canvas ocupa a mesma caixa das fotos; só aparece quando os quadros existem (html.filme) */
+.palco-filme { display: none; }
+.pista-filme { display: none; }
+.anima.filme .palco-filme { display: block; position: absolute; left: 0; top: var(--topo); width: 100%;
+  height: calc(100% - var(--topo) - var(--doca)); opacity: 0; pointer-events: none; }
+.anima.filme .palco[data-cap="1"] .palco-filme, .anima.filme .palco[data-cap="2"] .palco-filme { opacity: 1; }
+.anima.filme .palco.limpo .palco-filme { opacity: 0; }                 /* cartões chegando: o filme sai antes */
+.anima.filme .palco-fundo[data-cap="1"] img, .anima.filme .palco-fundo[data-cap="2"] img { visibility: hidden; }  /* sem fantasma */
+.anima.filme .pista-filme { display: block; height: 220svh; }          /* a rolagem que toca o filme */
+.anima.filme .cap-1 { margin-bottom: 0; }
+.anima.filme .cap-2 > .cap-legenda { display: none; }                  /* sem legenda duplicada sobre o filme */
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .fab { transition: none; }

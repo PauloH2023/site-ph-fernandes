@@ -37,103 +37,141 @@
   if (fraco) return;
   gsap.registerPlugin(ScrollTrigger);
 
+  const raiz = document.documentElement;
   const historia = document.querySelector('.historia');
   const caps = [...historia.querySelectorAll('.cap')];
 
-  // PALCO: as 5 cenas empilhadas + o protagonista (uma pose por capítulo) + a borboleta.
-  // Os arquivos são os mesmos dos slots do HTML — trocar a arte final continua sendo só trocar o arquivo.
+  // PALCO: uma camada fixa (sticky) com a foto de cada capítulo. O protagonista vive DENTRO das fotos aprovadas
+  // (âncora, pulo…). Capítulo com arte pendente roda limpo: fundo creme, sem foto e sem andaime.
   const palco = document.createElement('div');
   palco.className = 'palco'; palco.setAttribute('aria-hidden', 'true');
-  const fundos = [], poses = [];
-  const ator = document.createElement('div'); ator.className = 'palco-ator';
-  caps.forEach((cap, i) => {
-    const pic = cap.querySelector('.cena-fundo').cloneNode(true);
-    pic.className = 'palco-fundo'; pic.dataset.cap = i + 1;
-    const img = pic.querySelector('img'); img.removeAttribute('loading'); img.removeAttribute('fetchpriority');
-    // capítulo com o protagonista embutido na foto (âncora): sem pose solta
-    const orig = cap.querySelector('.cena .ator');
-    const pose = orig ? orig.cloneNode() : document.createElement('img'); pose.className = ''; pose.alt = ''; pose.removeAttribute('loading');
-    if (i > 0) {   // poster-first: só a cena 1 vem na primeira pintura; as outras esperam a vez
-      pic.querySelectorAll('source').forEach((s) => { s.dataset.srcset = s.getAttribute('srcset'); s.removeAttribute('srcset'); });
-      img.dataset.src = img.getAttribute('src'); img.removeAttribute('src');
-      if (pose.getAttribute('src')) { pose.dataset.src = pose.getAttribute('src'); pose.removeAttribute('src'); }
+  const fundos = caps.map((cap, i) => {
+    const orig = cap.querySelector('.cena-fundo');
+    const pic = orig ? orig.cloneNode(true) : document.createElement('div');
+    pic.className = 'palco-fundo' + (orig ? '' : ' vazio'); pic.dataset.cap = i + 1;
+    const img = pic.querySelector('img');
+    if (img) {
+      img.removeAttribute('loading'); img.removeAttribute('fetchpriority');
+      if (i > 0) {   // poster-first: só a cena 1 vem na primeira pintura; as outras esperam a vez
+        pic.querySelectorAll('source').forEach((s) => { s.dataset.srcset = s.getAttribute('srcset'); s.removeAttribute('srcset'); });
+        img.dataset.src = img.getAttribute('src'); img.removeAttribute('src');
+      }
     }
-    fundos.push(pic); poses.push(pose); palco.appendChild(pic); ator.appendChild(pose);
+    palco.appendChild(pic); return pic;
   });
-  const borb = document.createElement('div'); borb.className = 'palco-borb';
-  const borbImg = historia.querySelector('.cena .borboleta').cloneNode(); borbImg.className = ''; borbImg.removeAttribute('loading');
-  borb.appendChild(borbImg); palco.append(ator, borb);
+  const tela = document.createElement('canvas'); tela.className = 'palco-filme'; palco.appendChild(tela);
   historia.prepend(palco);
-  document.documentElement.classList.add('anima');
+  raiz.classList.add('anima');
 
   const carregados = new Set([0]);
   const carregar = (i) => {
     if (i < 0 || i >= caps.length || carregados.has(i)) return;
     carregados.add(i);
     fundos[i].querySelectorAll('source[data-srcset]').forEach((s) => { s.srcset = s.dataset.srcset; });
-    const img = fundos[i].querySelector('img'); if (img.dataset.src) img.src = img.dataset.src;
-    if (poses[i].dataset.src) poses[i].src = poses[i].dataset.src;
+    const img = fundos[i].querySelector('img'); if (img && img.dataset.src) img.src = img.dataset.src;
   };
 
-  // Caminho do protagonista: centro (x, y em % do palco) e escala, no início e no fim de cada capítulo.
-  // retrato = tela-mestra; deitado = texto à esquerda, protagonista livre à direita.
-  const ROTA = {
-    retrato: [[[50, 28, 1], [50, 26, .92]], [[28, 30, .78], [74, 26, .78]], [[38, 32, .85], [56, 30, .85]], [[62, 30, .85], [42, 30, .85]], [[50, 34, 1], [50, 38, 1.04]]],
-    deitado: [[[74, 52, 1], [74, 48, .95]], [[62, 48, .8], [88, 42, .8]], [[72, 50, .85], [80, 48, .85]], [[82, 50, .85], [70, 50, .85]], [[76, 52, 1], [76, 56, 1.04]]],
-  };
-  // onde a borboleta pousa (capítulo 3: na prateleira; capítulo 5: no focinho do cachorro deitado)
-  const POUSO = { retrato: [72, 15], deitado: [90, 22] };
-
-  let W = 0, H = 0, deitado = false, tam = 300;
-  const medir = () => {
-    W = palco.clientWidth; H = palco.clientHeight; deitado = W > H;
-    tam = Math.min(deitado ? W * .30 : W * .56, deitado ? H * .54 : H * .36, 340);
-    palco.style.setProperty('--ator', tam + 'px');
-  };
-  medir(); addEventListener('resize', medir);
-
-  let ativo = 0, t = 0;
+  let ativo = 0;
   const ativar = (i) => {
     ativo = i; carregar(i); carregar(i + 1);
     fundos.forEach((f, k) => f.classList.toggle('on', k === i));
-    palco.classList.toggle('embutido', caps[i].dataset.ator === 'embutido');   // a foto já traz o cachorro e a borboleta
-    poses.forEach((p, k) => p.classList.toggle('on', k === i));
+    palco.dataset.cap = i + 1;
   };
   ativar(0);
   caps.forEach((cap, i) => ScrollTrigger.create({
     trigger: cap, start: 'top 55%', end: 'bottom 55%',
     onToggle: (s) => { if (s.isActive) ativar(i); },
-    onUpdate: (s) => { if (i === ativo) t = s.progress; },
   }));
 
   // a legenda de cada capítulo só vive na parte de baixo da tela: some antes de subir até o protagonista
-  // (nas cenas com a foto aprovada, o focinho fica perto da metade da tela)
   caps.forEach((cap) => {
     const leg = cap.querySelector(':scope > .cap-legenda'); if (!leg) return;
     gsap.fromTo(leg, { opacity: 1 }, { opacity: 0, ease: 'none',
       scrollTrigger: { trigger: leg, start: 'bottom 80%', end: 'bottom 64%', scrub: true } });
   });
 
-  // movimento com "peso": o protagonista persegue o alvo da rolagem com suavização (nada teleporta)
-  const lerp = (a, b, k) => a + (b - a) * k;
-  const pos = { x: null, y: 0, s: 1 }, bpos = { x: null, y: 0 };
-  const setA = gsap.quickSetter(ator, 'css'), setB = gsap.quickSetter(borb, 'css');
-  gsap.ticker.add((tempo) => {
-    const r = ROTA[deitado ? 'deitado' : 'retrato'][ativo], k = Math.min(1, Math.max(0, t));
-    const x = lerp(r[0][0], r[1][0], k) / 100 * W, y = lerp(r[0][1], r[1][1], k) / 100 * H, s = lerp(r[0][2], r[1][2], k);
-    if (pos.x === null) { pos.x = x; pos.y = y; pos.s = s; }
-    pos.x = lerp(pos.x, x, .12); pos.y = lerp(pos.y, y, .12); pos.s = lerp(pos.s, s, .12);
-    const sz = tam * pos.s;
-    setA({ x: pos.x - tam / 2, y: pos.y - tam / 2, scale: pos.s });
-
-    // borboleta: voa à frente do focinho, pousa na prateleira (cap. 3) e no focinho (cap. 5)
-    const bs = tam * .26; let bx, by, pousada = false;
-    if (ativo === 2 && k > .5) { const p = POUSO[deitado ? 'deitado' : 'retrato']; bx = p[0] / 100 * W; by = p[1] / 100 * H; pousada = true; }
-    else if (ativo === 4 && k > .45) { bx = pos.x + sz * .38; by = pos.y - sz * .02; pousada = true; }
-    else { bx = pos.x + sz * .42 + Math.sin(tempo * 2.1) * sz * .08; by = pos.y - sz * .55 + Math.cos(tempo * 1.7) * sz * .07; }
-    if (bpos.x === null) { bpos.x = bx; bpos.y = by; }
-    bpos.x = lerp(bpos.x, bx, pousada ? .08 : .1); bpos.y = lerp(bpos.y, by, pousada ? .08 : .1);
-    borb.classList.toggle('pousada', pousada);
-    setB({ x: bpos.x - bs / 2, y: bpos.y - bs / 2 });
+  // PALCO LIMPO: quando os cartões de um capítulo com foto sobem, a foto sai antes (nenhum cartão desliza
+  // por cima do cachorro); volta quando a pessoa rola de volta.
+  caps.forEach((cap) => {
+    if (cap.dataset.ator !== 'embutido') return;
+    const primeiro = cap.querySelector(':scope > .faixa, :scope > .painel'); if (!primeiro) return;
+    ScrollTrigger.create({ trigger: primeiro, start: 'top 92%',
+      onEnter: () => palco.classList.add('limpo'), onLeaveBack: () => palco.classList.remove('limpo') });
+    ScrollTrigger.create({ trigger: cap, start: 'top 55%',
+      onEnter: () => palco.classList.remove('limpo'), onLeaveBack: () => {} });
   });
+
+  // HERO: a cabeça nasce inteira, acima do selo e do título. Em pé, a foto (âncora) sobe — e, se a tela for baixa,
+  // encolhe — até a faixa "borboleta → focinho" (data-cabeca, fração da altura da foto) caber entre o topo e o
+  // texto do hero. Ao rolar, volta suave ao enquadramento cheio (cachorro inteiro com as 4 patas).
+  const cap1 = caps[0], heroTexto = cap1.querySelector('.hero-texto');
+  const [cabIni, cabFim] = (cap1.dataset.cabeca || '0 0').split(' ').map(Number);
+  let heroi = { ty: 0, s: 1, oy: 0 };
+  const caixaFoto = () => {   // a área onde a foto é desenhada (entre o topo e a faixa do botão)
+    const img = fundos[0].querySelector('img'); if (!img) return null;
+    const r = img.getBoundingClientRect(); const nw = img.naturalWidth || 1152, nh = img.naturalHeight || 2048;
+    const s = Math.min(r.width / nw, r.height / nh); return { box: r, dw: nw * s, dh: nh * s };
+  };
+  const medirHeroi = () => {
+    heroi = { ty: 0, s: 1, oy: 0 };
+    { const c0 = caixaFoto(); palco.classList.toggle('foto-estreita', innerHeight > innerWidth && !!c0 && c0.dw < c0.box.width - 2); }
+    if (innerWidth > innerHeight || !cabFim) return;
+    const c = caixaFoto(); if (!c) return;
+    const topoNav = document.querySelector('.topo').getBoundingClientRect().bottom;
+    const textoTopo = heroTexto.getBoundingClientRect().top + scrollY;          // posição do hero no topo da página
+    const oy = (c.box.height - c.dh) + cabIni * c.dh;                             // borboleta (no sistema da foto)
+    const faixa = (cabFim - cabIni) * c.dh, cabe = (textoTopo - 10) - (topoNav + 6);
+    const s = Math.min(1, cabe / faixa);
+    const fimCabeca = c.box.top + scrollY + (c.box.height - c.dh) + cabFim * c.dh;
+    if (fimCabeca <= textoTopo - 10) return;                                      // já cabe: nada a mexer
+    heroi = { ty: (topoNav + 6) - (c.box.top + scrollY + oy), s, oy };
+  };
+  const aplicarHeroi = () => {
+    const alcance = Math.max(1, heroTexto.offsetHeight);
+    const k = Math.max(0, 1 - scrollY / alcance);                                 // 1 no topo da página → 0 quando o texto saiu
+    palco.style.setProperty('--heroi-oy', heroi.oy + 'px');
+    palco.style.setProperty('--heroi-ty', (heroi.ty * k) + 'px');
+    palco.style.setProperty('--heroi-s', String(1 - (1 - heroi.s) * k));
+    palco.classList.toggle('heroi-encolhido', heroi.s < 0.985 && k > 0.02);
+  };
+  const primeiraFoto = fundos[0].querySelector('img');
+  const prepararHeroi = () => { medirHeroi(); aplicarHeroi(); };
+  if (primeiraFoto && !primeiraFoto.complete) primeiraFoto.addEventListener('load', prepararHeroi, { once: true });
+  prepararHeroi(); addEventListener('resize', prepararHeroi); addEventListener('scroll', aplicarHeroi, { passive: true });
+  // a fonte do título chega depois e muda a altura do hero: remede sempre que o bloco mudar de tamanho
+  if ('ResizeObserver' in window) new ResizeObserver(() => prepararHeroi()).observe(heroTexto);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(prepararHeroi);
+
+  // FILME 1→2 amarrado na rolagem (quadros do HUNK em assets/filme-1-2/). Sem manifest: nada muda.
+  const pista = historia.querySelector('.pista-filme');
+  if (pista) fetch(pista.dataset.filme, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((m) => {
+    if (!m || !m.count) return;
+    const base = pista.dataset.filme.replace(/manifest\.json$/, ''), P = m.mobile, n = m.count;
+    const url = (i) => base + P.path + String(i + 1).padStart(m.pad || 4, '0') + '.' + (m.ext || 'webp') + (m.version ? '?v=' + m.version : '');
+    const quadros = new Array(n); let pronto = false, alvo = 0, desenhado = -1;
+    const ctx = tela.getContext('2d');
+    const desenhar = () => {
+      let i = Math.round(alvo); while (i > 0 && !quadros[i]) i--;                 // nunca pula pra frente: o mais próximo já baixado
+      const q = quadros[i]; if (!q) return;
+      const dpr = Math.min(2, devicePixelRatio || 1), w = tela.clientWidth, h = tela.clientHeight;
+      if (!w || !h) return;                                                       // ainda sem caixa (antes do layout)
+      const mudouTamanho = tela.width !== Math.round(w * dpr) || tela.height !== Math.round(h * dpr);
+      if (mudouTamanho) { tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr); }
+      else if (i === desenhado) return;
+      desenhado = i;
+      const s = Math.min(tela.width / q.width, tela.height / q.height), dw = q.width * s, dh = q.height * s;
+      const dx = innerWidth > innerHeight ? tela.width - dw : (tela.width - dw) / 2;   // deitado: à direita, como as fotos
+      ctx.clearRect(0, 0, tela.width, tela.height); ctx.drawImage(q, dx, tela.height - dh, dw, dh);
+    };
+    const baixar = (i) => new Promise((ok) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { quadros[i] = im; ok(); }; im.onerror = () => ok(); im.src = url(i); });
+    // poster-first: o 1º quadro já pinta; o resto chega em sequência, sem disputar com a primeira tela
+    baixar(0).then(() => {
+      pronto = true; raiz.classList.add('filme'); ScrollTrigger.refresh(); requestAnimationFrame(desenhar);
+      (async () => { for (let i = 1; i < n; i++) { await baixar(i); if (Math.round(alvo) >= i) { desenhado = -1; desenhar(); } } })();
+    });
+    // o filme começa quando a pista encosta no topo (o hero já saiu e o cachorro inteiro já foi visto)
+    ScrollTrigger.create({ trigger: pista, start: 'top top', end: 'bottom bottom',
+      onUpdate: (s) => { alvo = s.progress * (n - 1); if (pronto) desenhar(); } });
+    addEventListener('resize', () => { desenhado = -1; desenhar(); });
+  }).catch(() => {});
 })();

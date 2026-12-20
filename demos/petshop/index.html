@@ -39,7 +39,7 @@
   <!-- CAPÍTULO 1 · quintal: o cachorrinho vê a borboleta -->
   <!-- cena 1 = ÂNCORA APROVADA pelo PH (20/12): o cachorrinho caramelo e a borboleta já estão dentro da foto
        (data-ator="embutido"); nesse capítulo o protagonista animado por cima fica escondido. -->
-  <section class="cap cap-1" data-cap="1" data-ator="embutido" aria-label="Início">
+  <section class="cap cap-1" data-cap="1" data-ator="embutido" data-cabeca="0.155 0.40" aria-label="Início">
     <figure class="cena" aria-hidden="true">
       <picture class="cena-fundo">
         <source media="(orientation: landscape)" srcset="assets/historia/cena-1-quintal-d.webp" width="1600" height="900">
@@ -57,6 +57,11 @@
       <p class="hero-micro">Buscamos e devolvemos com o Táxi-Dog — agende em menos de 1 minuto</p>
     </div>
   </section>
+
+  <!-- FILME 1→2, amarrado na rolagem: em pé → brinca com a borboleta → pula → pousa na cena 2.
+       Os quadros moram em assets/filme-1-2/ (manifest.json + m/0001.webp…). Sem manifest, esta pista não tem
+       altura e a passagem é a de hoje (troca de foto). -->
+  <div class="pista-filme" data-filme="assets/filme-1-2/manifest.json" aria-hidden="true"></div>
 
   <!-- CAPÍTULO 2 · o caminho: correndo atrás da borboleta, ele passa pelo dia de beleza -->
   <!-- cena 2 = POSE DO PULO aprovada pelo PH (20/12): o cachorrinho e a borboleta já estão na foto (data-ator="embutido") -->
@@ -110,16 +115,12 @@
     </div>
   </section>
 
+  <!-- CAPÍTULOS 3–5 · ARTE PENDENTE (data-arte="pendente"): sem cena provisória no ar — o capítulo roda limpo, só o conteúdo.
+       Quando a arte aprovada chegar (derivada da âncora): pôr de volta o <figure class="cena"> com a foto
+       (cena-N-…-m.webp 900×1600 · cena-N-…-d.webp 1600×900, o cachorro e a borboleta DENTRO da foto) e trocar
+       data-arte="pendente" por data-ator="embutido", como nos capítulos 1 e 2. -->
   <!-- CAPÍTULO 3 · a prateleira: a borboleta pousa entre os produtos -->
-  <section class="cap cap-3" data-cap="3" data-pose="olhando" id="produtos" aria-labelledby="t-produtos">
-    <figure class="cena" aria-hidden="true">
-      <picture class="cena-fundo">
-        <source media="(orientation: landscape)" srcset="assets/historia/cena-3-prateleira-d.webp" width="1600" height="900">
-        <img src="assets/historia/cena-3-prateleira-m.webp" width="900" height="1600" alt="" loading="lazy">
-      </picture>
-      <img class="ator" src="assets/historia/cao-olhando.webp" width="600" height="600" alt="" loading="lazy">
-      <img class="borboleta" src="assets/historia/borboleta.webp" width="240" height="240" alt="" loading="lazy">
-    </figure>
+  <section class="cap cap-3" data-cap="3" data-arte="pendente" id="produtos" aria-labelledby="t-produtos">
     <p class="cap-legenda" data-alinha="centro">Ela pousou na prateleira. Ele ficou de olho.</p>
     <div class="painel painel-prateleira">
       <div class="secao-cab" data-alinha="centro">
@@ -163,15 +164,7 @@
   </section>
 
   <!-- CAPÍTULO 4 · em casa: o Clube, quem já confia e como funciona -->
-  <section class="cap cap-4" data-cap="4" data-pose="casa" id="clube" aria-labelledby="t-clube">
-    <figure class="cena" aria-hidden="true">
-      <picture class="cena-fundo">
-        <source media="(orientation: landscape)" srcset="assets/historia/cena-4-casa-d.webp" width="1600" height="900">
-        <img src="assets/historia/cena-4-casa-m.webp" width="900" height="1600" alt="" loading="lazy">
-      </picture>
-      <img class="ator" src="assets/historia/cao-casa.webp" width="600" height="600" alt="" loading="lazy">
-      <img class="borboleta" src="assets/historia/borboleta.webp" width="240" height="240" alt="" loading="lazy">
-    </figure>
+  <section class="cap cap-4" data-cap="4" data-arte="pendente" id="clube" aria-labelledby="t-clube">
     <p class="cap-legenda" data-alinha="centro">De volta pra casa, cheiroso — e a borboleta foi junto.</p>
     <div class="painel">
       <div class="secao-cab" data-alinha="centro">
@@ -227,15 +220,7 @@
   </section>
 
   <!-- CAPÍTULO 5 · a caminha: fim do dia, a borboleta pousa no focinho -->
-  <section class="cap cap-5" data-cap="5" data-pose="deitado" aria-labelledby="t-final">
-    <figure class="cena" aria-hidden="true">
-      <picture class="cena-fundo">
-        <source media="(orientation: landscape)" srcset="assets/historia/cena-5-caminha-d.webp" width="1600" height="900">
-        <img src="assets/historia/cena-5-caminha-m.webp" width="900" height="1600" alt="" loading="lazy">
-      </picture>
-      <img class="ator" src="assets/historia/cao-deitado.webp" width="600" height="600" alt="" loading="lazy">
-      <img class="borboleta" src="assets/historia/borboleta.webp" width="240" height="240" alt="" loading="lazy">
-    </figure>
+  <section class="cap cap-5" data-cap="5" data-arte="pendente" aria-labelledby="t-final">
     <div class="cta-final" data-alinha="centro">
       <p class="cap-legenda">Fim do dia. Cheiroso, em casa, na caminha.</p>
       <h2 id="t-final">Seu pet merece esse dia de beleza.</h2>
@@ -286,7 +271,7 @@
   <p class="rodape-marca">PATINHAS &amp; CIA — Pet Shop</p>
   <p>Centro · Parnamirim/RN</p>
   <p class="rodape-credito">Feito por PH Fernandes</p>
-  <p class="rodape-demo">Página de demonstração — pet shop fictício criado como mostruário de portfólio. Preços, avaliações e depoimentos são ilustrativos. Imagens marcadas “PROVISÓRIO” serão trocadas pela arte final.</p>
+  <p class="rodape-demo">Página de demonstração — pet shop fictício criado como mostruário de portfólio. Preços, avaliações e depoimentos são ilustrativos.</p>
 </footer>
 
 <div class="fab-doca">
