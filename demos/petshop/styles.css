@@ -159,6 +159,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .local-end { font-family: var(--serif); font-size: 22px; }
 .local-bairro { color: var(--tx-2); margin-top: 4px; }
 .local-estac { color: var(--tx-3); font-size: 14px; margin: 10px 0 18px; }
+.local-bairro { margin-bottom: 18px; }   /* espaço antes do "Traçar rota" (o estacionamento saiu: era marcador) */
 .horarios { border-collapse: collapse; width: 100%; max-width: 420px; }
 .horarios th, .horarios td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
 .horarios td { text-align: right; color: var(--tx-2); font-variant-numeric: tabular-nums; }
@@ -188,27 +189,37 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 /* capítulo com o protagonista embutido na foto (âncora): o ator e a borboleta soltos somem */
 .anima .palco-ator, .anima .palco-borb { transition: opacity .45s ease; }
 .anima .palco.embutido .palco-ator, .anima .palco.embutido .palco-borb { opacity: 0; }
-/* a âncora: enquadramento que mantém o focinho e a borboleta à vista */
-.cap-1 .cena-fundo img, .anima .palco-fundo[data-cap="1"] img { object-position: 50% 26%; }
-/* o pulo: no estático (cena baixa) o enquadramento desce até o cachorro e a borboleta */
-.cap-2 .cena-fundo img { object-position: 50% 74%; }
+/* fotos aprovadas (âncora e pulo): o cachorro aparece INTEIRO, com as 4 patas — a foto cabe entre o topo e a
+   faixa do botão (nunca por baixo dela) e o que sobra é o mesmo creme do estúdio */
+/* o creme de cada foto, medido na borda dela (topo · meio · base): a foto encosta no fundo sem emenda */
+.cap-1 .cena, .anima .palco-fundo[data-cap="1"] { background: linear-gradient(#edd9c3, #f1e2ce 50%, #e3d0ba); }
+.cap-2 .cena, .anima .palco-fundo[data-cap="2"] { background: linear-gradient(#f5e4cf, #f7e8d6 50%, #f6e6d7); }
+.cap-1 .cena-fundo img, .cap-2 .cena-fundo img { object-fit: contain; object-position: 50% 100%; }
+.anima .palco-fundo[data-cap="1"] img, .anima .palco-fundo[data-cap="2"] img {
+  position: absolute; left: 0; top: var(--topo); height: calc(100% - var(--topo) - var(--doca));
+  object-fit: contain; object-position: 50% 100%; }
+@media (orientation: landscape) {
+  .anima .palco-fundo[data-cap="1"] img, .anima .palco-fundo[data-cap="2"] img { object-position: 100% 100%;
+    width: auto; max-width: 100%; left: auto; right: 0;   /* a caixa da imagem = a foto desenhada: a máscara pega a borda dela */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%); mask-image: linear-gradient(to right, transparent 0, #000 22%); }
+}
 @keyframes bate { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
 
 .anima .cena { display: none; }
 .anima .cap { z-index: 1; }
 .anima .cap-1 { margin-top: -100svh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
 /* depois que o texto do hero sobe, a âncora fica livre na tela (cachorro de corpo inteiro) antes da cena 2 */
-.anima .cap-1 { margin-bottom: 62svh; }
+.anima .cap-1 { margin-bottom: 45svh; }
 .anima .hero-texto { background: linear-gradient(to top, var(--bg) 72%, rgba(246, 239, 228, 0)); padding-top: 56px; padding-bottom: calc(var(--doca) + 14px); }
 /* a legenda é a "janela" do capítulo: a cena e o protagonista ficam livres na tela antes do conteúdo chegar */
-.anima .cap-legenda { min-height: 78svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 var(--pad) 10svh; }
+.anima .cap-legenda { min-height: 48svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 var(--pad) 10svh; }
 .anima .cap-legenda { font-size: 17px; color: var(--tx); text-wrap: balance;
   text-shadow: 0 1px 0 rgba(255, 250, 242, .9), 0 0 18px rgba(255, 250, 242, .95); }
 .anima .painel, .anima .faixa { background: var(--bg); border-radius: 26px; margin: 0 10px; box-shadow: 0 -6px 30px rgba(43, 35, 26, .10); }
 .anima .faixa { margin-top: 0; margin-bottom: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
-.anima .painel + .painel { margin-top: 46svh; }
+.anima .painel + .painel { margin-top: 16svh; }
 .anima .painel-prateleira { background: #f3e6d2; }
-.anima .cap-5 { min-height: 150svh; display: flex; flex-direction: column; justify-content: flex-end; }
+.anima .cap-5 { min-height: 105svh; display: flex; flex-direction: column; justify-content: flex-end; }
 .anima .cta-final { background: linear-gradient(to top, var(--bg) 70%, rgba(246, 239, 228, 0)); padding-top: 70px; padding-bottom: calc(var(--doca) + 24px); }
 .anima .cta-final .cap-legenda { min-height: 0; padding: 0 0 10px; }
 
@@ -230,7 +241,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
   .cena .borboleta { left: 84%; width: min(9vw, 14svh, 90px); }
   .anima .hero-texto, .anima .painel, .anima .faixa, .anima .cta-final { width: min(560px, 58%); margin-left: max(10px, calc(var(--pad) - 10px)); margin-right: 0; }
   .anima .hero-texto { background: linear-gradient(to right, var(--bg) 78%, rgba(246, 239, 228, 0)); border-radius: 0 26px 0 0; padding-right: 48px; }
-  .anima .cap-legenda { justify-content: flex-start; min-height: 86svh; }
+  .anima .cap-legenda { justify-content: flex-start; min-height: 60svh; }
   .anima .cta-final { background: var(--bg); border-radius: 26px 26px 0 0; padding-top: 24px; }
   .hero-nome { font-size: clamp(28px, 4.4vw, 64px); }
   /* estático deitado: texto à esquerda, cena à direita, tudo na primeira tela */
@@ -239,6 +250,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
   html:not(.anima) .cap-1 .cena .ator { width: min(36vw, 60svh, 340px); left: 50%; }
   html:not(.anima) .cap-1 .hero-texto { order: 1; }
 }
+
+/* 20/12 · auditoria do HUNK — no celular EM PÉ (tela-mestra) os blocos soltos (hero, títulos de seção, notas)
+   ficam no EIXO DA TELA (desvio ≤ 20px contra 195px a 390px). O conteúdo de dentro dos cartões segue de lado. */
+@media (orientation: portrait) {
+  .hero-texto, .secao-cab, .nota, .nota-ilustrativa { text-align: center; }
+  .secao-cab, .hero-frase { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+}
+
+/* 20/12 · auditoria do HUNK — cabeçalho fixo SÓLIDO: nenhum título vaza por trás dele */
+.topo { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
