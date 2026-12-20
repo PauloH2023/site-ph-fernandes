@@ -609,3 +609,21 @@ html.static #lyra .beat, html.static #nexus .beat { bottom: auto; }
 @media (prefers-reduced-motion: reduce) { #servicos .pkg.cta-luz::after { animation: none; display: none; } }
 /* links da navegação (aparecem de 900px para cima, inclusive no celular grande deitado): área de toque de 44px */
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 20/12 · auditoria do HUNK — no celular EM PÉ (tela-mestra) os textos soltos das cenas e os botões ficam no
+   EIXO DA TELA (desvio ≤ 20px medido contra 195px a 390px). Computador e celular deitado seguem como aprovados. */
+@media (orientation: portrait) {
+  .beat { left: var(--pad); right: var(--pad); max-width: none; text-align: center; }
+  html.static .beat { left: auto; right: auto; }
+  #inicio .hero-acoes, .cena-acoes { left: var(--pad); right: var(--pad); display: flex; flex-wrap: wrap; justify-content: center; }
+}
+/* 20/12 · auditoria do HUNK — cabeçalho fixo: sobre as seções em fluxo o fundo é SÓLIDO (nada vaza por trás)
+   e quem chega por link para abaixo dele (título sempre inteiro) */
+.nav::before { background: rgb(5, 12, 23); -webkit-backdrop-filter: none; backdrop-filter: none; }
+section[id], [id].sec-intro { scroll-margin-top: calc(env(safe-area-inset-top) + 76 * var(--u)); }
+/* 20/12 · auditoria do HUNK — celular em pé: títulos das seções em fluxo também no eixo da tela,
+   e menos rolagem parada no fim (Quem constrói → Contato: pista 320vh → 240vh, a troca de textos é a mesma) */
+@media (orientation: portrait) {
+  .sec-intro { text-align: center; margin-left: auto; margin-right: auto; }
+  #sobre { --track: 240vh !important; }
+}
