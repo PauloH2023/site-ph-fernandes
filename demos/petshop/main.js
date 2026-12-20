@@ -48,18 +48,20 @@
   const ator = document.createElement('div'); ator.className = 'palco-ator';
   caps.forEach((cap, i) => {
     const pic = cap.querySelector('.cena-fundo').cloneNode(true);
-    pic.className = 'palco-fundo';
+    pic.className = 'palco-fundo'; pic.dataset.cap = i + 1;
     const img = pic.querySelector('img'); img.removeAttribute('loading'); img.removeAttribute('fetchpriority');
-    const pose = cap.querySelector('.cena .ator').cloneNode(); pose.className = ''; pose.removeAttribute('loading');
+    // capítulo com o protagonista embutido na foto (âncora): sem pose solta
+    const orig = cap.querySelector('.cena .ator');
+    const pose = orig ? orig.cloneNode() : document.createElement('img'); pose.className = ''; pose.alt = ''; pose.removeAttribute('loading');
     if (i > 0) {   // poster-first: só a cena 1 vem na primeira pintura; as outras esperam a vez
       pic.querySelectorAll('source').forEach((s) => { s.dataset.srcset = s.getAttribute('srcset'); s.removeAttribute('srcset'); });
       img.dataset.src = img.getAttribute('src'); img.removeAttribute('src');
-      pose.dataset.src = pose.getAttribute('src'); pose.removeAttribute('src');
+      if (pose.getAttribute('src')) { pose.dataset.src = pose.getAttribute('src'); pose.removeAttribute('src'); }
     }
     fundos.push(pic); poses.push(pose); palco.appendChild(pic); ator.appendChild(pose);
   });
   const borb = document.createElement('div'); borb.className = 'palco-borb';
-  const borbImg = caps[0].querySelector('.cena .borboleta').cloneNode(); borbImg.className = ''; borbImg.removeAttribute('loading');
+  const borbImg = historia.querySelector('.cena .borboleta').cloneNode(); borbImg.className = ''; borbImg.removeAttribute('loading');
   borb.appendChild(borbImg); palco.append(ator, borb);
   historia.prepend(palco);
   document.documentElement.classList.add('anima');
@@ -94,6 +96,7 @@
   const ativar = (i) => {
     ativo = i; carregar(i); carregar(i + 1);
     fundos.forEach((f, k) => f.classList.toggle('on', k === i));
+    palco.classList.toggle('embutido', caps[i].dataset.ator === 'embutido');   // a foto já traz o cachorro e a borboleta
     poses.forEach((p, k) => p.classList.toggle('on', k === i));
   };
   ativar(0);

@@ -185,11 +185,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .anima .palco-borb { position: absolute; left: 0; top: 0; width: calc(var(--ator, 300px) * .26); will-change: transform; }
 .anima .palco-borb img { width: 100%; transform-origin: 50% 50%; animation: bate .32s ease-in-out infinite alternate; }
 .anima .palco-borb.pousada img { animation-duration: 1.6s; }
+/* capítulo com o protagonista embutido na foto (âncora): o ator e a borboleta soltos somem */
+.anima .palco-ator, .anima .palco-borb { transition: opacity .45s ease; }
+.anima .palco.embutido .palco-ator, .anima .palco.embutido .palco-borb { opacity: 0; }
+/* a âncora: enquadramento que mantém o focinho e a borboleta à vista */
+.cap-1 .cena-fundo img, .anima .palco-fundo[data-cap="1"] img { object-position: 50% 26%; }
 @keyframes bate { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
 
 .anima .cena { display: none; }
 .anima .cap { z-index: 1; }
 .anima .cap-1 { margin-top: -100svh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
+/* depois que o texto do hero sobe, a âncora fica livre na tela (cachorro de corpo inteiro) antes da cena 2 */
+.anima .cap-1 { margin-bottom: 62svh; }
 .anima .hero-texto { background: linear-gradient(to top, var(--bg) 72%, rgba(246, 239, 228, 0)); padding-top: 56px; padding-bottom: calc(var(--doca) + 14px); }
 /* a legenda é a "janela" do capítulo: a cena e o protagonista ficam livres na tela antes do conteúdo chegar */
 .anima .cap-legenda { min-height: 78svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 var(--pad) 10svh; }
