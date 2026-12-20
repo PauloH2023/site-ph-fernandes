@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#f6efe4">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b7a5b'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' text-anchor='middle' fill='%23f6efe4'%3EP%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/img/hero-mobile.webp" media="(max-width: 700px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/hero-desktop.webp" media="(min-width: 701px)" fetchpriority="high">
+<!-- poster-first: a 1ª pintura é a cena 1 (leve); as outras cenas carregam conforme a rolagem chega perto -->
+<link rel="preload" as="image" href="assets/historia/cena-1-quintal-m.webp" media="(orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/historia/cena-1-quintal-d.webp" media="(orientation: landscape)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,15 +20,33 @@
 <body>
 <a class="skip" href="#servicos">Pular para serviços</a>
 
-<header class="hero" id="inicio">
-  <nav class="topo" aria-label="Principal">
-    <a class="logo" href="#inicio">PATINHAS &amp; CIA</a>
-    <a class="topo-link" href="#servicos">Serviços</a>
-    <a class="topo-link" href="#clube">Clube</a>
-    <a class="topo-link" href="#local">Onde fica</a>
-  </nav>
-  <div class="hero-grade">
-    <div class="hero-texto entra">
+<nav class="topo" aria-label="Principal">
+  <a class="logo" href="#inicio">PATINHAS &amp; CIA</a>
+  <a class="topo-link" href="#servicos">Serviços</a>
+  <a class="topo-link" href="#produtos">Produtos</a>
+  <a class="topo-link" href="#clube">Clube</a>
+  <a class="topo-link" href="#local">Onde fica</a>
+</nav>
+
+<!-- A HISTÓRIA: o cachorrinho (protagonista) persegue a borboleta pela página inteira.
+     Cada capítulo tem a sua CENA (fundo + pose do cachorro). As imagens são SLOTS: para pôr a arte final,
+     troque o arquivo em assets/historia/ mantendo o MESMO nome (retrato -m 900×1600 · deitado -d 1600×900 ·
+     cachorro e borboleta em WebP com fundo transparente). O layout não muda.
+     Sem animação (aparelho fraco, economia de dados ou "reduzir movimento"): cada capítulo mostra a própria cena
+     parada, e a página continua completa. -->
+<main class="historia" id="inicio">
+
+  <!-- CAPÍTULO 1 · quintal: o cachorrinho vê a borboleta -->
+  <section class="cap cap-1" data-cap="1" data-pose="sentado" aria-label="Início">
+    <figure class="cena" aria-hidden="true">
+      <picture class="cena-fundo">
+        <source media="(orientation: landscape)" srcset="assets/historia/cena-1-quintal-d.webp" width="1600" height="900">
+        <img src="assets/historia/cena-1-quintal-m.webp" width="900" height="1600" alt="" fetchpriority="high">
+      </picture>
+      <img class="ator" src="assets/historia/cao-sentado.webp" width="600" height="600" alt="">
+      <img class="borboleta" src="assets/historia/borboleta.webp" width="240" height="240" alt="">
+    </figure>
+    <div class="hero-texto" data-alinha="esquerda">
       <p class="selo-google"><span class="estrelas" aria-hidden="true">★</span> 5,0 no Google · 320 avaliações</p>
       <h1 class="hero-nome">PATINHAS &amp; CIA</h1>
       <p class="hero-frase">Banho, tosa e carinho — seu pet tratado como família.</p>
@@ -37,233 +56,226 @@
       </div>
       <p class="hero-micro">Buscamos e devolvemos com o Táxi-Dog — agende em menos de 1 minuto</p>
     </div>
-    <picture class="hero-foto entra entra-2">
-      <source media="(max-width: 760px)" srcset="assets/img/hero-mobile.webp" width="900" height="1600">
-      <img src="assets/img/hero-desktop.webp" width="1600" height="900" alt="Cachorrinho molhado no meio do banho, olhando para a câmera (foto ilustrativa)" fetchpriority="high">
-    </picture>
-  </div>
-</header>
+  </section>
 
-
-<section class="faixa" aria-label="Números do pet shop">
-  <ul>
-    <li><strong>Desde <span class="conta" data-alvo="2018" data-de="2010">2018</span></strong><span>cuidando de pets no bairro</span></li>
-    <li><strong><span class="conta" data-alvo="320">320</span> avaliações 5,0</strong><span>no Google</span></li>
-    <li><strong>+<span class="conta" data-alvo="2400" data-milhar>2.400</span> pets</strong><span>atendidos</span></li>
-    <li><strong>Equipe que trata pet como família</strong><span>com paciência e carinho</span></li>
-  </ul>
-</section>
-
-
-<section class="secao" id="servicos">
-  <div class="secao-cab revela">
-    <h2>Serviços e preços</h2>
-    <p>Toque em “Agendar este” e a mensagem já vai pronta no WhatsApp.</p>
-  </div>
-  <ul class="servicos">
-    
-    <li class="servico revela">
-      <div class="servico-info">
-        <h3>Banho</h3>
-        <p class="servico-inclui">Banho, secagem, perfume e lacinho/gravata</p>
-        
+  <!-- CAPÍTULO 2 · o caminho: correndo atrás da borboleta, ele passa pelo dia de beleza -->
+  <section class="cap cap-2" data-cap="2" data-pose="correndo" id="servicos" aria-labelledby="t-servicos">
+    <figure class="cena" aria-hidden="true">
+      <picture class="cena-fundo">
+        <source media="(orientation: landscape)" srcset="assets/historia/cena-2-caminho-d.webp" width="1600" height="900">
+        <img src="assets/historia/cena-2-caminho-m.webp" width="900" height="1600" alt="" loading="lazy">
+      </picture>
+      <img class="ator" src="assets/historia/cao-correndo.webp" width="600" height="600" alt="" loading="lazy">
+      <img class="borboleta" src="assets/historia/borboleta.webp" width="240" height="240" alt="" loading="lazy">
+    </figure>
+    <p class="cap-legenda" data-alinha="centro">A borboleta passou… e lá foi ele.</p>
+    <ul class="faixa" aria-label="Números do pet shop">
+      <li><strong>Desde <span class="conta" data-alvo="2018" data-de="2010">2018</span></strong><span>cuidando de pets no bairro</span></li>
+      <li><strong><span class="conta" data-alvo="320">320</span> avaliações 5,0</strong><span>no Google</span></li>
+      <li><strong>+<span class="conta" data-alvo="2400" data-milhar>2.400</span> pets</strong><span>atendidos</span></li>
+      <li><strong>Equipe que trata pet como família</strong><span>com paciência e carinho</span></li>
+    </ul>
+    <div class="painel">
+      <div class="secao-cab" data-alinha="esquerda">
+        <h2 id="t-servicos">No caminho, o dia de beleza</h2>
+        <p>Toque em “Agendar este” e a mensagem já vai pronta no WhatsApp.</p>
       </div>
-      <p class="servico-preco">a partir de R$ 45</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20agendar%3A%20BANHO%20(a%20partir%20de%20R%24%2045).%20Meu%20pet%20%C3%A9%20de%20porte%20%5Bpequeno%2Fm%C3%A9dio%2Fgrande%5D.%20Qual%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F" target="_blank" rel="noopener" aria-label="Agendar Banho pelo WhatsApp">Agendar este</a>
-    </li>
-    <li class="servico revela">
-      <div class="servico-info">
-        <h3>Tosa <span class="servico-detalhe">(higiênica ou na tesoura/máquina)</span></h3>
-        <p class="servico-inclui">Tosa + banho</p>
-        
+      <ul class="servicos">
+        <li class="servico">
+          <div class="servico-info"><h3>Banho</h3><p class="servico-inclui">Banho, secagem, perfume e lacinho/gravata</p></div>
+          <p class="servico-preco">a partir de R$ 45</p>
+          <a class="btn btn-linha" data-wa="Agendar banho (a partir de R$ 45)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20banho%20(a%20partir%20de%20R%24%2045))" target="_blank" rel="noopener" aria-label="Agendar Banho pelo WhatsApp">Agendar este</a>
+        </li>
+        <li class="servico">
+          <div class="servico-info"><h3>Tosa <span class="servico-detalhe">(higiênica ou na tesoura/máquina)</span></h3><p class="servico-inclui">Tosa + banho</p></div>
+          <p class="servico-preco">a partir de R$ 75</p>
+          <a class="btn btn-linha" data-wa="Agendar tosa (a partir de R$ 75)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20tosa%20(a%20partir%20de%20R%24%2075))" target="_blank" rel="noopener" aria-label="Agendar Tosa pelo WhatsApp">Agendar este</a>
+        </li>
+        <li class="servico servico-destaque">
+          <div class="servico-info"><h3>Banho + Tosa <span class="servico-detalhe">(combo)</span> <span class="tag">Mais pedido</span></h3><p class="servico-inclui">Pacote completo do dia de beleza</p></div>
+          <p class="servico-preco">a partir de R$ 100</p>
+          <a class="btn btn-linha" data-wa="Agendar banho + tosa (a partir de R$ 100)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20banho%20%2B%20tosa%20(a%20partir%20de%20R%24%20100))" target="_blank" rel="noopener" aria-label="Agendar Banho + Tosa pelo WhatsApp">Agendar este</a>
+        </li>
+        <li class="servico">
+          <div class="servico-info"><h3>Hidratação de pelagem</h3><p class="servico-inclui">Máscara hidratante + escovação</p></div>
+          <p class="servico-preco">R$ 30</p>
+          <a class="btn btn-linha" data-wa="Agendar hidratação de pelagem (R$ 30)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20hidrata%C3%A7%C3%A3o%20de%20pelagem%20(R%24%2030))" target="_blank" rel="noopener" aria-label="Agendar Hidratação de pelagem pelo WhatsApp">Agendar este</a>
+        </li>
+        <li class="servico">
+          <div class="servico-info"><h3>Táxi-Dog</h3><p class="servico-inclui">Busca e devolução do pet em casa</p><p class="servico-obs">grátis no Clube Completo/VIP</p></div>
+          <p class="servico-preco">R$ 15 por trecho</p>
+          <a class="btn btn-linha" data-wa="Agendar Táxi-Dog (R$ 15 por trecho)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20T%C3%A1xi-Dog%20(R%24%2015%20por%20trecho))" target="_blank" rel="noopener" aria-label="Agendar Táxi-Dog pelo WhatsApp">Agendar este</a>
+        </li>
+      </ul>
+      <p class="nota">Valor final conforme porte e pelagem, confirmado no agendamento.</p>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 3 · a prateleira: a borboleta pousa entre os produtos -->
+  <section class="cap cap-3" data-cap="3" data-pose="olhando" id="produtos" aria-labelledby="t-produtos">
+    <figure class="cena" aria-hidden="true">
+      <picture class="cena-fundo">
+        <source media="(orientation: landscape)" srcset="assets/historia/cena-3-prateleira-d.webp" width="1600" height="900">
+        <img src="assets/historia/cena-3-prateleira-m.webp" width="900" height="1600" alt="" loading="lazy">
+      </picture>
+      <img class="ator" src="assets/historia/cao-olhando.webp" width="600" height="600" alt="" loading="lazy">
+      <img class="borboleta" src="assets/historia/borboleta.webp" width="240" height="240" alt="" loading="lazy">
+    </figure>
+    <p class="cap-legenda" data-alinha="centro">Ela pousou na prateleira. Ele ficou de olho.</p>
+    <div class="painel painel-prateleira">
+      <div class="secao-cab" data-alinha="esquerda">
+        <h2 id="t-produtos">Ração e produtos</h2>
+        <p>Peça pelo WhatsApp e retire na loja ou receba em casa.</p>
       </div>
-      <p class="servico-preco">a partir de R$ 75</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20agendar%3A%20TOSA%20(a%20partir%20de%20R%24%2075).%20Meu%20pet%20%C3%A9%20de%20porte%20%5Bpequeno%2Fm%C3%A9dio%2Fgrande%5D.%20Qual%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F" target="_blank" rel="noopener" aria-label="Agendar Tosa pelo WhatsApp">Agendar este</a>
-    </li>
-    <li class="servico revela servico-destaque">
-      <div class="servico-info">
-        <h3>Banho + Tosa <span class="servico-detalhe">(combo)</span> <span class="tag">Mais pedido</span></h3>
-        <p class="servico-inclui">Pacote completo do dia de beleza</p>
-        
+      <ul class="produtos">
+        <li class="produto">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 3 2 15H6L8 6 7 3Z"/><path d="M9 11h6M9 14h6"/></svg>
+          <h3>Ração premium cães adultos 10kg</h3><p class="produto-preco">R$ 189,90</p>
+          <a class="btn btn-linha" data-wa="Pedir ração premium cães adultos 10kg (R$ 189,90)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Pedir%20ra%C3%A7%C3%A3o%20premium%20c%C3%A3es%20adultos%2010kg%20(R%24%20189%2C90))" target="_blank" rel="noopener" aria-label="Pedir Ração premium cães adultos 10kg no WhatsApp">Pedir no WhatsApp</a>
+        </li>
+        <li class="produto">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 3 2 15H6L8 6 7 3Z"/><path d="M9 11h6M9 14h6"/></svg>
+          <h3>Ração gatos castrados 7,5kg</h3><p class="produto-preco">R$ 164,90</p>
+          <a class="btn btn-linha" data-wa="Pedir ração gatos castrados 7,5kg (R$ 164,90)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Pedir%20ra%C3%A7%C3%A3o%20gatos%20castrados%207%2C5kg%20(R%24%20164%2C90))" target="_blank" rel="noopener" aria-label="Pedir Ração gatos castrados 7,5kg no WhatsApp">Pedir no WhatsApp</a>
+        </li>
+        <li class="produto">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5a2.5 2.5 0 1 0-3.5 3.5l8 8a2.5 2.5 0 1 0 3.5-3.5 2.5 2.5 0 1 0-3.5-3.5l-1-1a2.5 2.5 0 1 0-3.5-3.5Z"/></svg>
+          <h3>Petisco natural (pacote)</h3><p class="produto-preco">R$ 24,90</p>
+          <a class="btn btn-linha" data-wa="Pedir petisco natural, pacote (R$ 24,90)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Pedir%20petisco%20natural%2C%20pacote%20(R%24%2024%2C90))" target="_blank" rel="noopener" aria-label="Pedir Petisco natural (pacote) no WhatsApp">Pedir no WhatsApp</a>
+        </li>
+        <li class="produto">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4zM9 5h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l1-3Z"/><path d="M8 13h8"/></svg>
+          <h3>Shampoo neutro para pets 500ml</h3><p class="produto-preco">R$ 39,90</p>
+          <a class="btn btn-linha" data-wa="Pedir shampoo neutro para pets 500ml (R$ 39,90)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Pedir%20shampoo%20neutro%20para%20pets%20500ml%20(R%24%2039%2C90))" target="_blank" rel="noopener" aria-label="Pedir Shampoo neutro para pets 500ml no WhatsApp">Pedir no WhatsApp</a>
+        </li>
+        <li class="produto">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M5 9c4 2 10 2 14 0M5 15c4-2 10-2 14 0"/></svg>
+          <h3>Brinquedo mordedor resistente</h3><p class="produto-preco">R$ 29,90</p>
+          <a class="btn btn-linha" data-wa="Pedir brinquedo mordedor resistente (R$ 29,90)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Pedir%20brinquedo%20mordedor%20resistente%20(R%24%2029%2C90))" target="_blank" rel="noopener" aria-label="Pedir Brinquedo mordedor resistente no WhatsApp">Pedir no WhatsApp</a>
+        </li>
+        <li class="produto">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4zM4 8l2-4h12l2 4"/><path d="M10 12h4"/></svg>
+          <h3>Areia higiênica para gatos 10kg</h3><p class="produto-preco">R$ 44,90</p>
+          <a class="btn btn-linha" data-wa="Pedir areia higiênica para gatos 10kg (R$ 44,90)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Pedir%20areia%20higi%C3%AAnica%20para%20gatos%2010kg%20(R%24%2044%2C90))" target="_blank" rel="noopener" aria-label="Pedir Areia higiênica para gatos 10kg no WhatsApp">Pedir no WhatsApp</a>
+        </li>
+      </ul>
+      <p class="nota">Entrega no bairro para pedidos acima de R$ 99 — confirme pelo WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 4 · em casa: o Clube, quem já confia e como funciona -->
+  <section class="cap cap-4" data-cap="4" data-pose="casa" id="clube" aria-labelledby="t-clube">
+    <figure class="cena" aria-hidden="true">
+      <picture class="cena-fundo">
+        <source media="(orientation: landscape)" srcset="assets/historia/cena-4-casa-d.webp" width="1600" height="900">
+        <img src="assets/historia/cena-4-casa-m.webp" width="900" height="1600" alt="" loading="lazy">
+      </picture>
+      <img class="ator" src="assets/historia/cao-casa.webp" width="600" height="600" alt="" loading="lazy">
+      <img class="borboleta" src="assets/historia/borboleta.webp" width="240" height="240" alt="" loading="lazy">
+    </figure>
+    <p class="cap-legenda" data-alinha="centro">De volta pra casa, cheiroso — e a borboleta foi junto.</p>
+    <div class="painel">
+      <div class="secao-cab" data-alinha="esquerda">
+        <h2 id="t-clube">Pet limpinho toda semana, sem pesar no bolso</h2>
+        <p>O Clube sai mais barato que o banho avulso.</p>
       </div>
-      <p class="servico-preco">a partir de R$ 100</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20agendar%3A%20BANHO%20%2B%20TOSA%20(a%20partir%20de%20R%24%20100).%20Meu%20pet%20%C3%A9%20de%20porte%20%5Bpequeno%2Fm%C3%A9dio%2Fgrande%5D.%20Qual%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F" target="_blank" rel="noopener" aria-label="Agendar Banho + Tosa pelo WhatsApp">Agendar este</a>
-    </li>
-    <li class="servico revela">
-      <div class="servico-info">
-        <h3>Hidratação de pelagem</h3>
-        <p class="servico-inclui">Máscara hidratante + escovação</p>
-        
+      <div class="planos">
+        <article class="plano">
+          <h3>Essencial</h3>
+          <p class="plano-preco">R$ 149,90<span>/mês</span></p>
+          <ul><li>4 banhos no mês (1 por semana)</li></ul>
+          <a class="btn btn-linha" data-wa="Assinar o Clube Essencial (R$ 149,90/mês)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Assinar%20o%20Clube%20Essencial%20(R%24%20149%2C90%2Fm%C3%AAs))" target="_blank" rel="noopener">Quero este plano</a>
+        </article>
+        <article class="plano plano-destaque">
+          <span class="tag">Mais escolhido</span>
+          <h3>Completo</h3>
+          <p class="plano-preco">R$ 199,90<span>/mês</span></p>
+          <ul><li>4 banhos</li><li>1 hidratação</li><li>Táxi-Dog grátis no bairro</li></ul>
+          <a class="btn btn-primario" data-wa="Assinar o Clube Completo (R$ 199,90/mês)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Assinar%20o%20Clube%20Completo%20(R%24%20199%2C90%2Fm%C3%AAs))" target="_blank" rel="noopener">Quero este plano</a>
+        </article>
+        <article class="plano">
+          <h3>VIP</h3>
+          <p class="plano-preco">R$ 259,90<span>/mês</span></p>
+          <ul><li>4 banhos</li><li>1 tosa</li><li>Hidratação</li><li>Táxi-Dog grátis</li><li>Prioridade de agenda no sábado</li></ul>
+          <a class="btn btn-linha" data-wa="Assinar o Clube VIP (R$ 259,90/mês)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Assinar%20o%20Clube%20VIP%20(R%24%20259%2C90%2Fm%C3%AAs))" target="_blank" rel="noopener">Quero este plano</a>
+        </article>
       </div>
-      <p class="servico-preco">R$ 30</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20agendar%3A%20HIDRATA%C3%87%C3%83O%20DE%20PELAGEM%20(R%24%2030).%20Meu%20pet%20%C3%A9%20de%20porte%20%5Bpequeno%2Fm%C3%A9dio%2Fgrande%5D.%20Qual%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F" target="_blank" rel="noopener" aria-label="Agendar Hidratação de pelagem pelo WhatsApp">Agendar este</a>
-    </li>
-    <li class="servico revela">
-      <div class="servico-info">
-        <h3>Táxi-Dog</h3>
-        <p class="servico-inclui">Busca e devolução do pet em casa</p>
-        <p class="servico-obs">grátis no Clube Completo/VIP</p>
+      <p class="nota">Sem fidelidade obrigatória na demo — condições reais definidas pelo pet shop.</p>
+    </div>
+
+    <div class="painel" id="avaliacoes">
+      <div class="nota-grande" data-alinha="centro">
+        <p class="nota-num">5,0</p>
+        <p class="nota-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+        <p class="nota-total">320 avaliações no Google</p>
       </div>
-      <p class="servico-preco">R$ 15 por trecho</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20agendar%3A%20T%C3%81XI-DOG%20(R%24%2015%20por%20trecho).%20Meu%20pet%20%C3%A9%20de%20porte%20%5Bpequeno%2Fm%C3%A9dio%2Fgrande%5D.%20Qual%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F" target="_blank" rel="noopener" aria-label="Agendar Táxi-Dog pelo WhatsApp">Agendar este</a>
-    </li>
-  </ul>
-  <p class="nota">Valor final conforme porte e pelagem, confirmado no agendamento.</p>
-</section>
+      <div class="depoimentos">
+        <blockquote class="depoimento"><p>“Avisam quando termina e mandam foto. A Mel voltou cheirosa e calma, coisa rara.”</p><footer>Fernanda L. e a Mel — Centro</footer></blockquote>
+        <blockquote class="depoimento"><p>“O Táxi-Dog salvou minha semana: buscaram e devolveram no horário combinado.”</p><footer>Rodrigo P. e o Thor — Nova Parnamirim</footer></blockquote>
+        <blockquote class="depoimento"><p>“Minha gata não gosta de ninguém. Aqui ela foi tratada com uma paciência enorme.”</p><footer>Juliana C. e a Nina — Emaús</footer></blockquote>
+        <blockquote class="depoimento"><p>“Entrei no Clube e parei de esquecer o banho do Bob. Sai mais barato, mesmo.”</p><footer>Marcelo S. e o Bob — Cohabinal</footer></blockquote>
+      </div>
+    </div>
 
+    <div class="painel" id="como-funciona">
+      <div class="secao-cab" data-alinha="esquerda"><h2>Simples assim</h2></div>
+      <ol class="passos">
+        <li><span class="passo-n">1</span><h3>Chama no WhatsApp</h3><p>Escolhe o serviço ou o plano — a mensagem já vai pronta.</p></li>
+        <li><span class="passo-n">2</span><h3>A gente busca ou você traz</h3><p>Com o Táxi-Dog, seu pet vem e volta sem você sair de casa.</p></li>
+        <li><span class="passo-n">3</span><h3>Pronto, cheiroso e em casa</h3><p>Avisamos quando termina e mandamos foto do seu pet no WhatsApp.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<section class="secao secao-clube" id="clube">
-  <div class="secao-cab revela">
-    <h2>Pet limpinho toda semana, sem pesar no bolso</h2>
-    <p>O Clube sai mais barato que o banho avulso.</p>
-  </div>
-  <div class="planos">
-    
-    <article class="plano revela">
-      
-      <h3>Essencial</h3>
-      <p class="plano-preco">R$ 149,90<span>/mês</span></p>
-      <ul><li>4 banhos no mês (1 por semana)</li></ul>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20assinar%20o%20Clube%20de%20Banhos%20ESSENCIAL%20(R%24%20149%2C90%2Fm%C3%AAs).%20Como%20fa%C3%A7o%3F" target="_blank" rel="noopener">Quero este plano</a>
-    </article>
-    <article class="plano revela plano-destaque">
-      <span class="tag">Mais escolhido</span>
-      <h3>Completo</h3>
-      <p class="plano-preco">R$ 199,90<span>/mês</span></p>
-      <ul><li>4 banhos</li><li>1 hidratação</li><li>Táxi-Dog grátis no bairro</li></ul>
-      <a class="btn btn-primario" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20assinar%20o%20Clube%20de%20Banhos%20COMPLETO%20(R%24%20199%2C90%2Fm%C3%AAs).%20Como%20fa%C3%A7o%3F" target="_blank" rel="noopener">Quero este plano</a>
-    </article>
-    <article class="plano revela">
-      
-      <h3>VIP</h3>
-      <p class="plano-preco">R$ 259,90<span>/mês</span></p>
-      <ul><li>4 banhos</li><li>1 tosa</li><li>Hidratação</li><li>Táxi-Dog grátis</li><li>Prioridade de agenda no sábado</li></ul>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20assinar%20o%20Clube%20de%20Banhos%20VIP%20(R%24%20259%2C90%2Fm%C3%AAs).%20Como%20fa%C3%A7o%3F" target="_blank" rel="noopener">Quero este plano</a>
-    </article>
-  </div>
-  <p class="nota">Sem fidelidade obrigatória na demo — condições reais definidas pelo pet shop.</p>
-</section>
+  <!-- CAPÍTULO 5 · a caminha: fim do dia, a borboleta pousa no focinho -->
+  <section class="cap cap-5" data-cap="5" data-pose="deitado" aria-labelledby="t-final">
+    <figure class="cena" aria-hidden="true">
+      <picture class="cena-fundo">
+        <source media="(orientation: landscape)" srcset="assets/historia/cena-5-caminha-d.webp" width="1600" height="900">
+        <img src="assets/historia/cena-5-caminha-m.webp" width="900" height="1600" alt="" loading="lazy">
+      </picture>
+      <img class="ator" src="assets/historia/cao-deitado.webp" width="600" height="600" alt="" loading="lazy">
+      <img class="borboleta" src="assets/historia/borboleta.webp" width="240" height="240" alt="" loading="lazy">
+    </figure>
+    <div class="cta-final" data-alinha="centro">
+      <p class="cap-legenda">Fim do dia. Cheiroso, em casa, na caminha.</p>
+      <h2 id="t-final">Seu pet merece esse dia de beleza.</h2>
+      <a class="btn btn-primario" data-wa="Agendar banho" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20banho)" target="_blank" rel="noopener">Agendar banho</a>
+    </div>
+  </section>
+</main>
 
-
-<section class="secao" id="produtos">
-  <div class="secao-cab revela">
-    <h2>Ração e produtos</h2>
-    <p>Peça pelo WhatsApp e retire na loja ou receba em casa.</p>
-  </div>
-  <ul class="produtos">
-    
-    <li class="produto revela">
-      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 3 2 15H6L8 6 7 3Z"/><path d="M9 11h6M9 14h6"/></svg>
-      <h3>Ração premium cães adultos 10kg</h3>
-      <p class="produto-preco">R$ 189,90</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20pedir%3A%20RA%C3%87%C3%83O%20PREMIUM%20C%C3%83ES%20ADULTOS%2010KG%20(R%24%20189%2C90).%20Voc%C3%AAs%20entregam%20no%20meu%20bairro%3F" target="_blank" rel="noopener" aria-label="Pedir Ração premium cães adultos 10kg no WhatsApp">Pedir no WhatsApp</a>
-    </li>
-    <li class="produto revela">
-      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 3 2 15H6L8 6 7 3Z"/><path d="M9 11h6M9 14h6"/></svg>
-      <h3>Ração gatos castrados 7,5kg</h3>
-      <p class="produto-preco">R$ 164,90</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20pedir%3A%20RA%C3%87%C3%83O%20GATOS%20CASTRADOS%207%2C5KG%20(R%24%20164%2C90).%20Voc%C3%AAs%20entregam%20no%20meu%20bairro%3F" target="_blank" rel="noopener" aria-label="Pedir Ração gatos castrados 7,5kg no WhatsApp">Pedir no WhatsApp</a>
-    </li>
-    <li class="produto revela">
-      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5a2.5 2.5 0 1 0-3.5 3.5l8 8a2.5 2.5 0 1 0 3.5-3.5 2.5 2.5 0 1 0-3.5-3.5l-1-1a2.5 2.5 0 1 0-3.5-3.5Z"/></svg>
-      <h3>Petisco natural (pacote)</h3>
-      <p class="produto-preco">R$ 24,90</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20pedir%3A%20PETISCO%20NATURAL%20(PACOTE)%20(R%24%2024%2C90).%20Voc%C3%AAs%20entregam%20no%20meu%20bairro%3F" target="_blank" rel="noopener" aria-label="Pedir Petisco natural (pacote) no WhatsApp">Pedir no WhatsApp</a>
-    </li>
-    <li class="produto revela">
-      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4zM9 5h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l1-3Z"/><path d="M8 13h8"/></svg>
-      <h3>Shampoo neutro para pets 500ml</h3>
-      <p class="produto-preco">R$ 39,90</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20pedir%3A%20SHAMPOO%20NEUTRO%20PARA%20PETS%20500ML%20(R%24%2039%2C90).%20Voc%C3%AAs%20entregam%20no%20meu%20bairro%3F" target="_blank" rel="noopener" aria-label="Pedir Shampoo neutro para pets 500ml no WhatsApp">Pedir no WhatsApp</a>
-    </li>
-    <li class="produto revela">
-      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M5 9c4 2 10 2 14 0M5 15c4-2 10-2 14 0"/></svg>
-      <h3>Brinquedo mordedor resistente</h3>
-      <p class="produto-preco">R$ 29,90</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20pedir%3A%20BRINQUEDO%20MORDEDOR%20RESISTENTE%20(R%24%2029%2C90).%20Voc%C3%AAs%20entregam%20no%20meu%20bairro%3F" target="_blank" rel="noopener" aria-label="Pedir Brinquedo mordedor resistente no WhatsApp">Pedir no WhatsApp</a>
-    </li>
-    <li class="produto revela">
-      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4zM4 8l2-4h12l2 4"/><path d="M10 12h4"/></svg>
-      <h3>Areia higiênica para gatos 10kg</h3>
-      <p class="produto-preco">R$ 44,90</p>
-      <a class="btn btn-linha" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20pedir%3A%20AREIA%20HIGI%C3%8ANICA%20PARA%20GATOS%2010KG%20(R%24%2044%2C90).%20Voc%C3%AAs%20entregam%20no%20meu%20bairro%3F" target="_blank" rel="noopener" aria-label="Pedir Areia higiênica para gatos 10kg no WhatsApp">Pedir no WhatsApp</a>
-    </li>
-  </ul>
-  <p class="nota">Entrega no bairro para pedidos acima de R$ 99 — confirme pelo WhatsApp.</p>
-</section>
-
-
-<section class="secao" id="galeria">
-  <div class="secao-cab revela">
-    <h2>Quem já passou por aqui</h2>
-  </div>
+<!-- epílogo: o que o tutor confere antes de marcar -->
+<section class="secao" id="galeria" aria-labelledby="t-galeria">
+  <div class="secao-cab" data-alinha="esquerda"><h2 id="t-galeria">Quem já passou por aqui</h2></div>
   <div class="galeria">
-    <figure class="revela"><img src="assets/img/pet-gato-escovado.webp" width="640" height="640" loading="lazy" alt="Gato recebendo escovação (foto ilustrativa)"></figure><figure class="revela"><img src="assets/img/pet-sorriso.webp" width="640" height="640" loading="lazy" alt="Cachorro sorridente de pelo claro (foto ilustrativa)"></figure><figure class="revela"><img src="assets/img/pet-taxi-dog.webp" width="640" height="640" loading="lazy" alt="Cachorro na janela do carro, a caminho de casa (foto ilustrativa)"></figure><figure class="revela"><img src="assets/img/pet-gato-ruivo.webp" width="640" height="640" loading="lazy" alt="Gato laranja e branco relaxado (foto ilustrativa)"></figure><figure class="revela"><img src="assets/img/pet-filhote.webp" width="640" height="640" loading="lazy" alt="Filhote de pelo claro deitado (foto ilustrativa)"></figure><figure class="revela"><img src="assets/img/pet-gramado.webp" width="640" height="640" loading="lazy" alt="Cachorro branco no gramado depois do banho (foto ilustrativa)"></figure><figure class="revela"><img src="assets/img/pet-pretinho.webp" width="640" height="640" loading="lazy" alt="Cachorro de pelo preto e caramelo deitado (foto ilustrativa)"></figure><figure class="revela"><img src="assets/img/pet-gatos-banho.webp" width="640" height="640" loading="lazy" alt="Dois gatos de pelo longo juntinhos (foto ilustrativa)"></figure>
+    <figure><img src="assets/img/pet-gato-escovado.webp" width="640" height="640" loading="lazy" alt="Gato recebendo escovação (foto ilustrativa)"></figure><figure><img src="assets/img/pet-sorriso.webp" width="640" height="640" loading="lazy" alt="Cachorro sorridente de pelo claro (foto ilustrativa)"></figure><figure><img src="assets/img/pet-taxi-dog.webp" width="640" height="640" loading="lazy" alt="Cachorro na janela do carro, a caminho de casa (foto ilustrativa)"></figure><figure><img src="assets/img/pet-gato-ruivo.webp" width="640" height="640" loading="lazy" alt="Gato laranja e branco relaxado (foto ilustrativa)"></figure><figure><img src="assets/img/pet-filhote.webp" width="640" height="640" loading="lazy" alt="Filhote de pelo claro deitado (foto ilustrativa)"></figure><figure><img src="assets/img/pet-gramado.webp" width="640" height="640" loading="lazy" alt="Cachorro branco no gramado depois do banho (foto ilustrativa)"></figure>
   </div>
   <p class="nota">Fotos ilustrativas de uso livre — créditos no repositório.</p>
 </section>
 
-
-<section class="secao secao-prova" id="avaliacoes">
-  <div class="nota-grande revela">
-    <p class="nota-num">5,0</p>
-    <p class="nota-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
-    <p class="nota-total">320 avaliações no Google</p>
-  </div>
-  <div class="depoimentos">
-    
-    <blockquote class="depoimento revela">
-      <p>“Avisam quando termina e mandam foto. A Mel voltou cheirosa e calma, coisa rara.”</p>
-      <footer>Fernanda L. e a Mel — Centro</footer>
-    </blockquote>
-    <blockquote class="depoimento revela">
-      <p>“O Táxi-Dog salvou minha semana: buscaram e devolveram no horário combinado.”</p>
-      <footer>Rodrigo P. e o Thor — Nova Parnamirim</footer>
-    </blockquote>
-    <blockquote class="depoimento revela">
-      <p>“Minha gata não gosta de ninguém. Aqui ela foi tratada com uma paciência enorme.”</p>
-      <footer>Juliana C. e a Nina — Emaús</footer>
-    </blockquote>
-    <blockquote class="depoimento revela">
-      <p>“Entrei no Clube e parei de esquecer o banho do Bob. Sai mais barato, mesmo.”</p>
-      <footer>Marcelo S. e o Bob — Cohabinal</footer>
-    </blockquote>
-  </div>
-</section>
-
-
-<section class="secao" id="como-funciona">
-  <div class="secao-cab revela">
-    <h2>Simples assim</h2>
-  </div>
-  <ol class="passos">
-    <li class="revela"><span class="passo-n">1</span><h3>Chama no WhatsApp</h3><p>Escolhe o serviço ou o plano — a mensagem já vai pronta.</p></li>
-    <li class="revela"><span class="passo-n">2</span><h3>A gente busca ou você traz</h3><p>Com o Táxi-Dog, seu pet vem e volta sem você sair de casa.</p></li>
-    <li class="revela"><span class="passo-n">3</span><h3>Pronto, cheiroso e em casa</h3><p>Avisamos quando termina e mandamos foto do seu pet no WhatsApp.</p></li>
-  </ol>
-</section>
-
-
-<section class="secao" id="duvidas">
-  <div class="secao-cab revela">
-    <h2>Perguntas frequentes</h2>
-  </div>
+<section class="secao" id="duvidas" aria-labelledby="t-duvidas">
+  <div class="secao-cab" data-alinha="esquerda"><h2 id="t-duvidas">Perguntas frequentes</h2></div>
   <div class="faq">
-    <details class="revela"><summary>Tem pet shop com banho e tosa em Parnamirim?</summary><p>Sim. A Patinhas &amp; Cia fica em [ENDEREÇO DO CLIENTE], Centro · Parnamirim/RN, com banho, tosa, hidratação e Táxi-Dog.</p></details><details class="revela"><summary>Vocês buscam o cachorro em casa?</summary><p>Sim, com o Táxi-Dog: R$ 15 por trecho, grátis nos planos Completo e VIP do Clube.</p></details><details class="revela"><summary>Quanto custa um banho para cachorro de porte grande?</summary><p>O banho começa em R$ 45 e o valor final depende do porte e da pelagem — confirmamos no agendamento.</p></details><details class="revela"><summary>Vocês atendem gato?</summary><p>Sim, com agendamento, em horário mais tranquilo para eles.</p></details><details class="revela"><summary>Precisa agendar ou pode chegar direto?</summary><p>Recomendamos agendar pelo WhatsApp; encaixes dependem da agenda do dia.</p></details><details class="revela"><summary>Como funciona o Clube de Banhos?</summary><p>Você paga um valor fixo por mês e o seu pet toma banho toda semana, com as vantagens do plano escolhido.</p></details><details class="revela"><summary>Aceitam Pix e cartão?</summary><p>Sim: Pix, débito e crédito.</p></details><details class="revela"><summary>Vocês vendem ração e entregam?</summary><p>Sim. Pedidos acima de R$ 99 têm entrega no bairro. Nosso horário: segunda a sexta: 8h às 18h; sábado: 8h às 14h; domingo: fechado.</p></details>
+    <details><summary>Tem pet shop com banho e tosa em Parnamirim?</summary><p>Sim. A Patinhas &amp; Cia fica em [ENDEREÇO DO CLIENTE], Centro · Parnamirim/RN, com banho, tosa, hidratação e Táxi-Dog.</p></details>
+    <details><summary>Vocês buscam o cachorro em casa?</summary><p>Sim, com o Táxi-Dog: R$ 15 por trecho, grátis nos planos Completo e VIP do Clube.</p></details>
+    <details><summary>Quanto custa um banho para cachorro de porte grande?</summary><p>O banho começa em R$ 45 e o valor final depende do porte e da pelagem — confirmamos no agendamento.</p></details>
+    <details><summary>Vocês atendem gato?</summary><p>Sim, com agendamento, em horário mais tranquilo para eles.</p></details>
+    <details><summary>Precisa agendar ou pode chegar direto?</summary><p>Recomendamos agendar pelo WhatsApp; encaixes dependem da agenda do dia.</p></details>
+    <details><summary>Como funciona o Clube de Banhos?</summary><p>Você paga um valor fixo por mês e o seu pet toma banho toda semana, com as vantagens do plano escolhido.</p></details>
+    <details><summary>Aceitam Pix e cartão?</summary><p>Sim: Pix, débito e crédito.</p></details>
+    <details><summary>Vocês vendem ração e entregam?</summary><p>Sim. Pedidos acima de R$ 99 têm entrega no bairro. Nosso horário: segunda a sexta: 8h às 18h; sábado: 8h às 14h; domingo: fechado.</p></details>
   </div>
 </section>
 
-
-<section class="secao secao-local" id="local">
-  <div class="secao-cab revela">
-    <h2>Onde fica e quando abre</h2>
-  </div>
-  <div class="local revela">
+<section class="secao secao-local" id="local" aria-labelledby="t-local">
+  <div class="secao-cab" data-alinha="esquerda"><h2 id="t-local">Onde fica e quando abre</h2></div>
+  <div class="local">
     <div>
       <p class="local-end">[ENDEREÇO DO CLIENTE]</p>
       <p class="local-bairro">Centro · Parnamirim/RN</p>
       <p class="local-estac">Estacionamento: [ESTACIONAMENTO — A DEFINIR]</p>
-      <a class="btn btn-linha" href="https://www.google.com/maps/dir/?api=1&destination=%5BENDERE%C3%87O%20DO%20CLIENTE%5D%2C%20Centro%20%C2%B7%20Parnamirim%2FRN" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=%5BENDERE%C3%87O%20DO%20CLIENTE%5D%2C%20Centro%20%C2%B7%20Parnamirim%2FRN" target="_blank" rel="noopener">Traçar rota</a>
     </div>
     <table class="horarios">
       <caption class="sr">Horários de funcionamento</caption>
@@ -272,25 +284,22 @@
   </div>
 </section>
 
-
-<section class="cta-final">
-  <h2 class="revela">Seu pet merece esse dia de beleza.</h2>
-  <a class="btn btn-primario revela" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Patinhas%20%26%20Cia%20pro%20meu%20pet.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20livres%3F" target="_blank" rel="noopener">Agendar banho</a>
-</section>
-<footer class="rodape">
+<footer class="rodape" data-alinha="centro">
   <p class="rodape-marca">PATINHAS &amp; CIA — Pet Shop</p>
   <p>[ENDEREÇO DO CLIENTE] · Centro · Parnamirim/RN</p>
   <p>Instagram: [INSTAGRAM DO CLIENTE]</p>
   <p class="rodape-credito">Feito por PH Fernandes</p>
-  <p class="rodape-demo">Página de demonstração — pet shop fictício criado como mostruário de portfólio. Preços, avaliações e depoimentos são ilustrativos.</p>
+  <p class="rodape-demo">Página de demonstração — pet shop fictício criado como mostruário de portfólio. Preços, avaliações e depoimentos são ilustrativos. Imagens marcadas “PROVISÓRIO” serão trocadas pela arte final.</p>
 </footer>
 
 <div class="fab-doca">
-<a class="fab" href="https://wa.me/%5BWHATSAPP%20DO%20CLIENTE%5D?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Patinhas%20%26%20Cia%20pro%20meu%20pet.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20livres%3F" target="_blank" rel="noopener" aria-label="Agendar banho pelo WhatsApp">
+<a class="fab" data-wa="Agendar banho (botão flutuante)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20banho%20(bot%C3%A3o%20flutuante))" target="_blank" rel="noopener" aria-label="Agendar banho pelo WhatsApp">
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
   <span>Agendar banho</span>
 </a>
 </div>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
