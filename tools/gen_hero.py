@@ -24,15 +24,24 @@ DEEP = np.array([4, 10, 19], np.float32) / 255
 GOLD = np.array([201, 162, 39], np.float32) / 255
 GOLD_HI = np.array([255, 222, 140], np.float32) / 255
 
+# LINHA DO TEMPO (20/12, decisão do PH: rosto livre durante o filme inteiro).
+# O filme automático ASSENTA em T_DESCANSO (index.html: data-assenta) com o retrato inteiro e nada sobre o rosto.
+# A passagem para o LYRA (rolagem) acontece depois: primeiro o retrato apaga (T_DARK); só então a poeira dourada
+# pousa e o monograma se forma (T_MONO..T_MONO+T_MONO_SPAN+0.08) e vira luz. O último quadro é o mesmo de antes,
+# então a emenda com o 1º quadro do LYRA não muda.
+T_DESCANSO = 0.4348   # = quadro 31 de 70 no celular (cai num quadro inteiro: o site arredonda a posição em 1/4 de quadro)
+T_DARK = (0.46, 0.64)
+T_MONO, T_MONO_SPAN = 0.72, 0.16
+
 PROFILES = {
     # foco = ponto da imagem mantido no recorte "cover" (x, y em 0..1)
     # safe = caixa do rosto (já com o zoom máximo): o site nunca a deixa sair da tela
     # retrato inteiro DENTRO do quadro (bordas esfumadas): respiro à direita em qualquer tela
-    "desktop": dict(W=1600, H=900, N=120, q=72, focus=[0.5, 0.45], safe=[0.57, 0.15, 0.83, 0.73],
+    "desktop": dict(W=1600, H=900, N=120, q=30, focus=[0.5, 0.45], safe=[0.57, 0.15, 0.83, 0.73],
                     ph=1.02, pcx=0.70, pcy=0.47, mono_h=0.48, mono_c=(0.555, 0.5)),
     # celular em pé (15/12, veredito do PH): foto em largura TOTAL (sem esfumar as laterais, que apagava
     # os ombros) e um pouco mais alta, para aparecer inteira — cabeça, ombros e peito até a borda da foto
-    "mobile": dict(W=960, H=1704, N=70, q=70, cap=36, focus=[0.5, 0.36], safe=[0.22, 0.10, 0.78, 0.56],
+    "mobile": dict(W=960, H=1704, N=70, q=30, cap=36, focus=[0.5, 0.36], safe=[0.22, 0.10, 0.78, 0.56],
                    pw=1.0, pcx=0.5, pcy=0.36, mono_w=0.74, mono_c=(0.5, 0.38)),
 }
 
@@ -131,8 +140,8 @@ def make_particles(P, a, key, n_mono, n_dust):
     else:
         sx = rng.uniform(-40, W + 40, n_mono)
     sy = rng.uniform(-40, H + 40, n_mono)
-    land = 0.44 + 0.26 * k + rng.uniform(-0.02, 0.02, n_mono)
-    dur = rng.uniform(0.20, 0.30, n_mono)
+    land = T_MONO + T_MONO_SPAN * k + rng.uniform(-0.01, 0.01, n_mono)
+    dur = rng.uniform(0.08, 0.10, n_mono)
     swirl = rng.uniform(-1, 1, n_mono) * min(W, H) * 0.18
     bright = rng.uniform(0.5, 1.0, n_mono)
     dust = dict(x=rng.uniform(0, W, n_dust), y=rng.uniform(0, H, n_dust),
@@ -171,15 +180,15 @@ def render(P, name):
         im = Image.fromarray((plate * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC,
                                                                     box=(x0, y0, x0 + cw, y0 + ch))
         base = np.asarray(im, np.float32) / 255
-        dark = float(smooth(0.26, 0.82, t))
+        dark = float(smooth(T_DARK[0], T_DARK[1], t))
         base = base * (1 - 0.90 * dark) + NAVY * 0.35 * dark
         frame = base * vign
         # 2) halo de luz dourada no centro (cresce no final = passagem para "luz")
-        hal = 0.05 * float(smooth(0.35, 0.7, t)) + 0.55 * float(smooth(0.80, 1.0, t))
+        hal = 0.05 * float(smooth(0.60, 0.80, t)) + 0.55 * float(smooth(0.86, 1.0, t))
         frame = frame + GOLD * halo * hal
         # 3) monograma revelado em varredura, sincronizado com as partículas
-        rev = np.clip((t - (0.44 + 0.26 * key)) / 0.15, 0, 1) * ma   # transição macia (antes 0.07: borda dura)
-        glow_k = 0.35 * float(smooth(0.5, 0.8, t)) + 1.3 * float(smooth(0.82, 1.0, t))
+        rev = np.clip((t - (T_MONO + T_MONO_SPAN * key)) / 0.08, 0, 1) * ma   # transição macia
+        glow_k = 0.35 * float(smooth(0.70, 0.88, t)) + 1.3 * float(smooth(0.88, 1.0, t))
         glow = gaussian_filter(rev, 10 * s) * 1.6
         frame = frame * (1 - rev[..., None]) + (mrgb * (1 + 0.6 * float(smooth(0.85, 1, t)))) * rev[..., None]
         frame = frame + GOLD_HI * glow[..., None] * glow_k
