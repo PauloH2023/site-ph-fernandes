@@ -179,6 +179,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 .local-end { font-family: var(--serif); font-size: 24px; }
 .local-bairro { color: var(--tx-2); margin-top: 4px; }
 .local-estac { color: var(--tx-3); font-size: 14px; margin: 10px 0 18px; }
+.local-bairro { margin-bottom: 18px; }   /* espaço antes do "Traçar rota" (o estacionamento saiu: era marcador) */
 .horarios { border-collapse: collapse; width: 100%; max-width: 420px; }
 .horarios th, .horarios td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
 .horarios td { text-align: right; color: var(--tx-2); font-variant-numeric: tabular-nums; }
@@ -199,17 +200,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 .anima .cap { position: relative; z-index: 1; }
 .anima .cap-1 { margin-top: -100svh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
 .anima .hero-texto { background: linear-gradient(to top, var(--bg) 70%, rgba(14, 13, 12, 0)); padding-top: 64px; padding-bottom: calc(var(--doca) + 14px); }
-.anima .faixa { margin: 34svh 10px 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.anima .faixa { margin: 18svh 10px 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
 .anima .faixa + .painel { margin-top: 12px; }
 .anima .palco .cadeira { height: 40%; bottom: auto; top: 13%; }
 .anima .palco .ferr[data-ferr="toalha"] { bottom: auto; top: 49%; }
-.anima .painel { background: var(--bg-2); border: 1px solid var(--line); border-radius: 22px; margin: 0 10px 34svh; }
+.anima .painel { background: var(--bg-2); border: 1px solid var(--line); border-radius: 22px; margin: 0 10px 14svh; }
 .anima .painel.secao-cab { margin-bottom: 0; }
 /* a bancada: um serviço por vez, embaixo; a cadeira e a ferramenta ficam livres em cima */
 .anima .servicos { margin: 0 10px; border: 0; }
-.anima .servico { margin-top: 38svh; background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px; }
+.anima .servico { margin-top: 20svh; background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px; }
 .anima .servico.servico-destaque { border-color: var(--brass); background: #1d1912; }
-.anima .servico:last-child { margin-bottom: 34svh; }
+.anima .servico:last-child { margin-bottom: 14svh; }
 .anima .cta-final { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 48px;
   background: linear-gradient(to top, var(--bg) 26%, rgba(14, 13, 12, 0) 60%); }
 
@@ -243,6 +244,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
   .anima .hero-texto { padding-top: calc(var(--topo) + 10px); background: linear-gradient(to right, var(--bg) 80%, rgba(14, 13, 12, 0)); }
   .anima .cta-final { background: var(--bg); border-radius: 22px 22px 0 0; min-height: 0; margin-top: 70svh; padding-top: 28px; }
 }
+
+/* 20/12 · auditoria do HUNK — no celular EM PÉ (tela-mestra) os blocos soltos (hero, títulos de seção, notas)
+   ficam no EIXO DA TELA (desvio ≤ 20px contra 195px a 390px). O conteúdo de dentro dos cartões segue de lado. */
+@media (orientation: portrait) {
+  .hero-texto, .secao-cab, .nota, .nota-ilustrativa { text-align: center; }
+  .secao-cab, .hero-frase { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+}
+
+/* 20/12 · auditoria do HUNK — cabeçalho fixo SÓLIDO: nenhum título vaza por trás dele */
+.topo { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
