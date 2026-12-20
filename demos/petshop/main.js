@@ -106,6 +106,14 @@
     onUpdate: (s) => { if (i === ativo) t = s.progress; },
   }));
 
+  // a legenda de cada capítulo só vive na parte de baixo da tela: some antes de subir até o protagonista
+  // (nas cenas com a foto aprovada, o focinho fica perto da metade da tela)
+  caps.forEach((cap) => {
+    const leg = cap.querySelector(':scope > .cap-legenda'); if (!leg) return;
+    gsap.fromTo(leg, { opacity: 1 }, { opacity: 0, ease: 'none',
+      scrollTrigger: { trigger: leg, start: 'bottom 80%', end: 'bottom 64%', scrub: true } });
+  });
+
   // movimento com "peso": o protagonista persegue o alvo da rolagem com suavização (nada teleporta)
   const lerp = (a, b, k) => a + (b - a) * k;
   const pos = { x: null, y: 0, s: 1 }, bpos = { x: null, y: 0 };

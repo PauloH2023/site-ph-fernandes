@@ -190,6 +190,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .anima .palco.embutido .palco-ator, .anima .palco.embutido .palco-borb { opacity: 0; }
 /* a âncora: enquadramento que mantém o focinho e a borboleta à vista */
 .cap-1 .cena-fundo img, .anima .palco-fundo[data-cap="1"] img { object-position: 50% 26%; }
+/* o pulo: no estático (cena baixa) o enquadramento desce até o cachorro e a borboleta */
+.cap-2 .cena-fundo img { object-position: 50% 74%; }
 @keyframes bate { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
 
 .anima .cena { display: none; }
