@@ -194,12 +194,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 /* o creme de cada foto, medido na borda dela (topo · meio · base): a foto encosta no fundo sem emenda */
 .cap-1 .cena, .anima .palco-fundo[data-cap="1"] { background: linear-gradient(#edd9c3, #f1e2ce 50%, #e3d0ba); }
 .cap-2 .cena, .anima .palco-fundo[data-cap="2"] { background: linear-gradient(#f5e4cf, #f7e8d6 50%, #f6e6d7); }
-.cap-1 .cena-fundo img, .cap-2 .cena-fundo img { object-fit: contain; object-position: 50% 100%; }
-.anima .palco-fundo[data-cap="1"] img, .anima .palco-fundo[data-cap="2"] img {
+.cap-1 .cena-fundo img, .cap-2 .cena-fundo img, .cap[data-arte="pronta"] .cena-fundo img { object-fit: contain; object-position: 50% 100%; }
+.anima .palco-fundo[data-cap="1"] img, .anima .palco-fundo[data-cap="2"] img, .anima .palco-fundo.pronta img {
   position: absolute; left: 0; top: var(--topo); height: calc(100% - var(--topo) - var(--doca));
   object-fit: contain; object-position: 50% 100%; }
 @media (orientation: landscape) {
-  .anima .palco-fundo[data-cap="1"] img, .anima .palco-fundo[data-cap="2"] img { object-position: 100% 100%;
+  .anima .palco-fundo[data-cap="1"] img, .anima .palco-fundo[data-cap="2"] img, .anima .palco-fundo.pronta img { object-position: 100% 100%;
     width: auto; max-width: 100%; left: auto; right: 0;   /* a caixa da imagem = a foto desenhada: a máscara pega a borda dela */
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%); mask-image: linear-gradient(to right, transparent 0, #000 22%); }
 }
@@ -269,8 +269,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .anima .cap-5[data-arte="pendente"] { min-height: 0; }
 .anima .cap[data-arte="pendente"] > .painel:first-of-type { margin-top: 10svh; }
 /* palco LIMPO: quando os cartões sobem, a foto sai antes — nenhum cartão desliza por cima do cachorro */
-.anima .palco-fundo img, .anima .palco-filme { transition: opacity .45s ease; }
-.anima .palco.limpo .palco-fundo img, .anima .palco.limpo .palco-filme { opacity: 0; }
+.anima .palco-filme { transition: opacity .45s ease; }
+.anima .palco.limpo .palco-filme { opacity: 0; }
+/* a foto de cada capítulo apaga presa à rolagem: o main.js põe --veu (1 → 0) enquanto os cartões do capítulo sobem */
+.anima .palco-fundo img { opacity: calc(var(--veu, 1) * var(--entra, 1)); }
 /* (2) HERO: a foto sobe (e encolhe, se a tela for baixa) até a cabeça caber inteira acima do selo; o main.js
    calcula --heroi-* e devolve ao enquadramento cheio conforme o texto do hero sai da tela */
 .anima .palco-fundo[data-cap="1"] img, .anima .palco-filme {
@@ -324,3 +326,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 
 /* 21/12 · maratona: véu do filme (opacidade presa à rolagem quando os cartões sobem) */
 .palco-veu { position: absolute; inset: 0; pointer-events: none; }
+/* capítulos 3–4 com a arte PRONTA: respiro antes dos cartões (a foto entra quando o cartão anterior sai do alto e fica sozinha ~1/2 tela).
+   Enquanto "pendente", nada muda. O capítulo 5 não tem cartões: a cena ocupa o capítulo inteiro. */
+.anima .cap-3[data-arte="pronta"], .anima .cap-4[data-arte="pronta"] { padding-top: 95svh; }

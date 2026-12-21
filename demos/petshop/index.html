@@ -115,12 +115,13 @@
     </div>
   </section>
 
-  <!-- CAPÍTULOS 3–5 · ARTE PENDENTE (data-arte="pendente"): sem cena provisória no ar — o capítulo roda limpo, só o conteúdo.
-       Quando a arte aprovada chegar (derivada da âncora): pôr de volta o <figure class="cena"> com a foto
-       (cena-N-…-m.webp 900×1600 · cena-N-…-d.webp 1600×900, o cachorro e a borboleta DENTRO da foto) e trocar
-       data-arte="pendente" por data-ator="embutido", como nos capítulos 1 e 2. -->
+  <!-- CAPÍTULOS 3–5 · PRONTOS PRA ARTE. Enquanto data-arte="pendente", o capítulo roda limpo, só o conteúdo
+       (nenhum placeholder pro visitante). Quando a arte aprovada chegar: pôr os 2 arquivos em assets/historia/
+       com o nome de data-cena (…-m.webp 900×1600 em pé · …-d.webp 1600×900 deitado) e trocar UMA palavra:
+       data-arte="pendente" → data-arte="pronta". O main.js monta a figura igual às cenas 1 e 2.
+       Especificação de cada cena: ESPEC-CENAS-3-5.md -->
   <!-- CAPÍTULO 3 · a prateleira: a borboleta pousa entre os produtos -->
-  <section class="cap cap-3" data-cap="3" data-arte="pendente" id="produtos" aria-labelledby="t-produtos">
+  <section class="cap cap-3" data-cap="3" data-arte="pendente" data-cena="assets/historia/cena-3-prateleira" id="produtos" aria-labelledby="t-produtos">
     <p class="cap-legenda" data-alinha="centro">Ela pousou na prateleira. Ele ficou de olho.</p>
     <div class="painel painel-prateleira">
       <div class="secao-cab" data-alinha="centro">
@@ -164,7 +165,7 @@
   </section>
 
   <!-- CAPÍTULO 4 · em casa: o Clube, quem já confia e como funciona -->
-  <section class="cap cap-4" data-cap="4" data-arte="pendente" id="clube" aria-labelledby="t-clube">
+  <section class="cap cap-4" data-cap="4" data-arte="pendente" data-cena="assets/historia/cena-4-volta" id="clube" aria-labelledby="t-clube">
     <p class="cap-legenda" data-alinha="centro">De volta pra casa, cheiroso — e a borboleta foi junto.</p>
     <div class="painel">
       <div class="secao-cab" data-alinha="centro">
@@ -220,7 +221,7 @@
   </section>
 
   <!-- CAPÍTULO 5 · a caminha: fim do dia, a borboleta pousa no focinho -->
-  <section class="cap cap-5" data-cap="5" data-arte="pendente" aria-labelledby="t-final">
+  <section class="cap cap-5" data-cap="5" data-arte="pendente" data-cena="assets/historia/cena-5-caminha" aria-labelledby="t-final">
     <div class="cta-final" data-alinha="centro">
       <p class="cap-legenda">Fim do dia. Cheiroso, em casa, na caminha.</p>
       <h2 id="t-final">Seu pet merece esse dia de beleza.</h2>

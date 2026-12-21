@@ -28,6 +28,19 @@
     document.querySelectorAll('.conta').forEach((e) => conta.observe(e));
   }
 
+  // ── 2b. cenas 3–5 prontas pra arte: o capítulo diz o nome da cena (data-cena) e o estado (data-arte).
+  // "pendente" = nada aparece (sem placeholder). Com os arquivos …-m.webp / …-d.webp em assets/historia/,
+  // data-arte="pronta" faz a figura nascer aqui — antes do modo estático/animado, então vale para os dois.
+  document.querySelectorAll('.cap[data-arte="pronta"][data-cena]').forEach((cap) => {
+    if (cap.querySelector(':scope > .cena')) return;
+    const b = cap.dataset.cena, fig = document.createElement('figure'), pic = document.createElement('picture');
+    const src = document.createElement('source'), img = document.createElement('img');
+    fig.className = 'cena'; fig.setAttribute('aria-hidden', 'true'); pic.className = 'cena-fundo';
+    src.media = '(orientation: landscape)'; src.srcset = b + '-d.webp'; src.width = 1600; src.height = 900;
+    img.src = b + '-m.webp'; img.width = 900; img.height = 1600; img.alt = ''; img.loading = 'lazy';
+    pic.append(src, img); fig.append(pic); cap.prepend(fig); cap.dataset.ator = 'embutido';
+  });
+
   // ── 3. a história ──
   // Degradação graciosa: movimento reduzido, economia de dados, rede 2G, aparelho com pouca memória
   // ou GSAP que não carregou → fica o modo ESTÁTICO (cada capítulo com a própria cena parada).
@@ -56,6 +69,19 @@
         pic.querySelectorAll('source').forEach((s) => { s.dataset.srcset = s.getAttribute('srcset'); s.removeAttribute('srcset'); });
         img.dataset.src = img.getAttribute('src'); img.removeAttribute('src');
       }
+    }
+    // cenas 3–5 (arte "pronta"): mesmo enquadramento das cenas 1–2, e o creme do fundo medido na borda
+    // da própria foto quando ela carrega (topo · meio · base) — a foto encosta no fundo sem emenda, sem ajuste manual
+    if (img && cap.dataset.arte === 'pronta') {
+      pic.classList.add('pronta');
+      img.addEventListener('load', () => { try {
+        const c = document.createElement('canvas'); c.width = 1; c.height = 3;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        const w = img.naturalWidth, h = img.naturalHeight, faixa = Math.max(2, Math.round(w * 0.03));
+        [0, 0.5, 1].forEach((k, j) => x.drawImage(img, 0, Math.min(h - 8, Math.round(h * k)), faixa, 8, 0, j, 1, 1));
+        const d = x.getImageData(0, 0, 1, 3).data, cor = (j) => 'rgb(' + d[j * 4] + ',' + d[j * 4 + 1] + ',' + d[j * 4 + 2] + ')';
+        pic.style.background = 'linear-gradient(' + cor(0) + ', ' + cor(1) + ' 50%, ' + cor(2) + ')';
+      } catch (e) { /* sem medir: fica o creme padrão */ } }, { once: true });
     }
     palco.appendChild(pic); return pic;
   });
@@ -93,9 +119,20 @@
 
   // PALCO LIMPO: quando os cartões de um capítulo com foto sobem, a foto sai antes (nenhum cartão desliza
   // por cima do cachorro); volta quando a pessoa rola de volta.
-  caps.forEach((cap) => {
+  caps.forEach((cap, i) => {
     if (cap.dataset.ator !== 'embutido') return;
+    if (i >= 2) {   // capítulos 3+: a foto também ENTRA presa à rolagem — só acende depois que o último cartão
+      fundos[i].style.setProperty('--entra', '0');   // do capítulo anterior saiu do alto da tela (topo do capítulo de 7% → −15%: o cartão já sumiu atrás do cabeçalho)
+      ScrollTrigger.create({ trigger: cap, start: 'top 7%', end: 'top -15%',
+        onUpdate: (s) => fundos[i].style.setProperty('--entra', s.progress.toFixed(3)),
+        onLeaveBack: () => fundos[i].style.setProperty('--entra', '0'), onLeave: () => fundos[i].style.setProperty('--entra', '1') });
+    }
     const primeiro = cap.querySelector(':scope > .faixa, :scope > .painel'); if (!primeiro) return;
+    // a FOTO do capítulo apaga presa à rolagem (cartão a 92% → 76% da tela), em qualquer velocidade — sem transição
+    // de relógio que deixe o cartão passar por cima; e só a foto DESTE capítulo (a do seguinte nasce inteira)
+    const f = fundos[i], veuFoto = (v) => f.style.setProperty('--veu', v);
+    ScrollTrigger.create({ trigger: primeiro, start: 'top 92%', end: 'top 76%',
+      onUpdate: (s) => veuFoto((1 - s.progress).toFixed(3)), onLeaveBack: () => veuFoto('1'), onLeave: () => veuFoto('0') });
     ScrollTrigger.create({ trigger: primeiro, start: 'top 92%',
       onEnter: () => palco.classList.add('limpo'), onLeaveBack: () => palco.classList.remove('limpo') });
     ScrollTrigger.create({ trigger: cap, start: 'top 55%',
