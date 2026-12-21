@@ -321,3 +321,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
   .secao { max-width: 1240px; margin-left: auto; margin-right: auto; }
   .anima .painel { padding: 36px 40px 44px; }
 }
+
+/* 21/12 · maratona: véu do filme (opacidade presa à rolagem quando os cartões sobem) */
+.palco-veu { position: absolute; inset: 0; pointer-events: none; }

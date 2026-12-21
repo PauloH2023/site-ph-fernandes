@@ -59,7 +59,8 @@
     }
     palco.appendChild(pic); return pic;
   });
-  const tela = document.createElement('canvas'); tela.className = 'palco-filme'; palco.appendChild(tela);
+  const tela = document.createElement('canvas'); tela.className = 'palco-filme';
+  const veu = document.createElement('div'); veu.className = 'palco-veu'; veu.appendChild(tela); palco.appendChild(veu);   // véu: o filme apaga junto com a rolagem
   historia.prepend(palco);
   raiz.classList.add('anima');
 
@@ -151,9 +152,10 @@
     const base = pista.dataset.filme.replace(/manifest\.json$/, ''), P = m.mobile, n = m.count;
     const url = (i) => base + P.path + String(i + 1).padStart(m.pad || 4, '0') + '.' + (m.ext || 'webp') + (m.version ? '?v=' + m.version : '');
     // Memória (SKILL-28): os 72 quadros abertos ocupariam ~265 MB. Guardamos só os arquivos comprimidos (~2 MB)
-    // e mantemos abertos (decodificados) apenas os quadros perto do ponto atual: J pra cada lado → ~13 × 3,7 MB ≈ 48 MB.
-    const J = 6, blobs = new Array(n), abertos = new Map(), abrindo = new Set();
-    let pronto = false, alvo = 0, desenhado = -1;
+    // e mantemos abertos (decodificados) só os da vizinhança, adiantados no sentido da rolagem:
+    // FRENTE à frente + ATRAS atrás + o atual = 12 × 3,7 MB ≈ 44 MB.
+    const FRENTE = 8, ATRAS = 3, blobs = new Array(n), abertos = new Map(), abrindo = new Set();
+    let pronto = false, alvo = 0, desenhado = -1, sentido = 1;
     const ctx = tela.getContext('2d');
     const borda = document.createElement('canvas'), bctx = borda.getContext('2d');
     const esticar = (q, sx, sy, sw, sh, bw, bh, x, y, w, h) => {
@@ -161,6 +163,7 @@
       ctx.imageSmoothingEnabled = true; ctx.drawImage(borda, 0, 0, bw, bh, x, y, w, h);
     };
     const soltar = (b) => { if (b && b.close) b.close(); };
+    const naJanela = (i) => { const d = (i - Math.round(alvo)) * sentido; return d >= -ATRAS && d <= FRENTE; };
     const abrir = (i) => {
       if (i < 0 || i >= n || !blobs[i] || abertos.has(i) || abrindo.has(i)) return;
       abrindo.add(i);
@@ -168,15 +171,22 @@
         const im = new Image(), u = URL.createObjectURL(blobs[i]);
         im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = falha; im.src = u; });
       p.then((b) => { abrindo.delete(i);
-        if (Math.abs(i - Math.round(alvo)) > J) return soltar(b);               // o leitor já passou: nem guarda
+        if (!naJanela(i)) return soltar(b);                                      // o leitor já passou: nem guarda
         abertos.set(i, b);
         if (!pronto) { pronto = true; raiz.classList.add('filme'); ScrollTrigger.refresh(); }   // só troca a foto pelo filme com quadro pronto
-        desenhar(); }).catch(() => abrindo.delete(i));
+        desenhar(); bomba(); }).catch(() => { abrindo.delete(i); bomba(); });
+    };
+    // Decodificação com fila curta: no máximo 3 abrindo ao mesmo tempo, sempre o mais perto do alvo primeiro.
+    // (Sem isso, numa rolagem rápida dezenas de quadros já inúteis entopem o decodificador e o certo chega atrasado.)
+    const bomba = () => {
+      const c = Math.round(alvo);
+      for (let d = 0; d <= FRENTE && abrindo.size < 3; d++) {
+        abrir(c + d * sentido); if (d && d <= ATRAS && abrindo.size < 3) abrir(c - d * sentido);
+      }
     };
     const janela = () => {
-      const c = Math.round(alvo);
-      for (const [i, b] of abertos) if (Math.abs(i - c) > J) { soltar(b); abertos.delete(i); }
-      abrir(c); for (let d = 1; d <= J; d++) { abrir(c + d); abrir(c - d); }
+      for (const [i, b] of abertos) if (!naJanela(i)) { soltar(b); abertos.delete(i); }
+      bomba();
     };
     const desenhar = () => {
       const c = Math.round(alvo); let i = -1;                                     // o quadro aberto mais perto do alvo
@@ -198,7 +208,7 @@
       if (dx + dw < tela.width) esticar(q, q.width - 12, 0, 10, q.height, 1, 16, dx + dw - 1, 0, tela.width - dx - dw + 1, tela.height);
     };
     const baixar = (i) => fetch(url(i)).then((r) => (r.ok ? r.blob() : null))
-      .then((b) => { if (b) { blobs[i] = b; if (Math.abs(i - Math.round(alvo)) <= J) abrir(i); } }).catch(() => {});
+      .then((b) => { if (b) { blobs[i] = b; if (naJanela(i)) bomba(); } }).catch(() => {});
     // poster-first: o 1º quadro já pinta; o resto chega em sequência, sem disputar com a primeira tela
     baixar(0).then(() => {
       if (!blobs[0]) return;                                                       // sem o 1º quadro: fica a foto (degradação)
@@ -210,7 +220,14 @@
     });
     // o filme começa quando a pista encosta no topo (o hero já saiu e o cachorro inteiro já foi visto)
     ScrollTrigger.create({ trigger: pista, start: 'top top', end: 'bottom bottom',
-      onUpdate: (s) => { alvo = s.progress * (n - 1); janela(); if (pronto) desenhar(); } });
+      onUpdate: (s) => { const novo = s.progress * (n - 1); if (novo !== alvo) sentido = novo > alvo ? 1 : -1;
+        alvo = novo; janela(); if (pronto) desenhar(); } });
+    // o filme apaga PRESO À ROLAGEM quando os cartões sobem: zero entre o cartão a 92% e a 76% da tela,
+    // antes de o cartão chegar ao pé do cachorro (~73%) — em qualquer velocidade de rolagem, sem depender de transição
+    const cartao = [...historia.querySelectorAll('.faixa, .painel')].find((c) => pista.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if (cartao) ScrollTrigger.create({ trigger: cartao, start: 'top 92%', end: 'top 76%',
+      onUpdate: (s) => { veu.style.opacity = (1 - s.progress).toFixed(3); },
+      onLeaveBack: () => { veu.style.opacity = '1'; }, onLeave: () => { veu.style.opacity = '0'; } });
     addEventListener('resize', () => { desenhado = -1; desenhar(); });
   }).catch(() => {});
 })();
