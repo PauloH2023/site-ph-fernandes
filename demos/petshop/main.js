@@ -98,7 +98,9 @@
     ScrollTrigger.create({ trigger: primeiro, start: 'top 92%',
       onEnter: () => palco.classList.add('limpo'), onLeaveBack: () => palco.classList.remove('limpo') });
     ScrollTrigger.create({ trigger: cap, start: 'top 55%',
-      onEnter: () => palco.classList.remove('limpo'), onLeaveBack: () => {} });
+      // só reacende se os cartões do capítulo ainda estão lá embaixo (no modo filme o capítulo 2 começa NO cartão)
+      onEnter: () => { if (primeiro.getBoundingClientRect().top > innerHeight * 0.92) palco.classList.remove('limpo'); },
+      onLeaveBack: () => {} });
   });
 
   // HERO: a cabeça nasce inteira, acima do selo e do título. Em pé, a foto (âncora) sobe — e, se a tela for baixa,
@@ -148,30 +150,67 @@
     if (!m || !m.count) return;
     const base = pista.dataset.filme.replace(/manifest\.json$/, ''), P = m.mobile, n = m.count;
     const url = (i) => base + P.path + String(i + 1).padStart(m.pad || 4, '0') + '.' + (m.ext || 'webp') + (m.version ? '?v=' + m.version : '');
-    const quadros = new Array(n); let pronto = false, alvo = 0, desenhado = -1;
+    // Memória (SKILL-28): os 72 quadros abertos ocupariam ~265 MB. Guardamos só os arquivos comprimidos (~2 MB)
+    // e mantemos abertos (decodificados) apenas os quadros perto do ponto atual: J pra cada lado → ~13 × 3,7 MB ≈ 48 MB.
+    const J = 6, blobs = new Array(n), abertos = new Map(), abrindo = new Set();
+    let pronto = false, alvo = 0, desenhado = -1;
     const ctx = tela.getContext('2d');
+    const borda = document.createElement('canvas'), bctx = borda.getContext('2d');
+    const esticar = (q, sx, sy, sw, sh, bw, bh, x, y, w, h) => {
+      borda.width = bw; borda.height = bh; bctx.drawImage(q, sx, sy, sw, sh, 0, 0, bw, bh);
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(borda, 0, 0, bw, bh, x, y, w, h);
+    };
+    const soltar = (b) => { if (b && b.close) b.close(); };
+    const abrir = (i) => {
+      if (i < 0 || i >= n || !blobs[i] || abertos.has(i) || abrindo.has(i)) return;
+      abrindo.add(i);
+      const p = self.createImageBitmap ? createImageBitmap(blobs[i]) : new Promise((ok, falha) => {
+        const im = new Image(), u = URL.createObjectURL(blobs[i]);
+        im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = falha; im.src = u; });
+      p.then((b) => { abrindo.delete(i);
+        if (Math.abs(i - Math.round(alvo)) > J) return soltar(b);               // o leitor já passou: nem guarda
+        abertos.set(i, b);
+        if (!pronto) { pronto = true; raiz.classList.add('filme'); ScrollTrigger.refresh(); }   // só troca a foto pelo filme com quadro pronto
+        desenhar(); }).catch(() => abrindo.delete(i));
+    };
+    const janela = () => {
+      const c = Math.round(alvo);
+      for (const [i, b] of abertos) if (Math.abs(i - c) > J) { soltar(b); abertos.delete(i); }
+      abrir(c); for (let d = 1; d <= J; d++) { abrir(c + d); abrir(c - d); }
+    };
     const desenhar = () => {
-      let i = Math.round(alvo); while (i > 0 && !quadros[i]) i--;                 // nunca pula pra frente: o mais próximo já baixado
-      const q = quadros[i]; if (!q) return;
+      const c = Math.round(alvo); let i = -1;                                     // o quadro aberto mais perto do alvo
+      for (let d = 0; d <= n && i < 0; d++) { if (abertos.has(c - d)) i = c - d; else if (abertos.has(c + d)) i = c + d; }
+      const q = abertos.get(i); if (!q) return;
       const dpr = Math.min(2, devicePixelRatio || 1), w = tela.clientWidth, h = tela.clientHeight;
       if (!w || !h) return;                                                       // ainda sem caixa (antes do layout)
       const mudouTamanho = tela.width !== Math.round(w * dpr) || tela.height !== Math.round(h * dpr);
       if (mudouTamanho) { tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr); }
       else if (i === desenhado) return;
-      desenhado = i;
-      const s = Math.min(tela.width / q.width, tela.height / q.height), dw = q.width * s, dh = q.height * s;
+      desenhado = i; tela.dataset.q = i + 1;                                     // nº do quadro na tela (QA)
+      const s =Math.min(tela.width / q.width, tela.height / q.height), dw = q.width * s, dh = q.height * s;
       const dx = innerWidth > innerHeight ? tela.width - dw : (tela.width - dw) / 2;   // deitado: à direita, como as fotos
-      ctx.clearRect(0, 0, tela.width, tela.height); ctx.drawImage(q, dx, tela.height - dh, dw, dh);
+      const dy = tela.height - dh;
+      ctx.clearRect(0, 0, tela.width, tela.height); ctx.drawImage(q, dx, dy, dw, dh);
+      // sobra da tela: a borda do próprio quadro reduzida a 16 tons e esticada → degradê liso, sem faixa nem listra
+      if (dy > 0) esticar(q, 0, 2, q.width, 10, 16, 1, dx, 0, dw, dy + 1);
+      if (dx > 0) esticar(q, 2, 0, 10, q.height, 1, 16, 0, 0, dx + 1, tela.height);
+      if (dx + dw < tela.width) esticar(q, q.width - 12, 0, 10, q.height, 1, 16, dx + dw - 1, 0, tela.width - dx - dw + 1, tela.height);
     };
-    const baixar = (i) => new Promise((ok) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { quadros[i] = im; ok(); }; im.onerror = () => ok(); im.src = url(i); });
+    const baixar = (i) => fetch(url(i)).then((r) => (r.ok ? r.blob() : null))
+      .then((b) => { if (b) { blobs[i] = b; if (Math.abs(i - Math.round(alvo)) <= J) abrir(i); } }).catch(() => {});
     // poster-first: o 1º quadro já pinta; o resto chega em sequência, sem disputar com a primeira tela
     baixar(0).then(() => {
-      pronto = true; raiz.classList.add('filme'); ScrollTrigger.refresh(); requestAnimationFrame(desenhar);
-      (async () => { for (let i = 1; i < n; i++) { await baixar(i); if (Math.round(alvo) >= i) { desenhado = -1; desenhar(); } } })();
+      if (!blobs[0]) return;                                                       // sem o 1º quadro: fica a foto (degradação)
+      // resto: 6 por vez, do grosso pro fino (1 a cada 8, depois 4, 2, 1) — em qualquer ponto da rolagem há um quadro perto
+      const fila = [n - 1], visto = new Set([0, n - 1]);                          // o último (o pulo) logo cedo
+      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < n; i += passo) if (!visto.has(i)) { visto.add(i); fila.push(i); }
+      const operario = async () => { while (fila.length) await baixar(fila.shift()); };
+      for (let k = 0; k < 6; k++) operario();
     });
     // o filme começa quando a pista encosta no topo (o hero já saiu e o cachorro inteiro já foi visto)
     ScrollTrigger.create({ trigger: pista, start: 'top top', end: 'bottom bottom',
-      onUpdate: (s) => { alvo = s.progress * (n - 1); if (pronto) desenhar(); } });
+      onUpdate: (s) => { alvo = s.progress * (n - 1); janela(); if (pronto) desenhar(); } });
     addEventListener('resize', () => { desenhado = -1; desenhar(); });
   }).catch(() => {});
 })();
