@@ -28,6 +28,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<!-- MEDIÇÃO · Google Search Console — verificação por META TAG (NÃO por DNS; nenhum registro do domínio é tocado).
+     Para ligar: search.google.com/search-console → Adicionar propriedade → "Prefixo do URL" https://phfernandes.dev.br/
+     → Outros métodos de verificação → Tag HTML; trocar COLE_AQUI pelo valor de content que o Google mostrar e tirar o comentário. -->
+<!-- <meta name="google-site-verification" content="COLE_AQUI"> -->
+<!-- MEDIÇÃO · Google Analytics 4 — uma tag só, sem biblioteca nova.
+     GA4_ID vazio = nada carrega (nenhum pedido ao Google). Para ligar: colar entre as aspas o "ID de medição"
+     (formato G-XXXXXXXXXX) que o PH cria em analytics.google.com → Administrador → Fluxos de dados → Web.
+     O mesmo ID vai no site e nas duas demos. O gtag.js só baixa depois da página pronta (não mexe no LCP). -->
+<script>
+(function(){var GA4_ID='';
+if(!/^G-[A-Z0-9]+$/.test(GA4_ID))return;
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',GA4_ID);
+function carrega(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;document.head.appendChild(s)}
+if(document.readyState==='complete')carrega();else addEventListener('load',carrega,{once:true});
+})();
+</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
