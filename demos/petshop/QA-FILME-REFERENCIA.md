@@ -168,3 +168,16 @@ Leitura dos pares, conferida na folha de contato:
 | 70 | 3.17 | -0.1 / +0.7 / +0.6 | 462 | 513 | 95–545 | 605,413 |  |
 | 71 | 5.92 | -1.8 / -1.9 / -1.9 | 462 | 517 | 65–572 | 605,413 |  |
 | 72 | 7.21 | -1.2 / -1.6 / -1.8 | 447 | 536 | 51–588 | 601,443 |  |
+
+---
+
+## Filme novo (22/12/2026): vídeo contínuo real, 72 quadros do HUNK
+
+- Origem: `filme-patinhas/` entregue pelo dono (q001–q072, 720×1280, 6,8 MB; vídeo de 10 s). O vídeo .mp4 de referência não estava no disco, então a comparação foi feita contra os quadros extraídos dele.
+- Conteúdo: protagonista com coleira de tricô e medalha dourada; olha → brinca com a borboleta (q001–~q036) → senta (~q037–q072). **Não há ergue → pula → pousa no material.**
+- Fluidez (diferença média absoluta, cinza, 720×1280):
+  - originais: mediana 17,12, maior passo 33,46, **1,95× a mediana** (confere com a auditoria do HUNK);
+  - comparando cada passo com os 5 vizinhos de cada lado: maior razão **1,6×** (passo 59→60).
+- Orçamento (SKILL-04, cena mobile ≤ 2,5 MB): recomprimidos para **540×960, WebP q30 = 2,43 MB** (antes 6,8 MB). Nos comprimidos, a mediana cai para 15,33 porque a compressão apaga ruído da parte parada; o maior passo continua igual (32,85), o que dá 2,14× pela régua global. O movimento não mudou.
+- Memória (SKILL-28): 12 quadros abertos × 540×960×4 ≈ 25 MB.
+- Navegador, 390×844, rolagem lenta ida e volta: 72/72 quadros vistos, maior salto 1, 0 erros, ~60 fps confirmados antes de medir.

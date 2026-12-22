@@ -1,8 +1,12 @@
 {
   "_leia": "FILME 1→2 da Patinhas (amarrado na rolagem). count 0 = ainda sem quadros: o site mantém a troca de foto de hoje. Para ligar: pôr os quadros em m/0001.webp … m/NNNN.webp e trocar count e version.",
   "count": 72,
-  "version": 20261221,
+  "version": 20261222,
   "pad": 4,
   "ext": "webp",
-  "mobile": { "path": "m/", "width": 720, "height": 1280 }
+  "mobile": {
+    "path": "m/",
+    "width": 540,
+    "height": 960
+  }
 }

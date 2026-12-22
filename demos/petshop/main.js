@@ -250,7 +250,7 @@
     baixar(0).then(() => {
       if (!blobs[0]) return;                                                       // sem o 1º quadro: fica a foto (degradação)
       // resto: 6 por vez, do grosso pro fino (1 a cada 8, depois 4, 2, 1) — em qualquer ponto da rolagem há um quadro perto
-      const fila = [n - 1], visto = new Set([0, n - 1]);                          // o último (o pulo) logo cedo
+      const fila = [n - 1], visto = new Set([0, n - 1]);                          // o último (onde o filme assenta) logo cedo
       for (const passo of [8, 4, 2, 1]) for (let i = 0; i < n; i += passo) if (!visto.has(i)) { visto.add(i); fila.push(i); }
       const operario = async () => { while (fila.length) await baixar(fila.shift()); };
       for (let k = 0; k < 6; k++) operario();
