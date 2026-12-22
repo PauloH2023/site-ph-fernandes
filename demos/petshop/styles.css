@@ -268,7 +268,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .cap[data-arte="pendente"] .cap-legenda { display: none; }
 .anima .palco-fundo.vazio { background: var(--bg); }
 .anima .cap-5[data-arte="pendente"] { min-height: 0; }
-.anima .cap[data-arte="pendente"] > .painel:first-of-type { margin-top: 10svh; }
+.anima .cap[data-arte="pendente"] > .painel:not(.painel ~ .painel) { margin-top: 10svh; }   /* o 1º cartão (a pista do filme 3–5 vem antes e não conta) */
 /* palco LIMPO: quando os cartões sobem, a foto sai antes — nenhum cartão desliza por cima do cachorro */
 .anima .palco-filme { transition: opacity .45s ease; }
 .anima .palco.limpo .palco-filme { opacity: 0; }
@@ -303,7 +303,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .anima.filme .palco[data-cap="1"] .palco-filme, .anima.filme .palco[data-cap="2"] .palco-filme { opacity: 1; }
 .anima.filme .palco.limpo .palco-filme { opacity: 0; }                 /* cartões chegando: o filme sai antes */
 .anima.filme .palco-fundo[data-cap="1"] img, .anima.filme .palco-fundo[data-cap="2"] img { visibility: hidden; }  /* sem fantasma */
-.anima.filme .pista-filme { display: block; height: 220svh; }          /* a rolagem que toca o filme */
+.anima.filme .pista-filme:not([data-trecho]) { display: block; height: 220svh; }   /* a rolagem que toca o filme */
 .anima.filme .cap-1 { margin-bottom: 0; }
 .anima.filme .cap-2 > .cap-legenda { display: none; }                  /* sem legenda duplicada sobre o filme */
 
@@ -330,3 +330,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 /* capítulos 3–4 com a arte PRONTA: respiro antes dos cartões (a foto entra quando o cartão anterior sai do alto e fica sozinha ~1/2 tela).
    Enquanto "pendente", nada muda. O capítulo 5 não tem cartões: a cena ocupa o capítulo inteiro. */
 .anima .cap-3[data-arte="pronta"], .anima .cap-4[data-arte="pronta"] { padding-top: 95svh; }
+
+/* 22/12 · FILME 3–5 (ergue → pula → POUSA): só existe quando os quadros chegaram (html.filme-cont + data-arte="filme").
+   Antes disso as pistas não ocupam espaço e os capítulos ficam exatamente como hoje. */
+.palco-filme-cont { display: none; }
+.anima.filme-cont .palco-filme-cont { display: block; position: absolute; left: 0; top: var(--topo); width: 100%;
+  height: calc(100% - var(--topo) - var(--doca)); pointer-events: none; }
+.anima.filme-cont .cap[data-arte="filme"] > .pista-filme[data-trecho] { display: block; height: 140svh; }
+.anima.filme-cont .cap-5[data-arte="filme"] > .pista-filme[data-trecho] { height: 170svh; }   /* o pouso + o cachorro parado antes do fechamento */
+.cap[data-arte="filme"] .cap-legenda { display: none; }   /* como hoje (pendente): sem legenda sobre o filme */

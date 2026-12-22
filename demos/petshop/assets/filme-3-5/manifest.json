@@ -1,0 +1,9 @@
+{
+  "_leia": "FILME 3–5 da Patinhas: continuação do arco (ergue → pula → POUSA), um trecho por capítulo. count 0 = ainda sem quadros: os capítulos 3–5 ficam exatamente como hoje. Para ligar: pôr os quadros em m/0001.webp … m/NNNN.webp, trocar count e version e conferir os trechos (quadros de cada capítulo, contados a partir de 1).",
+  "count": 0,
+  "version": 0,
+  "pad": 4,
+  "ext": "webp",
+  "mobile": { "path": "m/", "width": 540, "height": 960 },
+  "trechos": { "3": [1, 24], "4": [25, 48], "5": [49, 72] }
+}

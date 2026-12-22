@@ -1,5 +1,38 @@
 # Especificação das cenas 3, 4 e 5 da Patinhas (para o HUNK produzir certo de primeira)
 
+> **22/12/2026 — o plano mudou.** Os capítulos 3–5 agora recebem a **continuação do filme** (vídeo real na loja:
+> ergue → pula → POUSA), e não mais 3 fotos paradas em estúdio creme. A especificação que vale está na seção
+> **"FILME 3–5"** logo abaixo. O plano antigo das fotos (mais adiante) continua aceito pelo código, mas não é o que
+> está sendo produzido.
+
+## FILME 3–5 — o que precisa chegar (vale a partir de 22/12/2026)
+
+**Um vídeo contínuo só**, do mesmo jeito do filme 1→2 aprovado para montagem (`filme-patinhas/`):
+
+| Item | Exigência |
+|---|---|
+| Protagonista | o mesmo do filme 1→2: coleira de tricô colorida + medalha dourada; **só a borboleta** na ação (sem bola) |
+| Lugar e câmera | a mesma loja, a mesma câmera vertical 9:16 e o mesmo tamanho de cachorro do filme 1→2 |
+| Emenda | o **quadro 1 começa onde o filme 1→2 termina** (q072: cachorro sentado, olhando a borboleta, mesma posição e tamanho) |
+| Quadros | **72 quadros, q001 … q072**, extraídos em **espaçamento igual**, 720 × 1280, WebP |
+| Movimentos | **q001–q024 ergue** (de sentado a em pé, atento) · **q025–q048 pula** (impulso e voo) · **q049–q072 POUSA** (toca o chão, amortece e fica parado; os últimos ~8 quadros quase parados) |
+| Enquadramento | o cachorro **inteiro dentro do quadro o tempo todo** (nada saindo pela borda), entre **15% e 85% da largura** |
+| O pouso | de q049 a q072 o cachorro inteiro (patas incluídas) fica **entre 8% e 62% da altura** do quadro. Motivo: no capítulo 5 o fechamento ("Seu pet merece esse dia de beleza." + botão) sobe com um degradê creme e cobre o quadro de ~62% para baixo. No q072 do filme 1→2 ele está a ~47–82% da altura: a câmera pode recuar/subir **suavemente** durante o pulo para o pouso terminar mais alto |
+| Fluidez | mesma régua de `auditoria-fluidez.json`: **nenhum passo > 2× a mediana**, **incluindo a emenda** q072 (1→2) → q001 (3–5) |
+| Entrega | pasta **`filme-patinhas-3-5/`** na raiz do site, com `quadros/q001.webp … q072.webp` + `auditoria-fluidez.json` (mesmo formato do 1→2) |
+
+**Peso:** pode vir pesado (o 1→2 veio com 6,8 MB). O site recomprime para 540 × 960, WebP q30 (o 1→2 ficou com 2,43 MB, dentro do teto de 2,5 MB da SKILL-04). Esse filme só começa a baixar quando o visitante chega perto do capítulo 3.
+
+**Como liga no site (sem mexer em HTML nem em código):**
+1. Recomprimir os 72 quadros para `demos/petshop/assets/filme-3-5/m/0001.webp … 0072.webp` (540 × 960, q30).
+2. Em `demos/petshop/assets/filme-3-5/manifest.json`: `count` 72, `version` = data do dia e conferir `trechos` (`"3": [1, 24]`, `"4": [25, 48]`, `"5": [49, 72]`; se os movimentos caírem em outros quadros, só ajustar os números).
+3. Pronto: cada capítulo ganha a sua pista de rolagem e toca o seu trecho; o filme apaga quando os cartões do capítulo sobem e volta no começo do capítulo seguinte; no capítulo 5 o cachorro pousado **fica até o fim**, acima do fechamento. Enquanto `count` = 0, os capítulos ficam exatamente como hoje.
+
+Testado em 22/12/2026 só no navegador, com quadros de teste (o filme 1→2 de trás pra frente, nada gravado no site), a 390 × 844, rolagem lenta nas duas direções: cada capítulo toca só o seu trecho (1–24, 25–48, 49–72), maior salto 1 quadro, nenhum cartão sobre o filme, último quadro (72) na tela no fim, 0 erros. Com `count` = 0: página idêntica à anterior (mesma altura e mesmos prints em 390, 844 × 390 e 1440).
+
+---
+
+## (plano anterior, 21/12) — 3 fotos paradas
 Data: 21/12/2026 · Para: HUNK (produção de arte) · Site: demo Patinhas & Cia (`demos/petshop/`).
 
 O site já está pronto para receber estas cenas. Hoje os capítulos 3, 4 e 5 rodam sem foto (o visitante não vê placeholder nenhum). Quando os arquivos chegarem, **não há retrabalho de código**: é pôr os arquivos com o nome certo e trocar uma palavra no HTML (ver "Como entra no site", no fim).
