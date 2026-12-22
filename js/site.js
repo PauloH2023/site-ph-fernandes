@@ -126,7 +126,8 @@
     vit._monta = () => {
       if (tw) { tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); tw = null; }
       gsap.set(track, { x: 0 });
-      vit.classList.toggle('pin-on', innerWidth >= 1024 && vh() >= 600);
+      // 22/12: sem trilho preso (o título quebrava em 3 linhas gigantes e sobrava um vão depois dos cartões)
+      vit.classList.remove('pin-on');
       if (!vit.classList.contains('pin-on')) { vit.style.height = ''; return; }
       const dist = () => Math.max(0, track.scrollWidth - innerWidth);
       vit.style.height = (vh() + dist()) + 'px';
@@ -159,12 +160,30 @@
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  // 22/12: cena presa (filme) chega INTEIRA — no ponto em que ela assenta (data-ancora ou data-assenta), não
+  // 76px antes do começo (ali ainda é a cena anterior: "LYRA ONE" parecia voltar ao topo e o NEXUS chegava
+  // com o globo ainda virando a linha de luz da LYRA). Seções em fluxo seguem parando abaixo do cabeçalho.
+  const destino = el => {
+    const st = el._st;
+    if (st) {
+      const f = parseFloat(el.dataset.ancora || el.dataset.assenta || 0) || 0;
+      // o filme de destino já pede primeiro os quadros em volta do ponto de chegada (antes: do começo do filme,
+      // e a cena chegava mostrando o quadro errado até o resto baixar)
+      const fm = el._film;
+      if (fm) { fm.near = true; fm.mira = f; fm.miraAte = performance.now() + 2500; fm.load(); }
+      return Math.round(st.start + f * (st.end - st.start)) + 1;
+    }
+    const top = el.getBoundingClientRect().top + scrollY;
+    if (el.classList.contains('pin-on')) return Math.round(top);
+    return Math.round(top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0));
+  };
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
     const el = id.length > 1 && document.querySelector(id);
     if (!el) return;
     e.preventDefault();
-    lenis ? lenis.scrollTo(el, { duration: 1.6 }) : el.scrollIntoView({ behavior: 'smooth' });
+    const y = destino(el);
+    lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' });
   }));
 
   // ---------- Sequência de quadros ----------
@@ -181,6 +200,8 @@
       this.canvas = section.querySelector('.film');
       this.ctx = this.canvas.getContext('2d', { alpha: false });
       this.pos = 0; this.drawnPos = -1; this.dirty = true; this.near = false;
+      // data-mistura="nao": sem misturar o quadro com o seguinte (LYRA: texto na tela em movimento virava fantasma)
+      this.mistura = section.dataset.mistura !== 'nao';
       this.started = false; this.manifest = null; this.profile = null;
       this.blobs = []; this.req = new Uint8Array(0); this.bmps = new Map(); this.decoding = new Set();
       this.ready = fetch(this.base + 'manifest.json').then(r => r.json()).then(m => {
@@ -241,7 +262,9 @@
         // prioridade: se a pessoa pulou para o meio da cena, os quadros em volta do playhead vêm antes (SKILL-04)
         const urgent = () => {
           if (!this.near) return -1;
-          const c = Math.floor(this.pos), n = this.profile.count;
+          const n = this.profile.count;
+          // clique no menu: enquanto a rolagem viaja até a cena, a prioridade é o quadro de chegada
+          const c = this.miraAte > performance.now() ? Math.round(this.mira * (n - 1)) : Math.floor(this.pos);
           for (let d = 0; d <= this.radius + 2; d++) {
             if (c + d < n && !this.req[c + d]) return c + d;
             if (c - d >= 0 && !this.req[c - d]) return c - d;
@@ -346,7 +369,7 @@
       const i = Math.floor(this.pos), f = this.pos - i;
       const [ia, a] = this.pick(i);
       if (!a) return;
-      const b = ia === i && f > 0.004 ? this.bmps.get(i + 1) : null;
+      const b = this.mistura && ia === i && f > 0.004 ? this.bmps.get(i + 1) : null;
       const ctx = this.ctx, L = this.place(a.width || a.naturalWidth, a.height || a.naturalHeight);
       if (L.gap) { ctx.fillStyle = DEEP; ctx.fillRect(0, 0, this.canvas.width, this.canvas.height); }
       ctx.globalAlpha = 1; ctx.drawImage(a, L.dx, L.dy, L.dw, L.dh);
@@ -364,6 +387,7 @@
 
   document.querySelectorAll('[data-scene]').forEach(section => {
     const film = section.querySelector('.film') ? new FrameFilm(section) : null;
+    section._film = film;
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
     if (film) { film.tl = tl; films.push(film); }
     // HERO HÍBRIDO (data-autoplay): o filme toca SOZINHO em fps fixo e assenta no último quadro (sem loop).
@@ -373,6 +397,9 @@
     // data-assenta: fração do filme onde o automático para (o resto, a passagem para a cena seguinte, é da rolagem)
     // data-textos="filme": os textos andam com o filme (senão, com a rolagem, como no hero)
     if (film && film.auto) { film.rest = parseFloat(section.dataset.assenta) || 1; film.textosFilme = section.dataset.textos === 'filme'; }
+    // data-trava: o filme para nesse ponto e a seção seguinte sobe por cima dele (NEXUS: o fim do filme era
+    // marinho liso e, até Serviços chegar ao alto, sobravam ~550px de tela vazia)
+    if (film) film.trava = parseFloat(section.dataset.trava) || 1;
     const proxy = film && film.textosFilme ? gsap.timeline().set({}, {}, 1) : null;   // só mede a rolagem (suavizada)
     if (proxy) { tl.pause(); film.spSrc = proxy; }
     tl.set({}, {}, 1); // duração normalizada = 1 (progresso da rolagem)
@@ -381,7 +408,9 @@
     section.querySelectorAll('.beat, .item').forEach(beat => {
       const lines = beat.querySelectorAll('.line > span');
       const tIn = beat.dataset.in, tOut = parseFloat(beat.dataset.out);
-      if (tIn === 'intro') {
+      if (tIn === undefined) {
+        // sem data-in (hero, 22/12): o texto já está na 1ª pintura e não se esconde para "entrar" de novo
+      } else if (tIn === 'intro') {
         // a 1ª fala entra no carregamento (máscara + translateY) e sai pela rolagem
         gsap.fromTo(lines, { yPercent: 115 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.25 });
       } else {
@@ -411,6 +440,11 @@
       const [a, b] = el.dataset.fade.split(',').map(parseFloat);
       tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: b - a, ease: 'power1.inOut' }, a);
     });
+    // data-sai="início,fim": sai por opacidade (Sobre: a foto dá lugar ao monograma na mesma caixa)
+    section.querySelectorAll('[data-sai]').forEach(el => {
+      const [a, b] = el.dataset.sai.split(',').map(parseFloat);
+      tl.to(el, { autoAlpha: 0, duration: b - a, ease: 'power1.inOut' }, a);
+    });
     // véu que só entra depois da emenda (cena que nasce do marinho liso da anterior)
     section.querySelectorAll('.scrim[data-in]').forEach(el =>
       tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.10 }, parseFloat(el.dataset.in)));
@@ -420,7 +454,7 @@
 
     const chained = section.classList.contains('chain');
     if (!chained) section.classList.add('live');
-    ScrollTrigger.create({
+    section._st = ScrollTrigger.create({
       // data-start: cena não encadeada pode começar o filme enquanto o palco ainda entra (sem trecho vazio)
       trigger: section, start: section.dataset.start || 'top top', end: 'bottom bottom',
       // só o trilho horizontal precisa remedir (largura muda); nas demais cenas isso desfaria o estado inicial das máscaras
@@ -492,7 +526,7 @@
       const sp = (f.spSrc || f.tl).progress();
       const p = f.auto ? Math.max(sp, autoProgress(f, sp, now)) : sp;
       if (f.textosFilme) f.tl.progress(p);
-      f.setProgress(p);
+      f.setProgress(Math.min(p, f.trava));
       f.keepWindow(); f.draw();
     }
     if (diag) diagHero(now);

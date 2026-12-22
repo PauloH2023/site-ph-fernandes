@@ -140,10 +140,30 @@ class Screen:
         for k, lb in enumerate(labels):
             cx = (k + 0.5) * self.W / 4
             col = GOLD_C if k == active else MIST
-            d.rounded_rectangle([cx - 11 * s, y + 18 * s, cx + 11 * s, y + 40 * s], 6 * s, outline=col, width=max(1, int(2 * s)))
+            self.icone(d, k, cx, y + 29 * s, col)
             f = font(int(11 * s), 700 if k == active else 500)
             tw = d.textlength(lb, font=f)
             d.text((cx - tw / 2, y + 48 * s), lb, font=f, fill=col)
+
+    def icone(self, d, k, cx, cy, col):
+        """Ícones de linha da barra de abas (22/12: antes eram quadrados vazios)."""
+        s = self.s; w = max(1, int(2 * s))
+        if k == 0:    # Saldo: carteira
+            d.rounded_rectangle([cx - 12 * s, cy - 8 * s, cx + 12 * s, cy + 10 * s], 4 * s, outline=col, width=w)
+            d.line([(cx - 9 * s, cy - 8 * s), (cx + 6 * s, cy - 12 * s), (cx + 8 * s, cy - 8 * s)], fill=col, width=w)
+            d.rounded_rectangle([cx + 3 * s, cy - 2 * s, cx + 12 * s, cy + 5 * s], 2 * s, outline=col, width=w)
+        elif k == 1:  # Dívidas: cartão
+            d.rounded_rectangle([cx - 12 * s, cy - 8 * s, cx + 12 * s, cy + 9 * s], 3 * s, outline=col, width=w)
+            d.line([(cx - 12 * s, cy - 3 * s), (cx + 12 * s, cy - 3 * s)], fill=col, width=w)
+            d.line([(cx - 8 * s, cy + 4 * s), (cx - 2 * s, cy + 4 * s)], fill=col, width=w)
+        elif k == 2:  # Relatórios: barras
+            for j, h in enumerate((7, 13, 10)):
+                x = cx - 9 * s + j * 8 * s
+                d.rounded_rectangle([x - 2 * s, cy + 9 * s - h * s, x + 2 * s, cy + 9 * s], 1 * s, fill=col)
+            d.line([(cx - 13 * s, cy + 11 * s), (cx + 13 * s, cy + 11 * s)], fill=col, width=w)
+        else:         # Perfil: pessoa
+            d.ellipse([cx - 5 * s, cy - 11 * s, cx + 5 * s, cy - 1 * s], outline=col, width=w)
+            d.arc([cx - 11 * s, cy + 1 * s, cx + 11 * s, cy + 21 * s], 180, 360, fill=col, width=w)
 
     # ---- tela 1: saldo
     def saldo(self, t, icon):

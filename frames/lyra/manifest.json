@@ -6,7 +6,7 @@
     "path": "mobile/",
     "pad": 4,
     "ext": "webp",
-    "version": 1797457857,
+    "version": 1797982232,
     "focus": [
       0.5,
       0.36
@@ -20,11 +20,11 @@
     "path": "desktop/",
     "pad": 4,
     "ext": "webp",
+    "version": 1797981238,
     "focus": [
       0.5,
       0.5
     ],
-    "screens": "provisorias",
-    "version": 1797457857
+    "screens": "provisorias"
   }
 }

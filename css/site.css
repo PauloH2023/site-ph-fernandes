@@ -628,3 +628,103 @@ section[id], [id].sec-intro { scroll-margin-top: calc(env(safe-area-inset-top) +
   .sec-intro { text-align: center; margin-left: auto; margin-right: auto; }
   #sobre { --track: 240vh !important; }
 }
+
+/* ======================================================================
+   22/12 · PACOTE DE CORREÇÃO DO FLAGSHIP (auditoria do dono no PC)
+   ====================================================================== */
+/* (4–6) HERO estável: título + apoio + botões num bloco só, no texto desde a 1ª pintura; os botões
+   vêm logo abaixo do texto (antes ficavam soltos no pé da tela, com ~180px de vazio embaixo) */
+#inicio .hero-acoes { position: relative; inset: auto; z-index: 3; margin-top: calc(34 * var(--u)); pointer-events: auto; }
+#inicio .lead { margin-top: calc(24 * var(--u)); max-width: none; }
+@media (orientation: portrait) {
+  #inicio .beat { bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
+  #inicio .hero-acoes { left: auto; right: auto; top: auto; bottom: auto; justify-content: center; margin-top: calc(20 * var(--u)); }
+  #inicio .lead { margin-top: calc(12 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.45; }
+  html.static #inicio .copy { padding-bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
+  /* o bloco (agora com o apoio junto) sobe até o peito: o véu acompanha só até a altura do texto */
+  #inicio .scrim { background: linear-gradient(0deg, rgba(5,12,23,.9) 0%, rgba(5,12,23,.72) 26%, rgba(5,12,23,.46) 38%, rgba(5,12,23,.12) 47%, rgba(5,12,23,0) 53%); }
+}
+html.static #inicio .copy { padding-bottom: 5vh; }
+html.static #inicio .hero-acoes { bottom: auto; }
+
+/* (7–8) LYRA ONE: título, lista 01/02/03 (texto da página) e botão num bloco que ocupa a coluna da esquerda */
+@media (orientation: landscape) { #lyra .lyra-bloco { max-width: min(44vw, 660px); } }
+.lyra-lista { list-style: none; margin-top: calc(30 * var(--u)); display: grid; gap: calc(14 * var(--u)); }
+.lyra-lista li { font-size: clamp(16px, 1.35vw, 22px); line-height: 1.4; color: var(--mist); }
+.lyra-lista .line > span { white-space: nowrap; }
+.lyra-lista b { color: var(--gold); font-weight: 600; margin-right: calc(14 * var(--u)); font-variant-numeric: tabular-nums; }
+.lyra-lista strong { color: var(--cream); font-weight: 600; margin-right: .35em; }
+#lyra .cena-acoes { position: relative; inset: auto; margin-top: calc(36 * var(--u)); }
+@media (orientation: portrait) {
+  #lyra .beat { bottom: calc(env(safe-area-inset-bottom) + 4.5vh); }
+  .lyra-lista { margin-top: calc(12 * var(--u)); gap: calc(4 * var(--u)); justify-items: center; }
+  .lyra-lista li { font-size: calc(13.5 * var(--u)); }
+  .lyra-lista b { margin-right: calc(8 * var(--u)); }
+  #lyra .cena-acoes { left: auto; right: auto; bottom: auto; margin-top: calc(18 * var(--u)); }
+}
+html.static #lyra .copy { padding-bottom: 5vh; }
+
+/* (9–11) Serviços e Vitrine: título numa linha e grade CENTRALIZADOS no eixo da tela */
+@media (min-width: 701px) {
+  .flow-section .sec-intro { text-align: center; margin-left: auto; margin-right: auto; max-width: 900px; }
+  .flow-section .sec-intro .title { font-size: clamp(40px, 4vw, 76px); }
+  .flow-section .sec-intro .title .line { display: inline-block; }
+  .flow-section .sec-intro .lead { margin-left: auto; margin-right: auto; }
+}
+#servicos .cards-3, #vitrine .cards-vit { width: 100%; max-width: 1240px; margin-left: auto; margin-right: auto; }
+/* (10) 5 cartões sem buraco: 3 em cima, 2 mais largos embaixo (grade de 6 colunas) */
+@media (min-width: 1101px) {
+  #servicos .cards-3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #servicos .cards-3 > .pkg { grid-column: span 2; }
+  #servicos .cards-3 > .pkg:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  #servicos .cards-3 > .pkg:last-child:nth-child(odd), #vitrine .cards-vit > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* Serviços preso (desktop alto): título em cima, grade embaixo — sem a coluna lateral */
+.svc-cena.pin-on .svc-stage { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 34px; }
+.svc-cena.pin-on .sec-intro { margin: 0 auto; }
+.svc-cena.pin-on .sec-intro .title { font-size: clamp(40px, 3.6vw, 68px); }
+.svc-cena.pin-on .sec-intro .lead { margin-top: 14px; }
+/* (9) a emenda NEXUS → Serviços era um degradê de 30% da tela + o respiro do topo: ~400px de marinho vazio */
+html.js:not(.static) #servicos::before { height: calc(.12 * var(--vh)); }
+.flow-section { padding-top: 7vh; }
+/* (11) Vitrine: sem trilho preso; cartões do mesmo tamanho; o vão depois dos cartões sai */
+#vitrine { padding-bottom: 6vh; }
+#vitrine::after { height: calc(.12 * var(--vh)); }
+.flow-section .demo .vit-img img { aspect-ratio: 16 / 10; }
+@media (max-width: 700px) { .flow-section { padding-top: 9vh; } }
+
+/* (13) SOBRE com a foto real: a foto e o monograma dividem a MESMA caixa (um sai, o outro entra) */
+.sobre-visual { position: relative; flex: none; width: min(38vh, 62vw); aspect-ratio: 1; margin-bottom: 4.5vh; }
+#sobre .sobre-visual .mono-big { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; }
+.ph-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 28px;
+  border: 1px solid rgba(201, 162, 39, .45); box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 60px rgba(201, 162, 39, .12); }
+@media (orientation: landscape) and (min-height: 501px) {
+  /* computador: imagem à esquerda, textos à direita — sem os vazios laterais */
+  #sobre .contact-wrap { flex-direction: row; justify-content: center; align-items: center; gap: clamp(48px, 6vw, 120px); }
+  #sobre .sobre-visual { width: min(54vh, 36vw); margin-bottom: 0; }
+  #sobre .about-grupos { width: auto; min-width: min(40vw, 560px); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #sobre .sobre-visual { width: min(56vh, 30vw); margin-bottom: 0; }
+}
+/* (14) rodapé DENTRO da última tela: nada corta o monograma e não sobra vão no fim */
+#sobre .site-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: transparent;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 calc(28 * var(--u));
+  padding: calc(6 * var(--u)) var(--pad) calc(env(safe-area-inset-bottom) + 8 * var(--u)); border-top: 1px solid rgba(201, 162, 39, .18); }
+#sobre .sf-links { margin-top: 0; }
+#sobre .sf-copy { margin-top: 0; }
+#sobre .contact-wrap { padding-bottom: calc(env(safe-area-inset-bottom) + 4vh + 64px); }
+@media (orientation: portrait) {
+  #sobre .site-foot { gap: 0 calc(18 * var(--u)); }
+  #sobre .sf-links { gap: calc(18 * var(--u)); }
+  #sobre .contact-wrap { padding-bottom: calc(env(safe-area-inset-bottom) + 3vh + 96px); }
+}
+html.static #sobre .site-foot { position: relative; }
+@media (prefers-reduced-motion: reduce) { #sobre .site-foot { position: relative; } }
+/* NEXUS → Serviços: com o filme do NEXUS travado no globo, Serviços pode subir um pouco mais tarde — antes o
+   começo de Serviços já cobria o pé da cena (o botão "Acompanhar o Nexus" ficava apagado no ponto de repouso) */
+.js #servicos { margin-top: calc(-.35 * var(--vh)); }
+@media (prefers-reduced-motion: reduce) { .js #servicos { margin-top: 0; } }
+html.static #servicos { margin-top: 0; }

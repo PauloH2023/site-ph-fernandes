@@ -70,7 +70,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
        data-autoplay: o filme toca SOZINHO (data-fps-d / data-fps-m) e assenta no último quadro; a rolagem só adianta.
        data-frames: pasta com manifest.json + quadros (troque só a pasta)
        data-preload: carrega já no início (apenas a 1ª cena) -->
-  <section class="scene" id="inicio" data-scene="hero" data-frames="frames/hero/" data-preload data-autoplay data-fps-d="24" data-fps-m="18" data-assenta="0.4348" style="--track: 200vh; --focus-d: 50% 45%; --focus-m: 50% 36%">
+  <section class="scene" id="inicio" data-scene="hero" data-ancora="0" data-frames="frames/hero/" data-preload data-autoplay data-fps-d="24" data-fps-m="18" data-assenta="0.4348" style="--track: 200vh; --focus-d: 50% 45%; --focus-m: 50% 36%">
     <div class="stage">
       <picture class="poster">
         <source media="(orientation: portrait)" srcset="frames/hero/mobile/0001.webp" width="960" height="1704">
@@ -79,38 +79,35 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
       <canvas class="film" aria-hidden="true"></canvas>
       <div class="scrim" aria-hidden="true"></div>
 
+      <!-- 22/12 · HERO ESTÁVEL: um bloco só (título + apoio + botões), visível desde a 1ª pintura (sem animação de
+           entrada) e fixo enquanto o retrato está na tela; sai inteiro, de uma vez, antes de o filme virar monograma -->
       <div class="copy">
-        <div class="beat" data-in="intro" data-out="0.34">
+        <div class="beat hero-bloco" data-out="0.30">
           <p class="eyebrow"><span class="line"><span>Desenvolvedor de Produtos com IA</span></span></p>
           <h1 class="title">
             <span class="line"><span>Eu</span></span>
             <span class="line"><span>construo</span></span>
             <span class="line"><span class="gold">produtos</span></span>
           </h1>
-        </div>
-        <div class="beat" data-in="0.56" data-out="0.88">
           <p class="lead">
             <span class="line"><span>Sites, aplicativos e sistemas</span></span>
             <span class="line"><span>com inteligência artificial —</span></span>
             <span class="line"><span>da ideia ao produto no ar.</span></span>
           </p>
+          <!-- botões REAIS, logo abaixo do texto: tocáveis o tempo todo -->
+          <div class="hero-acoes">
+            <a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a>
+            <a class="pill" href="#servicos">Ver serviços</a>
+          </div>
         </div>
       </div>
-
-      <!-- botões REAIS por cima do filme: tocáveis o tempo todo, inclusive durante o filme -->
-      <div class="hero-acoes">
-        <a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a>
-        <a class="pill" href="#servicos">Ver serviços</a>
-      </div>
-
-      <div class="cue" data-out="0.04" aria-hidden="true"><span>Role</span><i></i></div>
     </div>
   </section>
 
   <!-- ============ CENA 2 · LYRA ONE ============
        .chain: começa no último quadro da Cena 1 (monograma em luz) e assume a tela sem corte.
        Telas do app PROVISÓRIAS — para trocar pelas reais: assets/src/lyra-telas/ + tools/gen_lyra.py -->
-  <section class="scene chain" id="lyra" data-scene="lyra" data-frames="frames/lyra/" data-autoplay data-fps-d="24" data-fps-m="18" data-assenta="0.84" data-textos="filme" style="--track: 240vh; --focus-d: 50% 50%; --focus-m: 50% 36%">
+  <section class="scene chain" id="lyra" data-scene="lyra" data-frames="frames/lyra/" data-autoplay data-fps-d="24" data-fps-m="18" data-assenta="0.84" data-textos="filme" data-mistura="nao" style="--track: 240vh; --focus-d: 50% 50%; --focus-m: 50% 36%">
     <div class="stage">
       <picture class="poster">
         <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/lyra/mobile/0025.webp" width="960" height="1704">
@@ -121,28 +118,26 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
       <canvas class="film" aria-hidden="true"></canvas>
       <div class="scrim" aria-hidden="true"></div>
 
+      <!-- 22/12: a lista 01/02/03 é texto da página (antes só uma por vez, e o resto só dentro da imagem);
+           título, lista e botão num bloco só, que ocupa a coluna da esquerda -->
       <div class="copy">
-        <div class="beat with-caption" data-in="0.08" data-out="0.86">
+        <div class="beat lyra-bloco" data-in="0.08" data-out="0.86">
           <p class="eyebrow"><span class="line"><span>Aplicativo · Finanças pessoais</span></span></p>
           <h2 class="title"><span class="line"><span>Lyra <span class="gold">One</span></span></span></h2>
-        </div>
-        <div class="beat caption" data-in="0.18" data-out="0.43">
-          <p class="cap"><span class="line"><span><b>01</b>Saldo</span></span></p>
-        </div>
-        <div class="beat caption" data-in="0.47" data-out="0.63">
-          <p class="cap"><span class="line"><span><b>02</b>Dívidas</span></span></p>
-        </div>
-        <div class="beat caption" data-in="0.67" data-out="0.86">
-          <p class="cap"><span class="line"><span><b>03</b>Relatórios</span></span></p>
+          <ol class="lyra-lista">
+            <li><span class="line"><span><b>01</b><strong>Saldo</strong> todas as contas num lugar só</span></span></li>
+            <li><span class="line"><span><b>02</b><strong>Dívidas</strong> quanto falta e quando quita</span></span></li>
+            <li><span class="line"><span><b>03</b><strong>Relatórios</strong> para onde vai o dinheiro</span></span></li>
+          </ol>
+          <div class="cena-acoes"><a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20o%20LYRA%20ONE%20no%20seu%20site%20e%20quero%20um%20aplicativo%20assim." target="_blank" rel="noopener">Quero um app assim</a></div>
         </div>
       </div>
-      <div class="cena-acoes"><a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20o%20LYRA%20ONE%20no%20seu%20site%20e%20quero%20um%20aplicativo%20assim." target="_blank" rel="noopener">Quero um app assim</a></div>
     </div>
   </section>
 
   <!-- ============ CENA 3 · NEXUS ============
        Começa no orbe que fecha a Cena 2; o globo gira na câmara; termina em marinho puro (= fundo da Cena 4) -->
-  <section class="scene chain" id="nexus" data-scene="nexus" data-frames="frames/nexus/" data-autoplay data-fps-d="24" data-fps-m="16" data-assenta="0.70" data-textos="filme" style="--track: 240vh; --focus-d: 50% 42%; --focus-m: 50% 45%">
+  <section class="scene chain" id="nexus" data-scene="nexus" data-frames="frames/nexus/" data-autoplay data-fps-d="24" data-fps-m="16" data-assenta="0.70" data-trava="0.80" data-textos="filme" style="--track: 240vh; --focus-d: 50% 42%; --focus-m: 50% 45%">
     <div class="stage">
       <picture class="poster">
         <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="frames/nexus/mobile/0039.webp" width="960" height="1704">
@@ -179,7 +174,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
    <div class="svc-stage">
     <div class="sec-intro reveal">
             <p class="eyebrow"><span class="line"><span>Serviços · o que eu construo</span></span></p>
-            <h2 class="title"><span class="line"><span>Do site</span></span><span class="line"><span class="gold">ao app</span></span></h2>
+            <h2 class="title"><span class="line"><span>Do site</span></span> <span class="line"><span class="gold">ao app</span></span></h2>
             <p class="lead"><span class="line"><span>Landing pages, sites institucionais e</span></span> <span class="line"><span>premium, aplicativos web sob medida</span></span> <span class="line"><span>e manutenção. Fale direto com quem constrói.</span></span></p>
           </div>
     <div class="cards cards-3">
@@ -233,7 +228,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
     <div class="vit-track">
     <div class="sec-intro reveal">
             <p class="eyebrow"><span class="line"><span>Vitrine · demonstrações</span></span></p>
-            <h2 class="title"><span class="line"><span>Toque</span></span><span class="line"><span class="gold">e teste</span></span></h2>
+            <h2 class="title"><span class="line"><span>Toque</span></span> <span class="line"><span class="gold">e teste</span></span></h2>
             <p class="lead"><span class="line"><span>Sites de demonstração prontos para</span></span> <span class="line"><span>abrir no celular. Seu negócio pode ter</span></span> <span class="line"><span>um assim — <strong class="preco">a partir de R$ 790</strong>.</span></span></p>
           </div>
     <div class="cards cards-vit">
@@ -257,11 +252,15 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
               <a class="demo-abrir" href="#" target="_blank" rel="noopener">Abrir demonstração ↗</a>
             </div>
           </article>
-          <article class="reveal pkg case-card">
-            <div class="vit-img"><img src="assets/sapatosa-case.webp" alt="Boutique de calçados com o celular sobre o balcão — case SAPATOSA" width="960" height="540" loading="lazy"></div>
-            <p class="selo">Case · em produção</p>
-            <h3 class="pkg-nome">SAPATOSA</h3>
-            <p class="demo-desc">Aplicativo sob medida para cliente, em produção.</p>
+          <article class="reveal demo app-card" data-demo="#lyra">
+            <div class="vit-img"><img src="assets/lyra-one-card.webp" alt="Celular com o aplicativo LYRA ONE aberto na tela de relatórios" width="960" height="600" loading="lazy"></div>
+            <p class="selo">Aplicativo · Finanças pessoais</p>
+            <h3 class="demo-nome">LYRA ONE</h3>
+            <p class="demo-desc">Saldo, dívidas e relatórios num aplicativo só.</p>
+            <div class="demo-acoes">
+              <a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20o%20LYRA%20ONE%20no%20seu%20site%20e%20quero%20um%20aplicativo%20assim." target="_blank" rel="noopener">Quero um app assim</a>
+              <a class="demo-abrir" href="#lyra">Ver no site ↓</a>
+            </div>
           </article>
     </div>
     </div>
@@ -270,24 +269,28 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
 
 
   <!-- ============ CENA 5 · QUEM CONSTRÓI + CONTATO ============
-       Sem foto (decisão do PH, 15/12): o monograma surge e FICA no mesmo lugar; abaixo dele, primeiro
-       "Quem constrói" com a bio, depois o contato, no mesmo espaço (o objeto não sai de cena, ele se
-       transforma). Sem filme: cena tipográfica sobre marinho com brilho dourado. -->
-  <section class="scene typo contact about" id="sobre" data-scene="sobre" data-start="top 70%" style="--track: 320vh">
+       22/12 (pacote de correção): COM a foto real do PH. Na mesma caixa, primeiro a foto ("Quem constrói"),
+       depois o monograma (Contato) — nada pula de lugar. No computador: imagem à esquerda, textos à direita
+       (sem os vazios laterais). O rodapé fecha a MESMA tela (antes era um bloco à parte: o monograma
+       aparecia cortado ao meio e sobrava um vão no fim). Sem filme: marinho com brilho dourado. -->
+  <section class="scene typo contact about" id="sobre" data-scene="sobre" data-start="top 85%" data-ancora="0.30" style="--track: 300vh">
     <div class="stage">
       <div class="contact-wrap">
-        <div class="mono-big" data-fade="0.02,0.16">
-          <img class="mono-glow" src="assets/monograma-brilho.webp" alt="" width="1016" height="1010" loading="lazy">
-          <img class="mono-line" src="assets/monograma-776.webp" alt="Monograma PH FERNANDES" width="776" height="770" loading="lazy">
+        <div class="sobre-visual">
+          <img class="ph-foto" data-fade="0.00,0.06" data-sai="0.46,0.52" src="assets/ph-retrato.webp" alt="Paulo Henrique Fernandes sorrindo" width="720" height="720" loading="lazy">
+          <div class="mono-big" data-fade="0.50,0.58">
+            <img class="mono-glow" src="assets/monograma-brilho.webp" alt="" width="1016" height="1010" loading="lazy">
+            <img class="mono-line" src="assets/monograma-776.webp" alt="Monograma PH FERNANDES" width="776" height="770" loading="lazy">
+          </div>
         </div>
         <div class="about-grupos">
           <div class="about-quem">
-            <h2 class="title item" data-in="0.10" data-out="0.50"><span class="line"><span>Quem</span></span><span class="line"><span class="gold">constrói</span></span></h2>
-            <p class="lead item" data-in="0.16" data-out="0.50">
+            <h2 class="title item" data-in="0.04" data-out="0.50"><span class="line"><span>Quem</span></span><span class="line"><span class="gold">constrói</span></span></h2>
+            <p class="lead item" data-in="0.08" data-out="0.50">
               <span class="line"><span>Paulo Henrique Fernandes —</span></span>
               <span class="line"><span>Desenvolvedor de Produtos com IA, Natal/RN.</span></span>
             </p>
-            <p class="item cta" data-in="0.22" data-out="0.50"><span class="line"><span><a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a></span></span></p>
+            <p class="item cta" data-in="0.12" data-out="0.50"><span class="line"><span><a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a></span></span></p>
           </div>
           <div class="about-contato" id="contato">
             <p class="eyebrow item" data-in="0.58"><span class="line"><span>Contato</span></span></p>
@@ -301,6 +304,14 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
           </div>
         </div>
       </div>
+      <footer class="site-foot" data-fade="0.70,0.76">
+        <nav class="sf-links" aria-label="Contato">
+          <a href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com/phfernandes.dev.br" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://github.com/PauloH2023" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <p class="sf-copy">© 2026 PH FERNANDES · Natal/RN · todo o Brasil</p>
+      </footer>
     </div>
   </section>
 
@@ -311,17 +322,6 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
 
 </main>
 
-<footer class="site-foot">
-  <img src="assets/monograma-128.webp" alt="" width="44" height="44" loading="lazy">
-  <p class="sf-nome">PH FERNANDES</p>
-  <p class="sf-linha">Desenvolvedor de Produtos com IA · Natal/RN · todo o Brasil</p>
-  <nav class="sf-links" aria-label="Contato">
-    <a href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
-    <a href="https://instagram.com/phfernandes.dev.br" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://github.com/PauloH2023" target="_blank" rel="noopener">GitHub</a>
-  </nav>
-  <p class="sf-copy">© 2026 PH FERNANDES</p>
-</footer>
 
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
