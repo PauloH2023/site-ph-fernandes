@@ -185,12 +185,15 @@
   // FILMES amarrados na rolagem (SKILL-02 · 04 · 28). Um motor só, duas trilhas:
   //  • 1→2: a pista entre o hero e o capítulo 2 (assets/filme-1-2/) — olha → brinca → senta
   //  • 3–5: uma pista no começo de cada capítulo 3, 4 e 5 (assets/filme-3-5/), cada uma toca o SEU trecho do
-  //    manifest ("trechos": {"3": [1, 24], …}) — ergue → pula → POUSA. Liga sozinho quando o manifest tiver count > 0.
+  //    manifest ("trechos": {"3": [1, 31], …}) — rodada 6: pulo → pratinho → caminha. Liga sozinho quando o manifest tiver count > 0.
   // Sem manifest ou com count 0: nada muda para o visitante (as pistas nem ocupam espaço).
+  // "PC" = tela larga com mouse (decidido uma vez ao abrir: não troca de pasta no meio da visita)
+  const NO_PC = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches, LARGURA_PC = 720;
   const montarFilme = ({ pistas, manifesto, tela, veu, aoPronto, cedo }) => fetch(manifesto, { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null)).then((m) => {
     if (!m || !m.count || !pistas.length) return;
-    const base = manifesto.replace(/manifest\.json$/, ''), P = m.mobile, n = m.count;
+    // PC (tela larga + mouse) carrega a pasta desktop (d/, 720×1280) quando o manifest tiver; celular e tablet: m/
+    const base = manifesto.replace(/manifest\.json$/, ''), P = (NO_PC && m.desktop) || m.mobile, n = m.count;
     const url = (i) => base + P.path + String(i + 1).padStart(m.pad || 4, '0') + '.' + (m.ext || 'webp') + (m.version ? '?v=' + m.version : '');
     // o trecho de cada pista (quadros contados a partir de 1 no manifest); sem "trechos" = o filme inteiro
     const trechos = pistas.map((p) => { const t = m.trechos && m.trechos[p.dataset.trecho];
@@ -241,7 +244,10 @@
       if (mudouTamanho) { tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr); }
       else if (i === desenhado) return;
       desenhado = i; tela.dataset.q = i + 1;                                     // nº do quadro na tela (QA)
-      const s = Math.min(tela.width / q.width, tela.height / q.height), dw = q.width * s, dh = q.height * s;
+      // no PC o filme não passa de 720px de largura (o tamanho do quadro d/): maior que isso a imagem esticaria;
+      // a sobra fica com a borda esticada do próprio quadro, como hoje
+      const s = Math.min(tela.width / q.width, tela.height / q.height, NO_PC ? (LARGURA_PC * dpr) / q.width : Infinity),
+        dw = q.width * s, dh = q.height * s;
       const dx = innerWidth > innerHeight ? tela.width - dw : (tela.width - dw) / 2;   // deitado: à direita, como as fotos
       const dy = tela.height - dh;
       ctx.clearRect(0, 0, tela.width, tela.height); ctx.drawImage(q, dx, dy, dw, dh);

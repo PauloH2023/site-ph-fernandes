@@ -331,7 +331,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
    Enquanto "pendente", nada muda. O capítulo 5 não tem cartões: a cena ocupa o capítulo inteiro. */
 .anima .cap-3[data-arte="pronta"], .anima .cap-4[data-arte="pronta"] { padding-top: 95svh; }
 
-/* 22/12 · FILME 3–5 (ergue → pula → POUSA): só existe quando os quadros chegaram (html.filme-cont + data-arte="filme").
+/* 22/12 · FILME 3–5 (rodada 6: pulo → pratinho → caminha): só existe quando os quadros chegaram (html.filme-cont + data-arte="filme").
    Antes disso as pistas não ocupam espaço e os capítulos ficam exatamente como hoje. */
 .palco-filme-cont { display: none; }
 .anima.filme-cont .palco-filme-cont { display: block; position: absolute; left: 0; top: var(--topo); width: 100%;
