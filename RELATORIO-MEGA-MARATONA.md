@@ -61,3 +61,73 @@ Medido numa cópia limpa do último commit (sem o `js/site.js` guardado), a 390�
 2. **Escolher a posição do monograma:** layout B corrigida ou C, ou um print de onde ele deve ficar.
 3. **Mandar o print da frase torta.**
 4. **Material novo para o pouso:** pedir ao HUNK um vídeo com ergue → pula → pousa.
+
+---
+
+# Blocos 4 e 5 — 22/12/2026
+
+## Bloco 4 — Capítulos 3–5 da Patinhas prontos pro filme que falta: 95% (falta só o material do HUNK)
+**Feito (commit `20a25cb`):**
+- O motor do filme virou uma função usada por duas trilhas: a **1→2** de sempre e a **3–5**. Na 3–5, cada capítulo tem a sua pista de rolagem e toca o seu trecho: capítulo 3 = **ergue**, 4 = **pula**, 5 = **POUSA**.
+- **Liga sem mexer em HTML:** basta pôr os quadros em `demos/petshop/assets/filme-3-5/m/` e trocar `count`/`version` no `manifest.json` dessa pasta. Os trechos já vêm como 1–24 / 25–48 / 49–72 e se ajustam só com números.
+- **Nada novo no ar:** com `count` 0, a página ficou idêntica à anterior. Medi a mesma altura e os mesmos prints em 390, 844×390 e 1440 px, com 0 erros.
+- **Corrigido durante o bloco:** a regra de margem do 1º cartão contava a pista nova (a página ficou 168 px mais curta). Depois da correção, a página voltou a ser idêntica.
+- **Teste só no navegador, com quadros de teste** (o filme 1→2 de trás para a frente; nada gravado no site), rolagem lenta nas duas direções:
+  - cada capítulo toca só o seu trecho, avançando de 1 em 1 quadro;
+  - nenhum cartão passa sobre o filme;
+  - o filme 1→2 continua com 72 de 72 quadros;
+  - 0 erros.
+- **O pouso fica até o fim:** no capítulo 5, o cachorro pousado continua visível acima do degradê creme do fechamento, no padrão já aprovado da cena 5.
+- **Download:** o filme 3–5 só começa a baixar quando o visitante chega perto do capítulo 3 (SKILL-04).
+- **Especificação para o HUNK:** a seção **FILME 3–5** foi escrita no `demos/petshop/ESPEC-CENAS-3-5.md`. O plano antigo das 3 fotos ficou marcado como "plano anterior".
+
+**O que precisa chegar do HUNK (para ligar sem retrabalho):**
+
+| Item | Exigência |
+|---|---|
+| Quadros | **72** (q001–q072), espaçamento igual, 720 × 1280, WebP |
+| Movimentos | q001–q024 **ergue** · q025–q048 **pula** · q049–q072 **POUSA**, com os últimos ~8 quase parados |
+| Emenda | o q001 começa onde o filme 1→2 termina: cachorro sentado, mesma loja, mesma câmera e mesmo tamanho |
+| Pouso | de q049 a q072, o cachorro inteiro fica **entre 8% e 62% da altura** do quadro, porque o fechamento cobre dali para baixo |
+| Enquadramento | o cachorro inteiro sempre dentro do quadro, entre 15% e 85% da largura |
+| Fluidez | nenhum passo maior que 2× a mediana, **incluindo a emenda** |
+| Pasta | **`filme-patinhas-3-5/`** na raiz do site, com `quadros/` + `auditoria-fluidez.json` (mesmo formato do 1→2) |
+
+**Um alerta para o HUNK:** no último quadro do 1→2, o cachorro está entre ~47% e 82% da altura. Para pousar entre 8% e 62%, a câmera precisa recuar ou subir aos poucos durante o pulo.
+
+**Uma escolha que fiz:** nas cenas com filme, as legendas antigas (prateleira, carro, caminha) ficam escondidas. Hoje elas também não aparecem, então para o visitante nada muda. Se você quiser legendas novas para ergue, pula e pousa, o texto é decisão sua.
+
+## Bloco 5 — Don Cortez: 40% (parada automática na arte)
+**Feito (commit `bf4e763`):**
+- **Preços conferidos:** os 15 botões de WhatsApp repetem exatamente o preço visível de cada serviço e plano (Corte R$ 55 … VIP R$ 219,90/mês). Todos vão para o (84) 99129-1566.
+- **Tipografia no eixo:** a 360, 390, 430 e 844×390 px, nenhuma linha centralizada passa de 12 px do eixo; o limite é 20.
+- **QA a 390 px:**
+  - LCP de 1,4 s localmente e 1,6 s com 4G simulado;
+  - rolagem completa a 60 quadros por segundo, com um único intervalo de 50 ms;
+  - 0 tarefas longas, 0 erros, sem rolagem lateral.
+
+**Parada automática (decisão de visual):** a cena da demo ainda mostra os marcadores **"PROVISÓRIO"**. Eles já estavam na prévia desde 20/12; não é novidade desta rodada.
+- A única arte da casa no PC é `Downloads/salao-cena.webp`: salão escuro com a cadeira café ("espresso") e o letreiro DON CORTEZ.
+- Ela é uma foto inteira e **não encaixa no molde** (salão vazio + cadeira recortada + 5 ferramentas recortadas) sem decidir o visual.
+- **As 5 ferramentas não existem** em lugar nenhum. Não inventei arte.
+- `demos/barbearia/ESPEC-ARTE.md` traz os 2 caminhos, com tamanhos e pesos:
+  - **A:** a foto inteira vira a cena. Falta só a versão deitada, e a ferramenta sai da cena.
+  - **B:** o molde original, com salão vazio, cadeira recortada e 5 ferramentas.
+- O print comparativo está em `demos/barbearia/qa-arte/barbearia-hoje-x-foto-390.webp`. Foi feito só no navegador e não está no ar.
+
+## Resumo das duas rodadas
+| Bloco | % | Situação |
+|---|---|---|
+| 1 · Filme novo da Patinhas | 50% | filme trocado e auditado; parado no pouso (sem material) |
+| 2 · Os 3 defeitos | 45% | deitado corrigido; frases tortas não reproduzidas; monograma parado (decisão sua) |
+| 3 · QA final | 90% | tudo medido; falta o seu teste no iPhone |
+| 4 · Capítulos 3–5 | 95% | prontos; falta o vídeo do HUNK |
+| 5 · Don Cortez | 40% | preços, WhatsApp, eixo e QA ok; arte parada (decisão sua) |
+
+**Espera o dono:**
+- teste no iPhone (Chrome): o filme novo da Patinhas e o modo deitado nas 3 páginas;
+- a posição do monograma;
+- o print da frase torta;
+- na Don Cortez: se a `salao-cena.webp` é a arte aprovada, e caminho A ou B.
+
+**Espera o HUNK:** o vídeo **ergue → pula → POUSA**, com 72 quadros na pasta `filme-patinhas-3-5/`, pela tabela acima.
