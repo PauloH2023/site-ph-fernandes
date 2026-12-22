@@ -9,7 +9,8 @@
   --mist: #b9c4d4;
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --pad: clamp(20px, 5.5vw, 88px);
+  /* deitado no iPhone (viewport-fit=cover) a câmera ocupa ~47–59px de um lado: margem nunca menor que a área segura + 16px, igual dos dois lados para o centro não entortar */
+  --pad: max(clamp(20px, 5.5vw, 88px), calc(env(safe-area-inset-left, 0px) + 16px), calc(env(safe-area-inset-right, 0px) + 16px));
   --vh: 100vh;
 }
 @supports (height: 100svh) { :root { --vh: 100svh; } }

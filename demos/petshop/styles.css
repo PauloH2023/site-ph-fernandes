@@ -13,7 +13,8 @@
   --tx: #2b231a; --tx-2: #5c5145; --tx-3: #6f6355;
   --verde: #2b7a5b; --verde-hi: #23664b; --verde-bg: rgba(43, 122, 91, .08);
   --serif: 'Fraunces', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
-  --pad: clamp(20px, 6vw, 72px);
+  /* deitado no iPhone: margem respeita a área da câmera, igual dos dois lados */
+  --pad: max(clamp(20px, 6vw, 72px), calc(env(safe-area-inset-left, 0px) + 16px), calc(env(safe-area-inset-right, 0px) + 16px));
   --topo: 60px; --doca: calc(76px + env(safe-area-inset-bottom));
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
