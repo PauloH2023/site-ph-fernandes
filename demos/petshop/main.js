@@ -251,6 +251,9 @@
       const dx = innerWidth > innerHeight ? tela.width - dw : (tela.width - dw) / 2;   // deitado: à direita, como as fotos
       const dy = tela.height - dh;
       ctx.clearRect(0, 0, tela.width, tela.height); ctx.drawImage(q, dx, dy, dw, dh);
+      // quadro recortado (manifest "alpha": true): a sobra fica transparente e a página aparece por trás —
+      // esticar a borda de um recorte transformaria qualquer fiapo da beirada numa faixa na tela inteira
+      if (m.alpha) return;
       // sobra da tela: a borda do próprio quadro reduzida a 16 tons e esticada → degradê liso, sem faixa nem listra
       if (dy > 0) esticar(q, 0, 2, q.width, 10, 16, 1, dx, 0, dw, dy + 1);
       if (dx > 0) esticar(q, 2, 0, 10, q.height, 1, 16, 0, 0, dx + 1, tela.height);

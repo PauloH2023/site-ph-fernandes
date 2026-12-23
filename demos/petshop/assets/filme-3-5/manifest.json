@@ -1,1 +1,27 @@
-{"count":72,"ext":"webp","mobile":{"path":"m/"},"pad":4,"trechos":{"3":[1,31],"4":[31,60],"5":[60,72]},"version":20261222,"desktop":{"path":"d/"}}
+{
+ "count": 72,
+ "pad": 4,
+ "ext": "webp",
+ "alpha": true,
+ "version": 20261222,
+ "mobile": {
+  "path": "m/"
+ },
+ "desktop": {
+  "path": "d/"
+ },
+ "trechos": {
+  "3": [
+   1,
+   31
+  ],
+  "4": [
+   31,
+   60
+  ],
+  "5": [
+   60,
+   72
+  ]
+ }
+}
