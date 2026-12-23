@@ -1,0 +1,1697 @@
+{
+ "regua": {
+  "peso_teto": "+10% sobre v2 (m 1564036, d 1797080)"
+ },
+ "total": {
+  "d": {
+   "antes": 1797080,
+   "depois": 1588514
+  },
+  "m": {
+   "antes": 1564036,
+   "depois": 1562720
+  }
+ },
+ "voltaram_ao_original": [
+  54,
+  55
+ ],
+ "instrumento": {
+  "halo_pct": "pixels frios (matiz 70-290°, sat>=0,10) na faixa de 4 px da borda / faixa; mesmo critério que define a correção — conferir pelas folhas",
+  "quente_fora": "pixels rosa/vermelho (caminha, pratinho) fora da casca do corpo"
+ },
+ "quadros": [
+  {
+   "q": 1,
+   "d": {
+    "bytes_antes": 26474,
+    "bytes_depois": 25780,
+    "halo_antes": 49.07,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1914,
+    "quente_fora_depois": 1345,
+    "removido_px": 6111,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 23234,
+    "bytes_depois": 23840,
+    "halo_antes": 46.78,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1051,
+    "quente_fora_depois": 795,
+    "removido_px": 3462,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 2,
+   "d": {
+    "bytes_antes": 25378,
+    "bytes_depois": 23742,
+    "halo_antes": 59.07,
+    "halo_depois": 0.01,
+    "quente_fora_antes": 713,
+    "quente_fora_depois": 209,
+    "removido_px": 6502,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 20824,
+    "bytes_depois": 21474,
+    "halo_antes": 54.8,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 447,
+    "quente_fora_depois": 134,
+    "removido_px": 3594,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 3,
+   "d": {
+    "bytes_antes": 28398,
+    "bytes_depois": 26232,
+    "halo_antes": 53.4,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1151,
+    "quente_fora_depois": 547,
+    "removido_px": 6372,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 23840,
+    "bytes_depois": 24448,
+    "halo_antes": 50.31,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 686,
+    "quente_fora_depois": 359,
+    "removido_px": 3725,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 4,
+   "d": {
+    "bytes_antes": 26592,
+    "bytes_depois": 24972,
+    "halo_antes": 57.66,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 695,
+    "quente_fora_depois": 120,
+    "removido_px": 6055,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 22440,
+    "bytes_depois": 23564,
+    "halo_antes": 55.9,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 504,
+    "quente_fora_depois": 57,
+    "removido_px": 3508,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 5,
+   "d": {
+    "bytes_antes": 25304,
+    "bytes_depois": 23604,
+    "halo_antes": 56.86,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 699,
+    "quente_fora_depois": 131,
+    "removido_px": 6073,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 20406,
+    "bytes_depois": 21400,
+    "halo_antes": 54.38,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 310,
+    "quente_fora_depois": 59,
+    "removido_px": 3461,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 6,
+   "d": {
+    "bytes_antes": 25518,
+    "bytes_depois": 24618,
+    "halo_antes": 57.1,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 710,
+    "quente_fora_depois": 62,
+    "removido_px": 6367,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 21432,
+    "bytes_depois": 22428,
+    "halo_antes": 54.54,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 415,
+    "quente_fora_depois": 66,
+    "removido_px": 3585,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 7,
+   "d": {
+    "bytes_antes": 26418,
+    "bytes_depois": 26090,
+    "halo_antes": 53.46,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1064,
+    "quente_fora_depois": 382,
+    "removido_px": 6408,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 21534,
+    "bytes_depois": 22916,
+    "halo_antes": 52.43,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 505,
+    "quente_fora_depois": 184,
+    "removido_px": 3696,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 8,
+   "d": {
+    "bytes_antes": 25078,
+    "bytes_depois": 23794,
+    "halo_antes": 55.22,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 849,
+    "quente_fora_depois": 181,
+    "removido_px": 7860,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 20954,
+    "bytes_depois": 21822,
+    "halo_antes": 53.6,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 372,
+    "quente_fora_depois": 57,
+    "removido_px": 4460,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 9,
+   "d": {
+    "bytes_antes": 30310,
+    "bytes_depois": 29386,
+    "halo_antes": 59.45,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1767,
+    "quente_fora_depois": 1093,
+    "removido_px": 6934,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 27536,
+    "bytes_depois": 28464,
+    "halo_antes": 57.49,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 996,
+    "quente_fora_depois": 813,
+    "removido_px": 4095,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 10,
+   "d": {
+    "bytes_antes": 22980,
+    "bytes_depois": 22714,
+    "halo_antes": 63.78,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1413,
+    "quente_fora_depois": 1187,
+    "removido_px": 7103,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 21478,
+    "bytes_depois": 22624,
+    "halo_antes": 61.92,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 794,
+    "quente_fora_depois": 645,
+    "removido_px": 4012,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 11,
+   "d": {
+    "bytes_antes": 21232,
+    "bytes_depois": 19524,
+    "halo_antes": 42.22,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 818,
+    "quente_fora_depois": 541,
+    "removido_px": 5289,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 19528,
+    "bytes_depois": 19770,
+    "halo_antes": 41.04,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 509,
+    "quente_fora_depois": 256,
+    "removido_px": 3103,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 12,
+   "d": {
+    "bytes_antes": 28554,
+    "bytes_depois": 27226,
+    "halo_antes": 17.71,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 381,
+    "quente_fora_depois": 364,
+    "removido_px": 1887,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 25244,
+    "bytes_depois": 26330,
+    "halo_antes": 15.24,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 138,
+    "quente_fora_depois": 136,
+    "removido_px": 1140,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 13,
+   "d": {
+    "bytes_antes": 30286,
+    "bytes_depois": 28398,
+    "halo_antes": 38.71,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 997,
+    "quente_fora_depois": 931,
+    "removido_px": 2668,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 27416,
+    "bytes_depois": 28046,
+    "halo_antes": 34.95,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 639,
+    "quente_fora_depois": 567,
+    "removido_px": 1490,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 14,
+   "d": {
+    "bytes_antes": 24724,
+    "bytes_depois": 22720,
+    "halo_antes": 60.07,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1189,
+    "quente_fora_depois": 645,
+    "removido_px": 6508,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 22136,
+    "bytes_depois": 22752,
+    "halo_antes": 57.07,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 738,
+    "quente_fora_depois": 431,
+    "removido_px": 3722,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 15,
+   "d": {
+    "bytes_antes": 26480,
+    "bytes_depois": 24812,
+    "halo_antes": 61.62,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 948,
+    "quente_fora_depois": 18,
+    "removido_px": 5498,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 23254,
+    "bytes_depois": 24830,
+    "halo_antes": 58.85,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 543,
+    "quente_fora_depois": 19,
+    "removido_px": 3184,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 16,
+   "d": {
+    "bytes_antes": 29200,
+    "bytes_depois": 28442,
+    "halo_antes": 64.5,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 866,
+    "quente_fora_depois": 821,
+    "removido_px": 8784,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 26796,
+    "bytes_depois": 28348,
+    "halo_antes": 59.91,
+    "halo_depois": 0.02,
+    "quente_fora_antes": 344,
+    "quente_fora_depois": 314,
+    "removido_px": 4878,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 17,
+   "d": {
+    "bytes_antes": 31066,
+    "bytes_depois": 30012,
+    "halo_antes": 70.0,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 147,
+    "quente_fora_depois": 114,
+    "removido_px": 7565,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 29192,
+    "bytes_depois": 31026,
+    "halo_antes": 65.93,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 103,
+    "quente_fora_depois": 103,
+    "removido_px": 4448,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 18,
+   "d": {
+    "bytes_antes": 25168,
+    "bytes_depois": 23276,
+    "halo_antes": 54.66,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1101,
+    "quente_fora_depois": 979,
+    "removido_px": 6666,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 23768,
+    "bytes_depois": 24452,
+    "halo_antes": 51.22,
+    "halo_depois": 0.02,
+    "quente_fora_antes": 603,
+    "quente_fora_depois": 483,
+    "removido_px": 3734,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 19,
+   "d": {
+    "bytes_antes": 23424,
+    "bytes_depois": 21486,
+    "halo_antes": 39.2,
+    "halo_depois": 0.01,
+    "quente_fora_antes": 1776,
+    "quente_fora_depois": 1723,
+    "removido_px": 5726,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 21652,
+    "bytes_depois": 22246,
+    "halo_antes": 37.33,
+    "halo_depois": 0.01,
+    "quente_fora_antes": 1021,
+    "quente_fora_depois": 1006,
+    "removido_px": 3201,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 20,
+   "d": {
+    "bytes_antes": 29304,
+    "bytes_depois": 27524,
+    "halo_antes": 23.86,
+    "halo_depois": 0.01,
+    "quente_fora_antes": 2987,
+    "quente_fora_depois": 1795,
+    "removido_px": 2516,
+    "pelo_perdido_pct": 0.03
+   },
+   "m": {
+    "bytes_antes": 27272,
+    "bytes_depois": 27926,
+    "halo_antes": 22.13,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1813,
+    "quente_fora_depois": 1067,
+    "removido_px": 1386,
+    "pelo_perdido_pct": 0.03
+   }
+  },
+  {
+   "q": 21,
+   "d": {
+    "bytes_antes": 32732,
+    "bytes_depois": 31516,
+    "halo_antes": 27.53,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 2349,
+    "quente_fora_depois": 1317,
+    "removido_px": 2844,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 32508,
+    "bytes_depois": 33144,
+    "halo_antes": 27.63,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1392,
+    "quente_fora_depois": 807,
+    "removido_px": 1730,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 22,
+   "d": {
+    "bytes_antes": 27476,
+    "bytes_depois": 26056,
+    "halo_antes": 33.72,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1070,
+    "quente_fora_depois": 1063,
+    "removido_px": 3693,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 24782,
+    "bytes_depois": 26014,
+    "halo_antes": 32.33,
+    "halo_depois": 0.01,
+    "quente_fora_antes": 672,
+    "quente_fora_depois": 657,
+    "removido_px": 2251,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 23,
+   "d": {
+    "bytes_antes": 27990,
+    "bytes_depois": 19910,
+    "halo_antes": 38.17,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 7737,
+    "quente_fora_depois": 6,
+    "removido_px": 36192,
+    "pelo_perdido_pct": 0.94
+   },
+   "m": {
+    "bytes_antes": 27548,
+    "bytes_depois": 25166,
+    "halo_antes": 35.7,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 4750,
+    "quente_fora_depois": 3,
+    "removido_px": 21210,
+    "pelo_perdido_pct": 1.18
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 24,
+   "d": {
+    "bytes_antes": 24764,
+    "bytes_depois": 16944,
+    "halo_antes": 26.52,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 10372,
+    "quente_fora_depois": 4,
+    "removido_px": 27475,
+    "pelo_perdido_pct": 0.95
+   },
+   "m": {
+    "bytes_antes": 22542,
+    "bytes_depois": 21438,
+    "halo_antes": 27.59,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 6062,
+    "quente_fora_depois": 1,
+    "removido_px": 16155,
+    "pelo_perdido_pct": 0.98
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 25,
+   "d": {
+    "bytes_antes": 29564,
+    "bytes_depois": 18872,
+    "halo_antes": 31.34,
+    "halo_depois": 0.07,
+    "quente_fora_antes": 12158,
+    "quente_fora_depois": 3,
+    "removido_px": 25415,
+    "pelo_perdido_pct": 0.95
+   },
+   "m": {
+    "bytes_antes": 26944,
+    "bytes_depois": 22980,
+    "halo_antes": 30.6,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 7495,
+    "quente_fora_depois": 1,
+    "removido_px": 15125,
+    "pelo_perdido_pct": 0.97
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 26,
+   "d": {
+    "bytes_antes": 28254,
+    "bytes_depois": 16946,
+    "halo_antes": 29.93,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 18523,
+    "quente_fora_depois": 0,
+    "removido_px": 31851,
+    "pelo_perdido_pct": 1.16
+   },
+   "m": {
+    "bytes_antes": 26118,
+    "bytes_depois": 20170,
+    "halo_antes": 29.5,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 10970,
+    "quente_fora_depois": 1,
+    "removido_px": 18636,
+    "pelo_perdido_pct": 1.23
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 27,
+   "d": {
+    "bytes_antes": 26952,
+    "bytes_depois": 15798,
+    "halo_antes": 31.87,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 17161,
+    "quente_fora_depois": 85,
+    "removido_px": 30552,
+    "pelo_perdido_pct": 1.36
+   },
+   "m": {
+    "bytes_antes": 24934,
+    "bytes_depois": 18676,
+    "halo_antes": 29.87,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 10151,
+    "quente_fora_depois": 0,
+    "removido_px": 17861,
+    "pelo_perdido_pct": 1.45
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 28,
+   "d": {
+    "bytes_antes": 27132,
+    "bytes_depois": 15268,
+    "halo_antes": 28.69,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 19002,
+    "quente_fora_depois": 29,
+    "removido_px": 32261,
+    "pelo_perdido_pct": 1.42
+   },
+   "m": {
+    "bytes_antes": 25082,
+    "bytes_depois": 18202,
+    "halo_antes": 25.98,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 11324,
+    "quente_fora_depois": 16,
+    "removido_px": 19094,
+    "pelo_perdido_pct": 1.38
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 29,
+   "d": {
+    "bytes_antes": 27754,
+    "bytes_depois": 15762,
+    "halo_antes": 24.89,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 12438,
+    "quente_fora_depois": 88,
+    "removido_px": 21349,
+    "pelo_perdido_pct": 1.2
+   },
+   "m": {
+    "bytes_antes": 24512,
+    "bytes_depois": 17214,
+    "halo_antes": 22.9,
+    "halo_depois": 0.18,
+    "quente_fora_antes": 7610,
+    "quente_fora_depois": 20,
+    "removido_px": 12860,
+    "pelo_perdido_pct": 1.25
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 30,
+   "d": {
+    "bytes_antes": 29860,
+    "bytes_depois": 22450,
+    "halo_antes": 25.27,
+    "halo_depois": 0.59,
+    "quente_fora_antes": 10147,
+    "quente_fora_depois": 3,
+    "removido_px": 18380,
+    "pelo_perdido_pct": 1.37
+   },
+   "m": {
+    "bytes_antes": 25390,
+    "bytes_depois": 22090,
+    "halo_antes": 24.36,
+    "halo_depois": 0.12,
+    "quente_fora_antes": 6345,
+    "quente_fora_depois": 7,
+    "removido_px": 11585,
+    "pelo_perdido_pct": 2.01
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 31,
+   "d": {
+    "bytes_antes": 20846,
+    "bytes_depois": 18350,
+    "halo_antes": 53.71,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 728,
+    "quente_fora_depois": 583,
+    "removido_px": 4627,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 16936,
+    "bytes_depois": 18000,
+    "halo_antes": 51.47,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 448,
+    "quente_fora_depois": 342,
+    "removido_px": 3685,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 32,
+   "d": {
+    "bytes_antes": 23510,
+    "bytes_depois": 21446,
+    "halo_antes": 29.81,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 9894,
+    "quente_fora_depois": 9894,
+    "removido_px": 6912,
+    "pelo_perdido_pct": 0.02
+   },
+   "m": {
+    "bytes_antes": 23000,
+    "bytes_depois": 23090,
+    "halo_antes": 29.78,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 6035,
+    "quente_fora_depois": 6034,
+    "removido_px": 3940,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 33,
+   "d": {
+    "bytes_antes": 29012,
+    "bytes_depois": 26516,
+    "halo_antes": 39.26,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 13535,
+    "quente_fora_depois": 13295,
+    "removido_px": 16555,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 29070,
+    "bytes_depois": 28800,
+    "halo_antes": 38.25,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 7923,
+    "quente_fora_depois": 7801,
+    "removido_px": 9547,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 34,
+   "d": {
+    "bytes_antes": 24404,
+    "bytes_depois": 21668,
+    "halo_antes": 53.08,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 709,
+    "quente_fora_depois": 665,
+    "removido_px": 8040,
+    "pelo_perdido_pct": 0.45
+   },
+   "m": {
+    "bytes_antes": 20310,
+    "bytes_depois": 21230,
+    "halo_antes": 52.23,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 504,
+    "quente_fora_depois": 419,
+    "removido_px": 4688,
+    "pelo_perdido_pct": 0.55
+   }
+  },
+  {
+   "q": 35,
+   "d": {
+    "bytes_antes": 23978,
+    "bytes_depois": 22552,
+    "halo_antes": 21.33,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 2731,
+    "quente_fora_depois": 2697,
+    "removido_px": 3069,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 20912,
+    "bytes_depois": 21870,
+    "halo_antes": 20.87,
+    "halo_depois": 0.03,
+    "quente_fora_antes": 1721,
+    "quente_fora_depois": 1680,
+    "removido_px": 1821,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 36,
+   "d": {
+    "bytes_antes": 24918,
+    "bytes_depois": 22858,
+    "halo_antes": 27.73,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 2770,
+    "quente_fora_depois": 2724,
+    "removido_px": 3700,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 21370,
+    "bytes_depois": 22182,
+    "halo_antes": 25.31,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1637,
+    "quente_fora_depois": 1607,
+    "removido_px": 2091,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 37,
+   "d": {
+    "bytes_antes": 29906,
+    "bytes_depois": 29348,
+    "halo_antes": 43.74,
+    "halo_depois": 0.06,
+    "quente_fora_antes": 4241,
+    "quente_fora_depois": 4200,
+    "removido_px": 4004,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 27940,
+    "bytes_depois": 28236,
+    "halo_antes": 40.32,
+    "halo_depois": 0.1,
+    "quente_fora_antes": 2504,
+    "quente_fora_depois": 2366,
+    "removido_px": 3066,
+    "pelo_perdido_pct": 1.13
+   }
+  },
+  {
+   "q": 38,
+   "d": {
+    "bytes_antes": 23558,
+    "bytes_depois": 21130,
+    "halo_antes": 30.11,
+    "halo_depois": 0.03,
+    "quente_fora_antes": 2343,
+    "quente_fora_depois": 2307,
+    "removido_px": 3929,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 20102,
+    "bytes_depois": 20666,
+    "halo_antes": 27.2,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1336,
+    "quente_fora_depois": 1318,
+    "removido_px": 2309,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 39,
+   "d": {
+    "bytes_antes": 27674,
+    "bytes_depois": 27012,
+    "halo_antes": 43.46,
+    "halo_depois": 0.07,
+    "quente_fora_antes": 3068,
+    "quente_fora_depois": 49,
+    "removido_px": 4136,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 23914,
+    "bytes_depois": 24768,
+    "halo_antes": 41.54,
+    "halo_depois": 0.02,
+    "quente_fora_antes": 1842,
+    "quente_fora_depois": 1813,
+    "removido_px": 2515,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 40,
+   "d": {
+    "bytes_antes": 32380,
+    "bytes_depois": 31708,
+    "halo_antes": 27.17,
+    "halo_depois": 0.03,
+    "quente_fora_antes": 11316,
+    "quente_fora_depois": 11118,
+    "removido_px": 4588,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 29654,
+    "bytes_depois": 30168,
+    "halo_antes": 25.93,
+    "halo_depois": 0.05,
+    "quente_fora_antes": 6672,
+    "quente_fora_depois": 6542,
+    "removido_px": 2799,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 41,
+   "d": {
+    "bytes_antes": 22812,
+    "bytes_depois": 21020,
+    "halo_antes": 25.89,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 4031,
+    "quente_fora_depois": 3977,
+    "removido_px": 3412,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 19146,
+    "bytes_depois": 19990,
+    "halo_antes": 25.38,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 2329,
+    "quente_fora_depois": 2311,
+    "removido_px": 1897,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 42,
+   "d": {
+    "bytes_antes": 25448,
+    "bytes_depois": 24434,
+    "halo_antes": 49.52,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 3118,
+    "quente_fora_depois": 3034,
+    "removido_px": 3442,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 22010,
+    "bytes_depois": 22480,
+    "halo_antes": 46.83,
+    "halo_depois": 0.26,
+    "quente_fora_antes": 1772,
+    "quente_fora_depois": 1721,
+    "removido_px": 2045,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 43,
+   "d": {
+    "bytes_antes": 25372,
+    "bytes_depois": 22888,
+    "halo_antes": 42.54,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 3274,
+    "quente_fora_depois": 81,
+    "removido_px": 4877,
+    "pelo_perdido_pct": 1.97
+   },
+   "m": {
+    "bytes_antes": 22410,
+    "bytes_depois": 22626,
+    "halo_antes": 42.28,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 1878,
+    "quente_fora_depois": 92,
+    "removido_px": 2852,
+    "pelo_perdido_pct": 1.71
+   }
+  },
+  {
+   "q": 44,
+   "d": {
+    "bytes_antes": 27224,
+    "bytes_depois": 25796,
+    "halo_antes": 31.21,
+    "halo_depois": 0.09,
+    "quente_fora_antes": 9665,
+    "quente_fora_depois": 9572,
+    "removido_px": 4852,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 24620,
+    "bytes_depois": 25224,
+    "halo_antes": 30.54,
+    "halo_depois": 0.02,
+    "quente_fora_antes": 5817,
+    "quente_fora_depois": 5749,
+    "removido_px": 2856,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 45,
+   "d": {
+    "bytes_antes": 24978,
+    "bytes_depois": 24260,
+    "halo_antes": 45.56,
+    "halo_depois": 0.19,
+    "quente_fora_antes": 3340,
+    "quente_fora_depois": 3262,
+    "removido_px": 4644,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 21764,
+    "bytes_depois": 22862,
+    "halo_antes": 45.18,
+    "halo_depois": 0.3,
+    "quente_fora_antes": 1886,
+    "quente_fora_depois": 45,
+    "removido_px": 2617,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 46,
+   "d": {
+    "bytes_antes": 22584,
+    "bytes_depois": 17020,
+    "halo_antes": 32.68,
+    "halo_depois": 0.18,
+    "quente_fora_antes": 3959,
+    "quente_fora_depois": 85,
+    "removido_px": 11286,
+    "pelo_perdido_pct": 0.49
+   },
+   "m": {
+    "bytes_antes": 20014,
+    "bytes_depois": 20950,
+    "halo_antes": 32.1,
+    "halo_depois": 0.06,
+    "quente_fora_antes": 2304,
+    "quente_fora_depois": 65,
+    "removido_px": 6496,
+    "pelo_perdido_pct": 0.52
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 47,
+   "d": {
+    "bytes_antes": 27198,
+    "bytes_depois": 20474,
+    "halo_antes": 34.38,
+    "halo_depois": 0.11,
+    "quente_fora_antes": 6013,
+    "quente_fora_depois": 131,
+    "removido_px": 13481,
+    "pelo_perdido_pct": 1.92
+   },
+   "m": {
+    "bytes_antes": 24402,
+    "bytes_depois": 23302,
+    "halo_antes": 32.83,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 3421,
+    "quente_fora_depois": 70,
+    "removido_px": 8692,
+    "pelo_perdido_pct": 1.67
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 48,
+   "d": {
+    "bytes_antes": 25322,
+    "bytes_depois": 21614,
+    "halo_antes": 42.33,
+    "halo_depois": 0.23,
+    "quente_fora_antes": 3237,
+    "quente_fora_depois": 1,
+    "removido_px": 9341,
+    "pelo_perdido_pct": 0.16
+   },
+   "m": {
+    "bytes_antes": 23046,
+    "bytes_depois": 24016,
+    "halo_antes": 41.18,
+    "halo_depois": 0.17,
+    "quente_fora_antes": 2027,
+    "quente_fora_depois": 7,
+    "removido_px": 5464,
+    "pelo_perdido_pct": 0.2
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 49,
+   "d": {
+    "bytes_antes": 22646,
+    "bytes_depois": 15970,
+    "halo_antes": 30.76,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 7012,
+    "quente_fora_depois": 0,
+    "removido_px": 16474,
+    "pelo_perdido_pct": 1.29
+   },
+   "m": {
+    "bytes_antes": 21416,
+    "bytes_depois": 19802,
+    "halo_antes": 31.3,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 4029,
+    "quente_fora_depois": 33,
+    "removido_px": 9209,
+    "pelo_perdido_pct": 1.23
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 50,
+   "d": {
+    "bytes_antes": 24888,
+    "bytes_depois": 16352,
+    "halo_antes": 32.66,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 8703,
+    "quente_fora_depois": 2,
+    "removido_px": 18546,
+    "pelo_perdido_pct": 1.36
+   },
+   "m": {
+    "bytes_antes": 22992,
+    "bytes_depois": 19154,
+    "halo_antes": 32.72,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 5182,
+    "quente_fora_depois": 4,
+    "removido_px": 10567,
+    "pelo_perdido_pct": 1.41
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 51,
+   "d": {
+    "bytes_antes": 23184,
+    "bytes_depois": 16586,
+    "halo_antes": 39.67,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 7490,
+    "quente_fora_depois": 1,
+    "removido_px": 18913,
+    "pelo_perdido_pct": 1.31
+   },
+   "m": {
+    "bytes_antes": 21634,
+    "bytes_depois": 20234,
+    "halo_antes": 41.1,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 4517,
+    "quente_fora_depois": 0,
+    "removido_px": 11095,
+    "pelo_perdido_pct": 1.41
+   },
+   "m_nota": "m/ = d/ limpo reduzido a 540x960 (o preenchimento da cara não acertou na escala menor)"
+  },
+  {
+   "q": 52,
+   "d": {
+    "bytes_antes": 20050,
+    "bytes_depois": 17420,
+    "halo_antes": 55.34,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 331,
+    "quente_fora_depois": 329,
+    "removido_px": 5418,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 17872,
+    "bytes_depois": 18316,
+    "halo_antes": 52.57,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 203,
+    "quente_fora_depois": 191,
+    "removido_px": 3114,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 53,
+   "d": {
+    "bytes_antes": 17630,
+    "bytes_depois": 14660,
+    "halo_antes": 46.02,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 67,
+    "quente_fora_depois": 67,
+    "removido_px": 2408,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 15362,
+    "bytes_depois": 15286,
+    "halo_antes": 44.4,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 57,
+    "quente_fora_depois": 57,
+    "removido_px": 1425,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 54,
+   "d": {
+    "bytes_antes": 20268,
+    "bytes_depois": 20268,
+    "halo_antes": 48.39,
+    "halo_depois": 48.39,
+    "quente_fora_antes": 728,
+    "quente_fora_depois": 728,
+    "removido_px": 0,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 16346,
+    "bytes_depois": 16346,
+    "halo_antes": 46.55,
+    "halo_depois": 46.55,
+    "quente_fora_antes": 349,
+    "quente_fora_depois": 349,
+    "removido_px": 0,
+    "pelo_perdido_pct": 0.0
+   },
+   "nota": "VOLTOU AO ORIGINAL v2: a mancha fria tinha forma de peito/pata (corpo tingido); tirar deixava o cachorro sem a pata"
+  },
+  {
+   "q": 55,
+   "d": {
+    "bytes_antes": 17796,
+    "bytes_depois": 17796,
+    "halo_antes": 59.39,
+    "halo_depois": 59.39,
+    "quente_fora_antes": 190,
+    "quente_fora_depois": 190,
+    "removido_px": 0,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 13800,
+    "bytes_depois": 13800,
+    "halo_antes": 55.06,
+    "halo_depois": 55.06,
+    "quente_fora_antes": 96,
+    "quente_fora_depois": 96,
+    "removido_px": 0,
+    "pelo_perdido_pct": 0.0
+   },
+   "nota": "VOLTOU AO ORIGINAL v2: a mancha fria tinha forma de peito/pata (corpo tingido); tirar deixava o cachorro sem a pata"
+  },
+  {
+   "q": 56,
+   "d": {
+    "bytes_antes": 24334,
+    "bytes_depois": 24230,
+    "halo_antes": 27.27,
+    "halo_depois": 0.26,
+    "quente_fora_antes": 6387,
+    "quente_fora_depois": 6381,
+    "removido_px": 5609,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 20394,
+    "bytes_depois": 22188,
+    "halo_antes": 26.49,
+    "halo_depois": 1.43,
+    "quente_fora_antes": 3894,
+    "quente_fora_depois": 3893,
+    "removido_px": 2944,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 57,
+   "d": {
+    "bytes_antes": 29984,
+    "bytes_depois": 29018,
+    "halo_antes": 20.05,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 28362,
+    "quente_fora_depois": 28015,
+    "removido_px": 6029,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 26670,
+    "bytes_depois": 27148,
+    "halo_antes": 18.43,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 16213,
+    "quente_fora_depois": 16206,
+    "removido_px": 3530,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 58,
+   "d": {
+    "bytes_antes": 27204,
+    "bytes_depois": 26418,
+    "halo_antes": 16.17,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 28862,
+    "quente_fora_depois": 28750,
+    "removido_px": 3413,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 21710,
+    "bytes_depois": 22958,
+    "halo_antes": 15.06,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 16667,
+    "quente_fora_depois": 16617,
+    "removido_px": 2073,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 59,
+   "d": {
+    "bytes_antes": 22070,
+    "bytes_depois": 19732,
+    "halo_antes": 20.86,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 28376,
+    "quente_fora_depois": 28243,
+    "removido_px": 3875,
+    "pelo_perdido_pct": 0.04
+   },
+   "m": {
+    "bytes_antes": 17204,
+    "bytes_depois": 17658,
+    "halo_antes": 18.72,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 16775,
+    "quente_fora_depois": 16756,
+    "removido_px": 2352,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 60,
+   "d": {
+    "bytes_antes": 20320,
+    "bytes_depois": 17920,
+    "halo_antes": 21.44,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 21420,
+    "quente_fora_depois": 21417,
+    "removido_px": 3219,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 15380,
+    "bytes_depois": 16188,
+    "halo_antes": 18.67,
+    "halo_depois": 0.52,
+    "quente_fora_antes": 12057,
+    "quente_fora_depois": 12056,
+    "removido_px": 1909,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 61,
+   "d": {
+    "bytes_antes": 19840,
+    "bytes_depois": 17146,
+    "halo_antes": 7.98,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 18597,
+    "quente_fora_depois": 18570,
+    "removido_px": 1937,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 14672,
+    "bytes_depois": 15442,
+    "halo_antes": 5.42,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 10647,
+    "quente_fora_depois": 10634,
+    "removido_px": 1102,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 62,
+   "d": {
+    "bytes_antes": 21614,
+    "bytes_depois": 21750,
+    "halo_antes": 24.07,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 15760,
+    "quente_fora_depois": 15760,
+    "removido_px": 3996,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 16230,
+    "bytes_depois": 17734,
+    "halo_antes": 21.07,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 9443,
+    "quente_fora_depois": 9414,
+    "removido_px": 2245,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 63,
+   "d": {
+    "bytes_antes": 21782,
+    "bytes_depois": 20012,
+    "halo_antes": 25.34,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 11818,
+    "quente_fora_depois": 10777,
+    "removido_px": 3405,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 16528,
+    "bytes_depois": 17226,
+    "halo_antes": 23.22,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 6751,
+    "quente_fora_depois": 6176,
+    "removido_px": 1821,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 64,
+   "d": {
+    "bytes_antes": 19764,
+    "bytes_depois": 17804,
+    "halo_antes": 19.89,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 14732,
+    "quente_fora_depois": 14534,
+    "removido_px": 2850,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 15670,
+    "bytes_depois": 15942,
+    "halo_antes": 17.61,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 8630,
+    "quente_fora_depois": 8521,
+    "removido_px": 1690,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 65,
+   "d": {
+    "bytes_antes": 24324,
+    "bytes_depois": 23036,
+    "halo_antes": 22.03,
+    "halo_depois": 0.02,
+    "quente_fora_antes": 16054,
+    "quente_fora_depois": 15881,
+    "removido_px": 2926,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 17974,
+    "bytes_depois": 19068,
+    "halo_antes": 20.22,
+    "halo_depois": 0.08,
+    "quente_fora_antes": 8996,
+    "quente_fora_depois": 8977,
+    "removido_px": 1707,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 66,
+   "d": {
+    "bytes_antes": 23756,
+    "bytes_depois": 21648,
+    "halo_antes": 23.81,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 14499,
+    "quente_fora_depois": 13931,
+    "removido_px": 3436,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 20184,
+    "bytes_depois": 20778,
+    "halo_antes": 22.2,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 8336,
+    "quente_fora_depois": 8033,
+    "removido_px": 2200,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 67,
+   "d": {
+    "bytes_antes": 20592,
+    "bytes_depois": 19004,
+    "halo_antes": 19.89,
+    "halo_depois": 0.62,
+    "quente_fora_antes": 16120,
+    "quente_fora_depois": 15430,
+    "removido_px": 3139,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 16278,
+    "bytes_depois": 16650,
+    "halo_antes": 18.98,
+    "halo_depois": 0.78,
+    "quente_fora_antes": 9142,
+    "quente_fora_depois": 9135,
+    "removido_px": 1861,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 68,
+   "d": {
+    "bytes_antes": 19394,
+    "bytes_depois": 17562,
+    "halo_antes": 28.16,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 14848,
+    "quente_fora_depois": 14053,
+    "removido_px": 4208,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 14934,
+    "bytes_depois": 15320,
+    "halo_antes": 26.18,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 8475,
+    "quente_fora_depois": 8043,
+    "removido_px": 2418,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 69,
+   "d": {
+    "bytes_antes": 19276,
+    "bytes_depois": 16840,
+    "halo_antes": 23.57,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 14646,
+    "quente_fora_depois": 14644,
+    "removido_px": 4005,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 14568,
+    "bytes_depois": 14940,
+    "halo_antes": 20.74,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 8393,
+    "quente_fora_depois": 8088,
+    "removido_px": 2298,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 70,
+   "d": {
+    "bytes_antes": 19682,
+    "bytes_depois": 17102,
+    "halo_antes": 20.8,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 14897,
+    "quente_fora_depois": 13947,
+    "removido_px": 3917,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 14828,
+    "bytes_depois": 15112,
+    "halo_antes": 19.11,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 8412,
+    "quente_fora_depois": 8412,
+    "removido_px": 2270,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 71,
+   "d": {
+    "bytes_antes": 20554,
+    "bytes_depois": 17750,
+    "halo_antes": 18.62,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 14519,
+    "quente_fora_depois": 14518,
+    "removido_px": 3807,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 15488,
+    "bytes_depois": 15780,
+    "halo_antes": 16.9,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 8865,
+    "quente_fora_depois": 8865,
+    "removido_px": 2176,
+    "pelo_perdido_pct": 0.0
+   }
+  },
+  {
+   "q": 72,
+   "d": {
+    "bytes_antes": 20638,
+    "bytes_depois": 18522,
+    "halo_antes": 22.09,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 14701,
+    "quente_fora_depois": 14701,
+    "removido_px": 3870,
+    "pelo_perdido_pct": 0.0
+   },
+   "m": {
+    "bytes_antes": 14986,
+    "bytes_depois": 15390,
+    "halo_antes": 19.8,
+    "halo_depois": 0.0,
+    "quente_fora_antes": 8491,
+    "quente_fora_depois": 8491,
+    "removido_px": 2213,
+    "pelo_perdido_pct": 0.0
+   }
+  }
+ ]
+}
