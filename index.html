@@ -310,7 +310,12 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
     <div class="stage">
       <div class="contact-wrap">
         <div class="sobre-visual">
-          <img class="ph-foto" data-fade="0.00,0.06" data-sai="0.46,0.52" src="assets/ph-retrato.webp" alt="Paulo Henrique Fernandes sorrindo" width="720" height="720" loading="lazy">
+          <!-- 23/12 (decisão do dono): a MESMA imagem da abertura (quadro 0001 do filme do herói, os mesmos
+               arquivos do pôster: já estão em cache, nenhum byte novo). A foto antiga assets/ph-retrato.webp saiu. -->
+          <picture>
+            <source media="(orientation: portrait)" srcset="frames/hero/mobile/0001.webp" width="960" height="1704">
+            <img class="ph-foto" data-fade="0.00,0.06" data-sai="0.46,0.52" src="frames/hero/desktop/0001.webp" alt="Retrato de Paulo Henrique Fernandes" width="1600" height="900" loading="lazy">
+          </picture>
           <div class="mono-big" data-fade="0.50,0.58">
             <img class="mono-glow" src="assets/monograma-brilho.webp" alt="" width="1016" height="1010" loading="lazy">
             <img class="mono-line" src="assets/monograma-776.webp" alt="Monograma PH FERNANDES" width="776" height="770" loading="lazy">
