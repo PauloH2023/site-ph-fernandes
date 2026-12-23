@@ -92,7 +92,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
     <a href="#nexus">NEXUS</a>
     <a href="#servicos">Serviços</a>
     <a href="#sobre">Sobre</a>
-    <a href="#loja">Loja</a>
+    <!-- Loja: o link volta aqui (<a href="#loja">Loja</a>) junto com a seção #loja, nunca antes -->
   </nav>
   <a class="pill" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar comigo</a>
 </header>
@@ -272,7 +272,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
             <p class="demo-desc">Agenda, serviços e preços para barbearias.</p>
             <div class="demo-acoes">
               <a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Barbearia%20no%20seu%20site%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um assim</a>
-              <a class="demo-abrir" href="#" target="_blank" rel="noopener">Abrir demonstração ↗</a>
+              <a class="demo-abrir" href="demos/barbearia/" target="_blank" rel="noopener">Abrir demonstração ↗</a>
             </div>
           </article>
           <article class="reveal demo" data-demo="demos/petshop/">
@@ -282,7 +282,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
             <p class="demo-desc">Banho, tosa e produtos para pet shops.</p>
             <div class="demo-acoes">
               <a class="pill pill-solid" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pet%20Shop%20no%20seu%20site%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um assim</a>
-              <a class="demo-abrir" href="#" target="_blank" rel="noopener">Abrir demonstração ↗</a>
+              <a class="demo-abrir" href="demos/petshop/" target="_blank" rel="noopener">Abrir demonstração ↗</a>
             </div>
           </article>
           <article class="reveal demo app-card" data-demo="#lyra">
@@ -350,7 +350,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
 
   <!-- LOJA (futura) — estrutura pronta, nada a reconstruir:
        1) acrescente aqui <section class="plain shop" id="loja"> … </section> (estilo .shop já existe em css/site.css);
-       2) o link "Loja" da nav aparece sozinho quando #loja existir (js/site.js esconde links sem destino). -->
+       2) volte o link "Loja" na nav (está comentado lá) — sem a seção, ele não existe, para não haver link morto. -->
 
 
 </main>
