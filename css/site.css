@@ -730,3 +730,16 @@ html.static #sobre .site-foot { position: relative; }
 .js #servicos { margin-top: calc(-.35 * var(--vh)); }
 @media (prefers-reduced-motion: reduce) { .js #servicos { margin-top: 0; } }
 html.static #servicos { margin-top: 0; }
+
+/* 25/12 · HERO NO CELULAR EM PÉ (pedido do dono): o bloco de texto cobria boca e queixo nas alturas reais do
+   iPhone (Safari com barras: 390×664 a 390×750). O rosto fica livre: título em 2 linhas ("Eu construo" /
+   "produtos"), tamanhos e respiros que acompanham a altura da tela, bloco mais perto do pé. PC: sem mudança. */
+@media (orientation: portrait) {
+  #inicio .title { font-size: min(12vw, 6vh); }
+  #inicio .title .line:nth-child(-n+2) { display: inline-block; }
+  #inicio .eyebrow { margin-bottom: min(calc(8 * var(--u)), 1vh); }
+  #inicio .lead { margin-top: min(calc(12 * var(--u)), 1.4vh); font-size: calc(14.5 * var(--u)); line-height: 1.4; }
+  #inicio .hero-acoes { margin-top: min(calc(20 * var(--u)), 2.2vh); }
+  #inicio .beat { bottom: calc(env(safe-area-inset-bottom) + 3vh); }
+  html.static #inicio .copy { padding-bottom: calc(env(safe-area-inset-bottom) + 3vh); }
+}
