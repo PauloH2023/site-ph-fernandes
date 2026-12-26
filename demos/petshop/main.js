@@ -119,6 +119,7 @@
   const vigias = caps.map((cap, i) => cap.dataset.pe ? {
     i, leg: cap.querySelector(':scope > .cap-legenda'), card: cap.querySelector(':scope > .faixa, :scope > .painel') } : null).filter(Boolean);
   const vigiar = () => vigias.forEach(({ i, leg, card }) => {
+    if (getComputedStyle(fundos[i]).visibility === 'hidden') { if (leg) leg.style.opacity = ''; return; }   // cena em fluxo (em pé): nada a apagar
     const pe = peNaTela(i); if (pe == null) return;
     if (leg) leg.style.opacity = Math.max(0, Math.min(1, (leg.getBoundingClientRect().top - (pe + 10)) / 50)).toFixed(3);
     if (card) fundos[i].style.setProperty('--veu', Math.max(0, Math.min(1, (card.getBoundingClientRect().top - (pe + 10)) / 90)).toFixed(3));

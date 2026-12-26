@@ -220,7 +220,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
   text-shadow: 0 1px 0 rgba(255, 250, 242, .9), 0 0 18px rgba(255, 250, 242, .95); }
 .anima .painel, .anima .faixa { background: var(--bg); border-radius: 26px; margin: 0 10px; box-shadow: 0 -6px 30px rgba(43, 35, 26, .10); }
 .anima .faixa { margin-top: 0; margin-bottom: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
-.anima .painel + .painel { margin-top: 16svh; }
+.anima .painel + .painel { margin-top: 5svh; }   /* 26/12: menos tela vazia entre cartões */
 .anima .painel-prateleira { background: #f3e6d2; }
 .anima .cap-5 { min-height: 105svh; display: flex; flex-direction: column; justify-content: flex-end; }
 .anima .cta-final { background: linear-gradient(to top, var(--bg) 70%, rgba(246, 239, 228, 0)); padding-top: 70px; padding-bottom: calc(var(--doca) + 24px); }
@@ -270,7 +270,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .cap[data-arte="pendente"] .cap-legenda { display: none; }
 .anima .palco-fundo.vazio { background: var(--bg); }
 .anima .cap-5[data-arte="pendente"] { min-height: 0; }
-.anima .cap[data-arte="pendente"] > .painel:not(.painel ~ .painel) { margin-top: 10svh; }   /* o 1º cartão (a pista do filme 3–5 vem antes e não conta) */
+.anima .cap[data-arte="pendente"] > .painel:not(.painel ~ .painel) { margin-top: 2svh; }   /* o 1º cartão logo depois do palco do filhote (26/12: menos tela vazia) */
 /* palco LIMPO: quando os cartões sobem, a foto sai antes — nenhum cartão desliza por cima do cachorro */
 .anima .palco-filme { transition: opacity .45s ease; }
 .anima .palco.limpo .palco-filme { opacity: 0; }
@@ -345,10 +345,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .ator-img, .ator-tela { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
 .ator-sombra { position: absolute; z-index: 0; left: 10%; right: 6%; bottom: 1.5%; height: 9%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(60, 40, 20, .34), rgba(60, 40, 20, .16) 55%, rgba(60, 40, 20, 0)); filter: blur(2px); }
-.anima .ator-pista { height: 170svh; }
-.anima .ator-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; justify-content: flex-start;
-  padding: calc(var(--topo) + 7svh) var(--pad) 0; }
-.anima .ator { position: absolute; left: 0; bottom: calc(var(--doca) + 6svh); margin: 0; width: min(74vw, 57svh, 440px); will-change: transform; }
+.anima .ator-pista { height: 125svh; }
+.anima .ator-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; justify-content: center; gap: 3svh;
+  padding: var(--topo) var(--pad) var(--doca); }
+/* legenda e filhote juntos no meio da tela (sem vão entre eles); o filhote anda na horizontal pelo transform */
+.anima .ator { position: relative; align-self: flex-start; margin: 0 0 0 calc(-1 * var(--pad)); width: min(86vw, 52svh, 440px); will-change: transform; }
 /* enquanto só existe UMA pose: o passo é um balanço curto do corpo (some sozinho quando o clipe chegar) */
 .anima .ator-tela { transform: translateY(calc(var(--passo, 0) * -1.6%)) rotate(calc(var(--passo, 0) * -.7deg)); transform-origin: 70% 96%; }
 .anima .ator-sombra { transform: scaleX(calc(1 - var(--passo, 0) * .07)); opacity: calc(1 - var(--passo, 0) * .18); }
@@ -356,4 +357,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
   .anima .ator-palco { align-items: flex-start; }
   .anima .ator-legenda { text-align: left; max-width: 30ch; }
   .anima .ator { width: min(34vw, 58svh, 460px); }
+}
+
+/* 26/12 · MENOS TELA VAZIA (em pé): a cena 2 entra no FLUXO da página — um bloco com a foto, a legenda logo abaixo e os
+   cartões em seguida. A foto não fica fixa atrás de nada: some subindo junto com a página (nunca atrás de texto e sem
+   o vão bege que ficava quando ela se apagava). */
+@media (orientation: portrait) {
+  .anima .cap-2 > .cena { display: block; height: 62svh; margin-top: 0; }
+  .anima .cap-2 > .cena .cena-fundo, .anima .cap-2 > .cena .cena-fundo img { display: block; width: 100%; height: 100%; }
+  .anima .palco-fundo[data-cap="2"] { visibility: hidden; }
+  .anima .cap-2 > .cap-legenda { min-height: 0; display: block; padding: 14px var(--pad) 26px; }
 }
