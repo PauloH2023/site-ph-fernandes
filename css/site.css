@@ -754,3 +754,25 @@ html.static #servicos { margin-top: 0; }
   color: var(--cream); font-size: calc(16 * var(--u)); }
 .oferta-vit .oferta-pacotes strong { font-family: var(--serif); color: var(--gold); font-size: calc(21 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; }
 .oferta-vit .pill-solid { margin-top: calc(6 * var(--u)); width: 100%; max-width: 400px; padding: 0 10px; font-size: min(calc(15 * var(--u)), 16px); white-space: normal; text-align: center; line-height: 1.2; }
+
+/* 26/12 · CHECKLIST ANTI-CARA-DE-IA (item 3: nada de 3 cartões iguais lado a lado)
+   Serviços: Landing e Institucional em par; o Premium (o pacote DESTA página) largo, com texto próprio;
+   App e Manutenção em par (manutenção é mensal, não projeto: linha mais leve).
+   Vitrine: as duas demos em par; o LYRA ONE (produto da casa, não demo) largo, imagem ao lado do texto. */
+@media (min-width: 760px) {
+  #servicos .cards-3, .svc-cena.pin-on .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #servicos .pkg-premium { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 32px; align-items: center; }
+  #servicos .pkg-premium > .selo, #servicos .pkg-premium > .pkg-nome, #servicos .pkg-premium > .pkg-preco { grid-column: 1; }
+  #servicos .pkg-premium > .demo-desc, #servicos .pkg-premium > .demo-acoes { grid-column: 2; }
+  #servicos .pkg-premium > .demo-desc { grid-row: 1 / span 2; align-self: end; }
+  #servicos .pkg-premium > .demo-acoes { grid-row: 3; }
+  #servicos .pkg { min-height: 0; }
+  /* anula a grade antiga de 6 colunas (3 em cima, 2 embaixo) e o "último ímpar ocupa a linha": agora são pares */
+  #servicos .cards-3 > .pkg, #servicos .cards-3 > .pkg:nth-child(n + 4), #servicos .cards-3 > .pkg:last-child:nth-child(odd) { grid-column: auto; }
+  #servicos .cards-3 > .pkg.pkg-premium { grid-column: 1 / -1; }
+  .cards-vit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards-vit .app-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 32px; align-items: center; }
+  .cards-vit .app-card > .vit-img { grid-column: 1; grid-row: 1 / span 4; margin-bottom: 0; }
+  .cards-vit .app-card > :not(.vit-img) { grid-column: 2; }
+}
+#servicos .pkg-continuo { border-style: dashed; }

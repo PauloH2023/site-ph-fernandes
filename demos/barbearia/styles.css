@@ -284,3 +284,36 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 @media (min-width: 900px) { .oferta-ph { max-width: 1000px; margin: 0 auto 16px; padding: 48px 40px 42px; } }
 .oferta-ph { --oferta-bg: var(--card); --oferta-tx: var(--tx); --oferta-tx-2: var(--tx-2); --oferta-linha: rgba(200, 150, 62, .35);
   --oferta-cta: var(--brass); --oferta-cta-tx: #16120c; }
+
+/* 26/12 · CHECKLIST ANTI-CARA-DE-IA (correções dos itens 3, 7 e 10) */
+/* depoimentos: um em destaque, os outros numa coluna só — nada de grade de cartões iguais (item 3) */
+.depoimentos, .anima .depoimentos { grid-template-columns: 1fr; }
+.depoimento-destaque p { font-family: var(--serif); font-size: clamp(20px, 5.2vw, 26px); line-height: 1.3; }
+.depoimento-destaque { padding-bottom: 8px; }
+/* as dúvidas ficam dentro de "onde fica" (item 7): 3 perguntas, sem seção de FAQ à parte */
+.faq-curta { margin-top: 26px; }
+/* a galeria sobe para junto dos serviços, como prova do trabalho (item 7) */
+.painel-galeria .galeria { margin-top: 4px; }
+/* barbeiros: o fundador em destaque e os outros dois em par (item 3) */
+.barbeiro-destaque { display: grid; }
+@media (min-width: 600px) {
+  .barbeiros { grid-template-columns: 1fr 1fr; }
+  .barbeiro-destaque { grid-column: 1 / -1; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; }
+  .barbeiro-destaque img { aspect-ratio: 4 / 5; height: 100%; }
+}
+@media (min-width: 900px) { .barbeiros { grid-template-columns: 1fr 1fr; } .depoimentos { grid-template-columns: 1fr; } .passos { grid-template-columns: 1fr; } }
+.barbeiro-destaque .barbeiro-info h3 { font-size: 26px; }
+/* PC (deitado, modo animado): a coluna de conteúdo era estreita demais (560px / 54%) e cortava texto
+   ("Don Cort", "Agendar con", uma palavra por linha). Agora ela vai até a borda da cadeira (~ 56% / 760px)
+   e o que é largo demais para ela vira uma coluna só. */
+@media (orientation: landscape) {
+  .anima .hero-texto, .anima .painel, .anima .servicos, .anima .faixa, .anima .cta-final { width: min(760px, 56%); }
+  .anima .passos { grid-template-columns: 1fr; }
+  .barbeiro-info h3, .barbeiro .btn { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (orientation: landscape) and (max-width: 1279px) { .anima .planos { grid-template-columns: 1fr; } }
+/* preço do plano nunca quebra em duas linhas ("R$" sozinho em cima) */
+.plano-preco { white-space: nowrap; }
+@media (orientation: landscape) { .anima .plano-preco { font-size: clamp(24px, 2.1vw, 32px); } }
+.planos > * { min-width: 0; }   /* palavra longa ("ilimitados") não empurra o cartão para fora do painel */
+.plano li { overflow-wrap: anywhere; }

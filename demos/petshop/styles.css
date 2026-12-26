@@ -422,3 +422,26 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
   .js .hero-texto { padding-top: 22px; }
   .js .hero-micro { display: none; }
 }
+
+/* 26/12 · CHECKLIST ANTI-CARA-DE-IA (correções dos itens 3, 7 e 10) */
+/* depoimentos: um em destaque, os outros numa coluna só — nada de grade de cartões iguais (item 3) */
+.depoimentos, .anima .depoimentos { grid-template-columns: 1fr; }
+.depoimento-destaque p { font-family: var(--serif); font-size: clamp(20px, 5.2vw, 26px); line-height: 1.3; }
+.depoimento-destaque { padding-bottom: 8px; }
+/* as dúvidas ficam dentro de "onde fica" (item 7): 3 perguntas, sem seção de FAQ à parte */
+.faq-curta { margin-top: 26px; }
+/* a galeria sobe para junto dos serviços, como prova do trabalho (item 7) */
+.painel-galeria .galeria { margin-top: 4px; }
+/* produtos: lista de preços por tipo, sem ícone de pacote genérico (itens 3 e 10); a linha inteira é o pedido */
+.prateleira { display: grid; gap: 22px; }
+.prateleira-grupo h3 { font-size: 13px; font-family: var(--sans); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--verde-hi); margin-bottom: 4px; }
+.prateleira-grupo ul { list-style: none; border-top: 1px solid var(--line); }
+.produto-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; min-height: 52px; padding: 14px 2px; border-bottom: 1px solid var(--line);
+  color: var(--tx); text-decoration: none; }
+.produto-linha:hover .produto-nome { text-decoration: underline; text-underline-offset: 3px; }
+.produto-nome { font-size: 16px; }
+.produto-linha .produto-preco { font-family: var(--serif); font-size: 20px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.produto-linha .produto-preco::after { content: ' ›'; color: var(--verde); font-family: var(--sans); }
+@media (min-width: 900px) { .prateleira { grid-template-columns: repeat(3, 1fr); gap: 28px; } .depoimentos { grid-template-columns: 1fr; } }
+/* deitado no modo animado o painel é estreito (≤ 560px): a lista de preços fica numa coluna só */
+@media (orientation: landscape) { .anima .prateleira { grid-template-columns: 1fr; gap: 18px; } }
