@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Portão das demos — para o PH conferir</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f6efe4; color: #2b231a; }
+  .aviso { padding: 14px 20px; font-size: 13px; background: #2b231a; color: #f6efe4; }
+  /* PATINHAS: a cena é o fundo da página; o cachorro vive num canvas pequeno e fixo, por cima */
+  .pat { position: relative; min-height: 100vh; background: #f6efe4; padding: 28px 22px 0; }
+  .pat h2 { font-family: Georgia, serif; font-size: 28px; line-height: 1.15; max-width: 16ch; }
+  .pat p { margin-top: 10px; font-size: 16px; line-height: 1.5; max-width: 30ch; color: #5a4b3a; }
+  .ator { position: absolute; left: 50%; bottom: 7vh; width: min(78vw, 420px); transform: translateX(-50%); }
+  .ator canvas { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+  .ator .sombra { position: absolute; z-index: 0; left: 10%; right: 6%; bottom: 1.5%; height: 9%;
+    background: radial-gradient(closest-side, rgba(60,40,20,.34), rgba(60,40,20,.16) 55%, rgba(60,40,20,0)); filter: blur(2px); }
+  /* DON CORTEZ: a arte final da cena, inteira */
+  .don { position: relative; height: 100vh; background: #0b0806; overflow: hidden; }
+  .don img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .legenda { padding: 16px 20px 40px; font-size: 13px; background: #0b0806; color: #cdbfae; }
+</style>
+</head>
+<body>
+<p class="aviso">Portão — só para o PH conferir. Não é a demo.</p>
+
+<section class="pat" aria-label="Teste do recorte do Patinhas sobre a cena da página">
+  <h2>Ela pousou na prateleira.</h2>
+  <p>Teste do recorte: o filhote sobre o fundo da própria página, com sombra de contato.</p>
+  <div class="ator"><div class="sombra"></div><canvas id="ator" width="448" height="358"></canvas></div>
+</section>
+
+<section class="don" aria-label="Arte final da cena da Don Cortez">
+  <picture>
+    <source media="(orientation: landscape)" srcset="salao-d.webp">
+    <img src="salao-m.webp" alt="Salão escuro com cadeira de barbeiro de couro sob a luminária">
+  </picture>
+</section>
+<p class="legenda">Don Cortez — arte final da cena (em pé 900×1600 · deitada 1600×900).</p>
+
+<script>
+  var c = document.getElementById('ator'), x = c.getContext('2d'), im = new Image();
+  im.onload = function () { x.clearRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0); };
+  im.src = 'cachorro-q1.webp';
+</script>
+</body>
+</html>
