@@ -108,8 +108,25 @@
     onToggle: (s) => { if (s.isActive) ativar(i); },
   }));
 
-  // a legenda de cada capítulo só vive na parte de baixo da tela: some antes de subir até o protagonista
+  // O FILHOTE NUNCA FICA ATRÁS DE TEXTO (26/12): nos capítulos cuja foto traz o cachorro (data-pe = fração da foto
+  // onde fica a pata mais baixa), a legenda e a própria foto se apagam pela GEOMETRIA — antes de qualquer texto ou
+  // cartão chegar ao pé do cachorro, em qualquer altura de tela e velocidade de rolagem.
+  const peNaTela = (i) => {
+    const img = fundos[i] && fundos[i].querySelector('img'); if (!img || !img.naturalWidth) return null;
+    const r = img.getBoundingClientRect(), s = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+    const dh = img.naturalHeight * s; return r.top + (r.height - dh) + (+caps[i].dataset.pe || 1) * dh;
+  };
+  const vigias = caps.map((cap, i) => cap.dataset.pe ? {
+    i, leg: cap.querySelector(':scope > .cap-legenda'), card: cap.querySelector(':scope > .faixa, :scope > .painel') } : null).filter(Boolean);
+  const vigiar = () => vigias.forEach(({ i, leg, card }) => {
+    const pe = peNaTela(i); if (pe == null) return;
+    if (leg) leg.style.opacity = Math.max(0, Math.min(1, (leg.getBoundingClientRect().top - (pe + 10)) / 50)).toFixed(3);
+    if (card) fundos[i].style.setProperty('--veu', Math.max(0, Math.min(1, (card.getBoundingClientRect().top - (pe + 10)) / 90)).toFixed(3));
+  });
+  gsap.ticker.add(vigiar);
+  // as outras legendas (capítulos sem foto): só vivem na parte de baixo da tela
   caps.forEach((cap) => {
+    if (cap.dataset.pe) return;
     const leg = cap.querySelector(':scope > .cap-legenda'); if (!leg) return;
     gsap.fromTo(leg, { opacity: 1 }, { opacity: 0, ease: 'none',
       scrollTrigger: { trigger: leg, start: 'bottom 80%', end: 'bottom 64%', scrub: true } });
@@ -128,9 +145,7 @@
     const primeiro = cap.querySelector(':scope > .faixa, :scope > .painel'); if (!primeiro) return;
     // a FOTO do capítulo apaga presa à rolagem (cartão a 92% → 76% da tela), em qualquer velocidade — sem transição
     // de relógio que deixe o cartão passar por cima; e só a foto DESTE capítulo (a do seguinte nasce inteira)
-    const f = fundos[i], veuFoto = (v) => f.style.setProperty('--veu', v);
-    ScrollTrigger.create({ trigger: primeiro, start: 'top 92%', end: 'top 76%',
-      onUpdate: (s) => veuFoto((1 - s.progress).toFixed(3)), onLeaveBack: () => veuFoto('1'), onLeave: () => veuFoto('0') });
+    // (a foto apaga pela geometria: ver vigiar() acima)
     ScrollTrigger.create({ trigger: primeiro, start: 'top 92%',
       onEnter: () => palco.classList.add('limpo'), onLeaveBack: () => palco.classList.remove('limpo') });
     ScrollTrigger.create({ trigger: cap, start: 'top 55%',
@@ -161,13 +176,21 @@
     const faixa = (cabFim - cabIni) * c.dh, cabe = (textoTopo - 10) - (topoNav + 6);
     const s = Math.min(1, cabe / faixa);
     const fimCabeca = c.box.top + scrollY + (c.box.height - c.dh) + cabFim * c.dh;
-    if (fimCabeca <= textoTopo - 10) return;                                      // já cabe: nada a mexer
+    if (fimCabeca <= textoTopo - 10) return;                                      // já cabe: nada a mexer (a foto ainda sobe junto com o texto)
     heroi = { ty: (topoNav + 6) - (c.box.top + scrollY + oy), s, oy };
   };
   const aplicarHeroi = () => {
+    palco.style.setProperty('--heroi-oy', heroi.oy + 'px');
+    if (innerHeight > innerWidth) {
+      // EM PÉ (26/12): o cachorro inteiro (borboleta → patas) cabe acima do texto do hero, e a foto SOBE JUNTO com o
+      // texto quando a pessoa rola — o texto nunca desliza por cima do cachorro.
+      palco.style.setProperty('--heroi-ty', (heroi.ty - scrollY) + 'px');
+      palco.style.setProperty('--heroi-s', String(heroi.s));
+      palco.classList.toggle('heroi-encolhido', heroi.s < 0.985);
+      return;
+    }
     const alcance = Math.max(1, heroTexto.offsetHeight);
     const k = Math.max(0, 1 - scrollY / alcance);                                 // 1 no topo da página → 0 quando o texto saiu
-    palco.style.setProperty('--heroi-oy', heroi.oy + 'px');
     palco.style.setProperty('--heroi-ty', (heroi.ty * k) + 'px');
     palco.style.setProperty('--heroi-s', String(1 - (1 - heroi.s) * k));
     palco.classList.toggle('heroi-encolhido', heroi.s < 0.985 && k > 0.02);

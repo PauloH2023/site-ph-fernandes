@@ -209,8 +209,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .anima .cena { display: none; }
 .anima .cap { z-index: 1; }
 .anima .cap-1 { margin-top: -100svh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
-/* depois que o texto do hero sobe, a âncora fica livre na tela (cachorro de corpo inteiro) antes da cena 2 */
-.anima .cap-1 { margin-bottom: 45svh; }
+/* em pé a foto do hero sobe junto com o texto (o cachorro nunca fica atrás dele): não sobra respiro vazio antes da
+   cena 2. Deitado (texto à esquerda, cachorro à direita) a âncora ainda fica um instante livre na tela. */
+.anima .cap-1 { margin-bottom: 0; }
+@media (orientation: landscape) { .anima .cap-1 { margin-bottom: 18svh; } }
 .anima .hero-texto { background: linear-gradient(to top, var(--bg) 72%, rgba(246, 239, 228, 0)); padding-top: 56px; padding-bottom: calc(var(--doca) + 14px); }
 /* a legenda é a "janela" do capítulo: a cena e o protagonista ficam livres na tela antes do conteúdo chegar */
 .anima .cap-legenda { min-height: 48svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 var(--pad) 10svh; }
@@ -242,7 +244,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
   .cena .borboleta { left: 84%; width: min(9vw, 14svh, 90px); }
   .anima .hero-texto, .anima .painel, .anima .faixa, .anima .cta-final { width: min(560px, 58%); margin-left: max(10px, calc(var(--pad) - 10px)); margin-right: 0; }
   .anima .hero-texto { background: linear-gradient(to right, var(--bg) 78%, rgba(246, 239, 228, 0)); border-radius: 0 26px 0 0; padding-right: 48px; }
-  .anima .cap-legenda { justify-content: flex-start; min-height: 60svh; }
+  .anima .cap-legenda { justify-content: flex-start; min-height: 60svh; max-width: 52%; }   /* a legenda fica na metade do texto: nunca invade o lado do cachorro */
   .anima .cta-final { background: var(--bg); border-radius: 26px 26px 0 0; padding-top: 24px; }
   .hero-nome { font-size: clamp(28px, 4.4vw, 64px); }
   /* estático deitado: texto à esquerda, cena à direita, tudo na primeira tela */
@@ -293,8 +295,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .anima .palco.foto-estreita .palco-fundo[data-cap="1"] img, .anima .palco.foto-estreita .palco-fundo[data-cap="2"] img,
 .anima .palco.foto-estreita .palco-filme,
 .anima .palco.heroi-encolhido .palco-fundo[data-cap="1"] img, .anima .palco.heroi-encolhido .palco-filme {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 6%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 6%, #000 96%, transparent);
+  mask-composite: intersect; }   /* a foto encolhida se dissolve no fundo dos 4 lados: sem retângulo */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
