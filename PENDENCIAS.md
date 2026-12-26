@@ -149,3 +149,7 @@ O primeiro deploy por API do projeto `landing-gemeas-salao` virou "production", 
 - **Defeito antigo corrigido junto:** cada filme pedia os quadros duas vezes na 1ª carga e perdia os 6 primeiros (nunca chegavam; o motor mostrava o vizinho). Era o "canvas não desenhou no topo" que o QA de 14/12 tinha marcado como alarme falso. Agora todos os quadros chegam.
 - **Peso do hero:** quadros iguais (celular 2.019 KB, desktop 2.826 KB). Código +1,6 KB comprimido (site.js 8,4 → 9,1 KB; site.css 8,8 → 9,5 KB). Na prática o celular baixa 206 KB a mais (desktop 128 KB): são os 6 primeiros quadros que antes se perdiam.
 - **Continua valendo depois desta missão:** botão do Sobre, ícones do Contato, transição do Nexus.
+
+## Patinhas · filhote recortado (26/12)
+- **Poses do passo:** 2 de 3 no ar (`demos/petshop/assets/ator/`, manifest com `"ciclo": true` — o site alterna as poses a cada meio passo). A 3ª pose (meio do passo, pernas juntas) **falta**: o ElevenLabs grátis liberou só 1 imagem no dia 26/12. Gerar no próximo dia com limite, mesma referência e mesmo prompt; recortar com `tools/recorte_chroma.py --seguir` e alinhar à pose 1 (topo e pata na mesma linha) antes de ligar.
+- **Clipes do dono** (verde #00B140, câmera parada) em `assets/src/patinhas-clipes/` → quando chegarem, substituem as poses e o manifest volta para `"ciclo": false`.
