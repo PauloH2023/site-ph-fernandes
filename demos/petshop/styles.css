@@ -402,3 +402,23 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 @media (min-width: 900px) { .oferta-ph { max-width: 1000px; margin: 0 auto 16px; padding: 48px 40px 42px; } }
 .oferta-ph { --oferta-bg: #23352c; --oferta-tx: #f6efe4; --oferta-tx-2: #d9d0c2; --oferta-linha: rgba(246, 239, 228, .18);
   --oferta-cta: #f6efe4; --oferta-cta-tx: #1d2b24; }
+
+/* 26/12 (2ª rodada) · SEM SALTO NA ABERTURA (CLS 0,138 → ~0): em pé o hero tem o MESMO layout antes e depois de o
+   modo animado ligar (a classe .js entra no <head>, a .anima só quando o main.js roda — às vezes 2–3 s depois no
+   4G). A foto em fluxo acima do texto, os mesmos respiros e as mesmas regras de tela baixa valem para os dois. */
+@media (orientation: portrait) {
+  .js .cap-1 { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
+  .js .cap-1 > .cena { display: block; flex: 1 1 auto; height: auto; min-height: 0; margin-top: var(--topo); background: transparent; }
+  .js .cap-1 > .cena .cena-fundo { position: absolute; top: 0; bottom: 0; left: 50%; right: auto; height: auto; width: auto; min-width: 0; max-width: 100%;
+    aspect-ratio: 9 / 16; transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 10%, #000 96%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 10%, #000 96%, transparent);
+    mask-composite: intersect; }
+  .js .cap-1 > .cena .cena-fundo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+  .js .hero-texto { background: linear-gradient(to top, var(--bg) 72%, rgba(246, 239, 228, 0)); padding-top: 56px; padding-bottom: calc(var(--doca) + 14px); }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  .js .hero-texto { padding-top: 22px; }
+  .js .hero-micro { display: none; }
+}
