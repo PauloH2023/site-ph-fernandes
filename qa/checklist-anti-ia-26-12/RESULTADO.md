@@ -22,3 +22,35 @@ Regra: SIM em 1–12 trava (11 é invertida); 3+ sinais = REPROVADO.
 **Resultado:** Flagship REPROVADO (3 sinais: 3, 4, 8) · Patinhas REPROVADO (6 sinais: 3, 4, 7, 8, 9, 10) · Don Cortez REPROVADO (5 sinais: 3, 4, 7, 8, 9).
 
 Fora do checklist (defeito real): Don Cortez no PC 1440 — cartões espremidos numa coluna estreita (nome "Don Cort", botão "Agendar con" cortados; passos com uma palavra por linha).
+
+---
+
+# 2ª rodada (depois das correções) — 26/12/2026
+Revisor: Claude · Prévia publicada: Vercel, branch reconstrucao, commit a2d9c30 · olhada a 390px e 1440px. Prints em `rodada-2/` e `folha-rodada2-*.png`.
+
+| # | Flagship | Patinhas (demo) | Don Cortez (demo) |
+|---|---|---|---|
+| 1 gradiente roxo/azul | NÃO | NÃO | NÃO |
+| 2 emoji como ícone/título | NÃO | NÃO (★ é a nota do Google, não ícone) | NÃO (idem) |
+| 3 3+ cartões idênticos lado a lado | NÃO (Serviços em pares + Premium largo; Vitrine em par + LYRA largo) | NÃO (produtos viraram lista; depoimentos em coluna com destaque; a grade de 3 é de fotos, não de cartões) | NÃO (fundador em destaque + par; planos com tamanhos e conteúdos diferentes) |
+| 4 título que serve a qualquer negócio | **SIM — 1 sinal: "Eu construo produtos"** (título do herói aprovado pelo PH em 13/12; não mexi sem ele) | NÃO | NÃO |
+| 5 pilulinha com brilho sem informação | NÃO | NÃO | NÃO |
+| 6 mesma fonte em tudo | NÃO | NÃO | NÃO |
+| 7 seção só porque "landing tem isso" | NÃO | NÃO (galeria junto dos serviços; dúvidas dentro de "onde fica") | NÃO (idem) |
+| 8 botão genérico repetido | NÃO (0 textos repetidos) | NÃO (0) | NÃO (0) |
+| 9 foto de banco de imagem | NÃO | SIM — **justificado pelo PH** (abaixo) | SIM — **justificado pelo PH** (abaixo) |
+| 10 ícones do mesmo pacote genérico | NÃO | NÃO (ícones removidos) | NÃO |
+| 11 fato concreto (SIM é bom) | SIM | SIM | SIM |
+| 12 simétrico e polido, sem decisão | NÃO | NÃO | NÃO |
+| 13 marinho + dourado, sem roxo | SIM | NÃO — **justificado pelo PH** (abaixo); sem roxo | NÃO — **justificado pelo PH**; sem roxo |
+| 14 frase que só esta página diz | SIM | SIM | SIM |
+
+**Justificativas escritas do PH (26/12, via HUNK):**
+- Item 9 nas demos: as demos são de negócios fictícios da vitrine — as fotos são ilustrativas por desenho e são trocadas pelo material real do cliente em qualquer trabalho de verdade.
+- Item 13 nas demos: cada demo carrega a identidade do negócio que ela representa. Marinho + dourado é a marca da PH Fernandes e vale integralmente para o flagship e as páginas da casa — nesses, 9 e 13 não se justificam: é corrigir e conferir.
+
+**Resultado da 2ª rodada:**
+- Patinhas: APROVADO COM JUSTIFICATIVA (itens 9 e 13, justificativa acima).
+- Don Cortez: APROVADO COM JUSTIFICATIVA (itens 9 e 13, justificativa acima).
+- Flagship: 1 sinal isolado (item 4, "Eu construo produtos", título do herói aprovado) — aguarda o PH: justificar ou trocar.
+- Coluna estreita da Don Cortez no PC: corrigida e conferida (0 texto cortado a 1024, 1280 e 1440).
