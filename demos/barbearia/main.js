@@ -34,6 +34,7 @@
   luz.atual = luz.alvo;
   gsap.ticker.add((tempo, dt) => {
     if (!palco.classList.contains('acesa')) return;
+    if (Math.abs(luz.alvo - luz.atual) < 0.002) return;                          // parada: não reescreve estilo à toa
     luz.atual += (luz.alvo - luz.atual) * (1 - Math.exp(-dt / 300));
     palco.style.setProperty('--luz', luz.atual.toFixed(3));
   });

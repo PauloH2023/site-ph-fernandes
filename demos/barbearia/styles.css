@@ -56,7 +56,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
   --luz: .62; }
 .palco-fundo, .palco-fundo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* a luz da cena: o salão sai do escuro conforme a rolagem (só brilho; a arte não muda) */
-.palco-fundo img { object-position: 30% 38%; filter: brightness(calc(.62 + var(--luz) * .38)); }
+.palco-fundo img { object-position: 30% 38%; }
+/* SKILL-19: a luz não anima "filter" — um véu escuro por cima da foto muda só a OPACIDADE (o mesmo resultado visual
+   de brightness(.62 + luz × .38), sem refazer a pintura da foto a cada quadro) */
+.palco::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: #000;
+  opacity: calc((1 - var(--luz)) * .38); }
 @media (orientation: landscape) { .palco-fundo img { object-position: 72% 50%; } }
 
 /* ───────── conteúdo · modo ESTÁTICO (base) ───────── */
@@ -181,7 +185,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 .anima .palco { position: sticky; top: 0; height: 100svh; margin-top: 0; z-index: 0; }
 .anima .palco { --luz: 0; }   /* no modo animado o salão nasce no escuro… */
 .anima .palco.acesa { --luz: .62; }   /* …e acende assim que a foto chega (gancho dos 3 s), sem esperar o GSAP */
-.anima .palco-fundo img { transition: filter 1s cubic-bezier(.2, .7, .2, 1); }
+.anima .palco::after { transition: opacity 1s cubic-bezier(.2, .7, .2, 1); }
 .anima .cap { position: relative; z-index: 1; }
 /* em pé: a cena recua (escala do alto) até a cadeira caber inteira acima do texto do hero; as bordas somem no escuro */
 @media (orientation: portrait) {

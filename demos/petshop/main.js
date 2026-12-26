@@ -111,20 +111,32 @@
   // O FILHOTE NUNCA FICA ATRÁS DE TEXTO (26/12): nos capítulos cuja foto traz o cachorro (data-pe = fração da foto
   // onde fica a pata mais baixa), a legenda e a própria foto se apagam pela GEOMETRIA — antes de qualquer texto ou
   // cartão chegar ao pé do cachorro, em qualquer altura de tela e velocidade de rolagem.
-  const peNaTela = (i) => {
-    const img = fundos[i] && fundos[i].querySelector('img'); if (!img || !img.naturalWidth) return null;
-    const r = img.getBoundingClientRect(), s = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
-    const dh = img.naturalHeight * s; return r.top + (r.height - dh) + (+caps[i].dataset.pe || 1) * dh;
-  };
+  // SKILL-19: nada de medir a página dentro do laço — as posições são medidas UMA vez (carga, resize, refresh do
+  // ScrollTrigger) e a rolagem só soma o scrollY. A foto do palco é fixa (sticky), então o pé do cachorro não muda.
   const vigias = caps.map((cap, i) => cap.dataset.pe ? {
-    i, leg: cap.querySelector(':scope > .cap-legenda'), card: cap.querySelector(':scope > .faixa, :scope > .painel') } : null).filter(Boolean);
-  const vigiar = () => vigias.forEach(({ i, leg, card }) => {
-    if (getComputedStyle(fundos[i]).visibility === 'hidden') { if (leg) leg.style.opacity = ''; return; }   // cena em fluxo (em pé): nada a apagar
-    const pe = peNaTela(i); if (pe == null) return;
-    if (leg) leg.style.opacity = Math.max(0, Math.min(1, (leg.getBoundingClientRect().top - (pe + 10)) / 50)).toFixed(3);
-    if (card) fundos[i].style.setProperty('--veu', Math.max(0, Math.min(1, (card.getBoundingClientRect().top - (pe + 10)) / 90)).toFixed(3));
+    i, leg: cap.querySelector(':scope > .cap-legenda'), card: cap.querySelector(':scope > .faixa, :scope > .painel') } : null)
+    .filter((v) => v && (v.leg || v.card));
+  const medirVigias = () => vigias.forEach((v) => {
+    const img = fundos[v.i].querySelector('img');
+    v.ativo = getComputedStyle(fundos[v.i]).visibility !== 'hidden' && !!(img && img.naturalWidth);
+    if (!v.ativo) { if (v.leg) v.leg.style.opacity = ''; return; }              // cena em fluxo (em pé): nada a apagar
+    const r = img.getBoundingClientRect(), s = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+    const dh = img.naturalHeight * s; v.pe = r.top + (r.height - dh) + (+caps[v.i].dataset.pe || 1) * dh;
+    v.legTopo = v.leg ? v.leg.getBoundingClientRect().top + scrollY : null;
+    v.cardTopo = v.card ? v.card.getBoundingClientRect().top + scrollY : null;
   });
-  gsap.ticker.add(vigiar);
+  const vigiar = () => vigias.forEach((v) => {
+    if (!v.ativo) return;
+    if (v.leg) v.leg.style.opacity = Math.max(0, Math.min(1, (v.legTopo - scrollY - (v.pe + 10)) / 50)).toFixed(3);
+    if (v.card) fundos[v.i].style.setProperty('--veu', Math.max(0, Math.min(1, (v.cardTopo - scrollY - (v.pe + 10)) / 90)).toFixed(3));
+  });
+  if (vigias.length) {
+    const remedir = () => { medirVigias(); vigiar(); };
+    ScrollTrigger.addEventListener('refresh', remedir);
+    vigias.forEach((v) => { const img = fundos[v.i].querySelector('img'); if (img) img.addEventListener('load', remedir); });
+    addEventListener('scroll', vigiar, { passive: true });
+    remedir();
+  }
   // as outras legendas (capítulos sem foto): só vivem na parte de baixo da tela
   caps.forEach((cap) => {
     if (cap.dataset.pe) return;
@@ -183,11 +195,9 @@
   const aplicarHeroi = () => {
     palco.style.setProperty('--heroi-oy', heroi.oy + 'px');
     if (innerHeight > innerWidth) {
-      // EM PÉ (26/12): o cachorro inteiro (borboleta → patas) cabe acima do texto do hero, e a foto SOBE JUNTO com o
-      // texto quando a pessoa rola — o texto nunca desliza por cima do cachorro.
-      palco.style.setProperty('--heroi-ty', (heroi.ty - scrollY) + 'px');
-      palco.style.setProperty('--heroi-s', String(heroi.s));
-      palco.classList.toggle('heroi-encolhido', heroi.s < 0.985);
+      // EM PÉ: a foto do hero está no FLUXO da página (CSS, acima do texto) — aqui não há nada a mover
+      palco.style.setProperty('--heroi-ty', '0px'); palco.style.setProperty('--heroi-s', '1');
+      palco.classList.remove('heroi-encolhido');
       return;
     }
     const alcance = Math.max(1, heroTexto.offsetHeight);
