@@ -227,8 +227,9 @@
     const urls = Array.from({ length: m.count }, (_, i) =>
       base + m.path + String(i + 1).padStart(m.pad || 4, '0') + '.' + (m.ext || 'webp') + (m.version ? '?v=' + m.version : ''));
     // os quadros são leves (~20–30 KB): baixa todos uma vez e compartilha entre os palcos; o 1º pinta antes
-    const quadros = urls.map((u, i) => { const im = new Image(); im.decoding = 'async'; if (i) im.loading = 'lazy'; im.src = u; return im; });
-    const umPasso = m.count === 1;                                                  // só uma pose: o "passo" é um balanço curto do corpo
+    // (sem loading="lazy": imagem fora da página com lazy nunca carrega) — o 1º quadro pede prioridade, os outros vêm atrás
+    const quadros = urls.map((u, i) => { const im = new Image(); im.decoding = 'async'; if (!i) im.fetchPriority = 'high'; im.src = u; return im; });
+    const umPasso = m.count < 3;                                                    // até 2 poses: o "passo" também tem um balanço curto do corpo
 
     pistasAtor.forEach((pista) => {
       const ator = pista.querySelector('.ator'), img = ator.querySelector('.ator-img');
@@ -248,8 +249,14 @@
       const xDe = () => de * innerWidth - ator.offsetWidth / 2, xAte = () => ate * innerWidth - ator.offsetWidth / 2;
       const tl = gsap.timeline({ defaults: { ease: 'none' },
         scrollTrigger: { trigger: pista, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
-      tl.fromTo(ator, { x: xDe }, { x: xAte, duration: 1 }, 0)
-        .to(playhead, { frame: m.count - 1, duration: 1, onUpdate: pintar }, 0);
+      tl.fromTo(ator, { x: xDe }, { x: xAte, duration: 1 }, 0);
+      if (m.ciclo && m.count > 1) {
+        // POSES DO PASSO (poucas imagens): a rolagem alterna as poses a cada meio passo enquanto ele anda
+        const trocas = Math.max(6, Math.round(Math.abs(ate - de) * 14)), k = { v: 0 };
+        tl.to(k, { v: 1, duration: 1, onUpdate: () => { playhead.frame = Math.floor(k.v * trocas) % m.count; pintar(); } }, 0);
+      } else {
+        tl.to(playhead, { frame: m.count - 1, duration: 1, onUpdate: pintar }, 0);   // clipe: do 1º ao último quadro
+      }
       if (umPasso) {   // uma pose só: o corpo sobe e desce de leve a cada "passo" e a sombra acompanha (some quando chegam os quadros)
         const passos = Math.max(4, Math.round(Math.abs(ate - de) * 9));
         const passo = { k: 0 };
