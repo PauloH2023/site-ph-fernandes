@@ -295,17 +295,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .anima .palco.heroi-encolhido .palco-fundo[data-cap="1"] img, .anima .palco.heroi-encolhido .palco-filme {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
-/* (3) FILME 1→2: o canvas ocupa a mesma caixa das fotos; só aparece quando os quadros existem (html.filme) */
-.palco-filme { display: none; }
-.pista-filme { display: none; }
-.anima.filme .palco-filme { display: block; position: absolute; left: 0; top: var(--topo); width: 100%;
-  height: calc(100% - var(--topo) - var(--doca)); opacity: 0; pointer-events: none; }
-.anima.filme .palco[data-cap="1"] .palco-filme, .anima.filme .palco[data-cap="2"] .palco-filme { opacity: 1; }
-.anima.filme .palco.limpo .palco-filme { opacity: 0; }                 /* cartões chegando: o filme sai antes */
-.anima.filme .palco-fundo[data-cap="1"] img, .anima.filme .palco-fundo[data-cap="2"] img { visibility: hidden; }  /* sem fantasma */
-.anima.filme .pista-filme:not([data-trecho]) { display: block; height: 220svh; }   /* a rolagem que toca o filme */
-.anima.filme .cap-1 { margin-bottom: 0; }
-.anima.filme .cap-2 > .cap-legenda { display: none; }                  /* sem legenda duplicada sobre o filme */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -339,3 +328,28 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .anima.filme-cont .cap[data-arte="filme"] > .pista-filme[data-trecho] { display: block; height: 140svh; }
 .anima.filme-cont .cap-5[data-arte="filme"] > .pista-filme[data-trecho] { height: 170svh; }   /* o pouso + o cachorro parado antes do fechamento */
 .cap[data-arte="filme"] .cap-legenda { display: none; }   /* como hoje (pendente): sem legenda sobre o filme */
+
+/* ───────── O FILHOTE (26/12 · técnica aprovada no portão) ─────────
+   Recortado no verde-chroma (FFmpeg chromakey + despill), WebP com alfa. Vive num palco PEQUENO e FIXO no começo dos
+   capítulos 3–5: camada própria sobre a cena (o creme da página), nunca fundo e nunca embaixo de texto; a sombra de
+   contato cola o filhote no chão. Sem animação: o palco é um bloco comum com o filhote parado. */
+.ator-pista { position: relative; z-index: 1; }
+.ator-palco { position: relative; display: flex; flex-direction: column; align-items: center; padding: 28px var(--pad) 22px; background: var(--bg); }
+.ator-legenda { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--tx); text-align: center;
+  text-wrap: balance; max-width: 26ch; }
+.ator { position: relative; width: min(72vw, 360px); margin-top: 18px; }
+.ator-img, .ator-tela { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.ator-sombra { position: absolute; z-index: 0; left: 10%; right: 6%; bottom: 1.5%; height: 9%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(60, 40, 20, .34), rgba(60, 40, 20, .16) 55%, rgba(60, 40, 20, 0)); filter: blur(2px); }
+.anima .ator-pista { height: 170svh; }
+.anima .ator-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; justify-content: flex-start;
+  padding: calc(var(--topo) + 7svh) var(--pad) 0; }
+.anima .ator { position: absolute; left: 0; bottom: calc(var(--doca) + 6svh); margin: 0; width: min(74vw, 57svh, 440px); will-change: transform; }
+/* enquanto só existe UMA pose: o passo é um balanço curto do corpo (some sozinho quando o clipe chegar) */
+.anima .ator-tela { transform: translateY(calc(var(--passo, 0) * -1.6%)) rotate(calc(var(--passo, 0) * -.7deg)); transform-origin: 70% 96%; }
+.anima .ator-sombra { transform: scaleX(calc(1 - var(--passo, 0) * .07)); opacity: calc(1 - var(--passo, 0) * .18); }
+@media (orientation: landscape) {
+  .anima .ator-palco { align-items: flex-start; }
+  .anima .ator-legenda { text-align: left; max-width: 30ch; }
+  .anima .ator { width: min(34vw, 58svh, 460px); }
+}

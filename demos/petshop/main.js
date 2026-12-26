@@ -85,8 +85,6 @@
     }
     palco.appendChild(pic); return pic;
   });
-  const tela = document.createElement('canvas'); tela.className = 'palco-filme';
-  const veu = document.createElement('div'); veu.className = 'palco-veu'; veu.appendChild(tela); palco.appendChild(veu);   // véu: o filme apaga junto com a rolagem
   historia.prepend(palco);
   raiz.classList.add('anima');
 
@@ -182,137 +180,51 @@
   if ('ResizeObserver' in window) new ResizeObserver(() => prepararHeroi()).observe(heroTexto);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(prepararHeroi);
 
-  // FILMES amarrados na rolagem (SKILL-02 · 04 · 28). Um motor só, duas trilhas:
-  //  • 1→2: a pista entre o hero e o capítulo 2 (assets/filme-1-2/) — olha → brinca → senta
-  //  • 3–5: uma pista no começo de cada capítulo 3, 4 e 5 (assets/filme-3-5/), cada uma toca o SEU trecho do
-  //    manifest ("trechos": {"3": [1, 31], …}) — rodada 6: pulo → pratinho → caminha. Liga sozinho quando o manifest tiver count > 0.
-  // Sem manifest ou com count 0: nada muda para o visitante (as pistas nem ocupam espaço).
-  // "PC" = tela larga com mouse (decidido uma vez ao abrir: não troca de pasta no meio da visita)
-  const NO_PC = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches, LARGURA_PC = 720;
-  const montarFilme = ({ pistas, manifesto, tela, veu, aoPronto, cedo }) => fetch(manifesto, { cache: 'no-cache' })
-    .then((r) => (r.ok ? r.json() : null)).then((m) => {
-    if (!m || !m.count || !pistas.length) return;
-    // PC (tela larga + mouse) carrega a pasta desktop (d/, 720×1280) quando o manifest tiver; celular e tablet: m/
-    const base = manifesto.replace(/manifest\.json$/, ''), P = (NO_PC && m.desktop) || m.mobile, n = m.count;
-    const url = (i) => base + P.path + String(i + 1).padStart(m.pad || 4, '0') + '.' + (m.ext || 'webp') + (m.version ? '?v=' + m.version : '');
-    // o trecho de cada pista (quadros contados a partir de 1 no manifest); sem "trechos" = o filme inteiro
-    const trechos = pistas.map((p) => { const t = m.trechos && m.trechos[p.dataset.trecho];
-      return t ? [Math.max(0, t[0] - 1), Math.min(n - 1, t[1] - 1)] : [0, n - 1]; });
-    // Memória (SKILL-28): guardamos só os arquivos comprimidos e mantemos abertos (decodificados) só os da
-    // vizinhança, adiantados no sentido da rolagem: FRENTE à frente + ATRAS atrás + o atual (12 quadros).
-    const FRENTE = 8, ATRAS = 3, blobs = new Array(n), abertos = new Map(), abrindo = new Set();
-    let pronto = false, alvo = trechos[0][0], desenhado = -1, sentido = 1;
-    const ctx = tela.getContext('2d');
-    const borda = document.createElement('canvas'), bctx = borda.getContext('2d');
-    const esticar = (q, sx, sy, sw, sh, bw, bh, x, y, w, h) => {
-      borda.width = bw; borda.height = bh; bctx.drawImage(q, sx, sy, sw, sh, 0, 0, bw, bh);
-      ctx.imageSmoothingEnabled = true; ctx.drawImage(borda, 0, 0, bw, bh, x, y, w, h);
-    };
-    const soltar = (b) => { if (b && b.close) b.close(); };
-    const naJanela = (i) => { const d = (i - Math.round(alvo)) * sentido; return d >= -ATRAS && d <= FRENTE; };
-    const abrir = (i) => {
-      if (i < 0 || i >= n || !blobs[i] || abertos.has(i) || abrindo.has(i)) return;
-      abrindo.add(i);
-      const p = self.createImageBitmap ? createImageBitmap(blobs[i]) : new Promise((ok, falha) => {
-        const im = new Image(), u = URL.createObjectURL(blobs[i]);
-        im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = falha; im.src = u; });
-      p.then((b) => { abrindo.delete(i);
-        if (!naJanela(i)) return soltar(b);                                      // o leitor já passou: nem guarda
-        abertos.set(i, b);
-        if (!pronto) { pronto = true; aoPronto(); ScrollTrigger.refresh(); }     // só troca pelo filme com quadro pronto
-        desenhar(); bomba(); }).catch(() => { abrindo.delete(i); bomba(); });
-    };
-    // Decodificação com fila curta: no máximo 3 abrindo ao mesmo tempo, sempre o mais perto do alvo primeiro.
-    // (Sem isso, numa rolagem rápida dezenas de quadros já inúteis entopem o decodificador e o certo chega atrasado.)
-    const bomba = () => {
-      const c = Math.round(alvo);
-      for (let d = 0; d <= FRENTE && abrindo.size < 3; d++) {
-        abrir(c + d * sentido); if (d && d <= ATRAS && abrindo.size < 3) abrir(c - d * sentido);
-      }
-    };
-    const janela = () => {
-      for (const [i, b] of abertos) if (!naJanela(i)) { soltar(b); abertos.delete(i); }
-      bomba();
-    };
-    const desenhar = () => {
-      const c = Math.round(alvo); let i = -1;                                     // o quadro aberto mais perto do alvo
-      for (let d = 0; d <= n && i < 0; d++) { if (abertos.has(c - d)) i = c - d; else if (abertos.has(c + d)) i = c + d; }
-      const q = abertos.get(i); if (!q) return;
-      const dpr = Math.min(2, devicePixelRatio || 1), w = tela.clientWidth, h = tela.clientHeight;
-      if (!w || !h) return;                                                       // ainda sem caixa (antes do layout)
-      const mudouTamanho = tela.width !== Math.round(w * dpr) || tela.height !== Math.round(h * dpr);
-      if (mudouTamanho) { tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr); }
-      else if (i === desenhado) return;
-      desenhado = i; tela.dataset.q = i + 1;                                     // nº do quadro na tela (QA)
-      // no PC o filme não passa de 720px de largura (o tamanho do quadro d/): maior que isso a imagem esticaria;
-      // a sobra fica com a borda esticada do próprio quadro, como hoje
-      const s = Math.min(tela.width / q.width, tela.height / q.height, NO_PC ? (LARGURA_PC * dpr) / q.width : Infinity),
-        dw = q.width * s, dh = q.height * s;
-      const dx = innerWidth > innerHeight ? tela.width - dw : (tela.width - dw) / 2;   // deitado: à direita, como as fotos
-      const dy = tela.height - dh;
-      ctx.clearRect(0, 0, tela.width, tela.height); ctx.drawImage(q, dx, dy, dw, dh);
-      // quadro recortado (manifest "alpha": true): a sobra fica transparente e a página aparece por trás —
-      // esticar a borda de um recorte transformaria qualquer fiapo da beirada numa faixa na tela inteira
-      if (m.alpha) return;
-      // sobra da tela: a borda do próprio quadro reduzida a 16 tons e esticada → degradê liso, sem faixa nem listra
-      if (dy > 0) esticar(q, 0, 2, q.width, 10, 16, 1, dx, 0, dw, dy + 1);
-      if (dx > 0) esticar(q, 2, 0, 10, q.height, 1, 16, 0, 0, dx + 1, tela.height);
-      if (dx + dw < tela.width) esticar(q, q.width - 12, 0, 10, q.height, 1, 16, dx + dw - 1, 0, tela.width - dx - dw + 1, tela.height);
-    };
-    const baixar = (i) => fetch(url(i)).then((r) => (r.ok ? r.blob() : null))
-      .then((b) => { if (b) { blobs[i] = b; if (naJanela(i)) bomba(); } }).catch(() => {});
-    // poster-first: o 1º quadro da trilha pinta antes; o resto chega em sequência, sem disputar com a primeira tela
-    const comecar = () => baixar(alvo).then(() => {
-      if (!blobs[alvo]) return;                                                    // sem o 1º quadro: fica como hoje (degradação)
-      // resto: 6 por vez, do grosso pro fino (1 a cada 8, depois 4, 2, 1) — em qualquer ponto da rolagem há um quadro perto
-      const fila = [n - 1], visto = new Set([alvo, n - 1]);                        // o último (onde o filme assenta) logo cedo
-      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < n; i += passo) if (!visto.has(i)) { visto.add(i); fila.push(i); }
-      const operario = async () => { while (fila.length) await baixar(fila.shift()); };
-      for (let k = 0; k < 6; k++) operario();
-    });
-    if (cedo) comecar();
-    else ScrollTrigger.create({ trigger: pistas[0], start: 'top 300%', once: true, onEnter: comecar });   // SKILL-04: só perto da cena
-    // cada pista toca o seu trecho enquanto encosta no topo; a pista mais adiante já iniciada manda no quadro
-    const prog = pistas.map(() => 0);
-    const mirar = () => {
-      let k = 0; for (let j = 0; j < pistas.length; j++) if (prog[j] > 0) k = j;
-      const [a, b] = trechos[k], novo = a + prog[k] * (b - a);
-      if (novo !== alvo) sentido = novo > alvo ? 1 : -1;
-      alvo = novo; janela(); if (pronto) desenhar();
-    };
-    // VÉU preso à rolagem: o filme só aparece onde a pista dele vale — acende quando a pista chega ao alto
-    // (a 1ª pista do 1→2 já nasce acesa) e apaga quando o 1º cartão depois dela sobe (92% → 76% da tela),
-    // antes de chegar ao pé do cachorro — em qualquer velocidade de rolagem, sem depender de transição
-    const entra = pistas.map((p, j) => (j === 0 && cedo ? 1 : 0)), sai = pistas.map(() => 1);
-    const pintarVeu = () => { veu.style.opacity = Math.max(...pistas.map((_, j) => entra[j] * sai[j])).toFixed(3); };
-    pistas.forEach((pista, j) => {
-      ScrollTrigger.create({ trigger: pista, start: 'top top', end: 'bottom bottom',
-        onUpdate: (s) => { prog[j] = s.progress; mirar(); } });
-      if (!(j === 0 && cedo)) ScrollTrigger.create({ trigger: pista, start: 'top 7%', end: 'top -15%',
-        onUpdate: (s) => { entra[j] = s.progress; pintarVeu(); },
-        onLeaveBack: () => { entra[j] = 0; pintarVeu(); }, onLeave: () => { entra[j] = 1; pintarVeu(); } });
-      // o fechamento (cap. 5) NÃO apaga o filme: o cachorro pousado fica até o fim, acima do degradê creme do fechamento
-      const cartao = [...historia.querySelectorAll('.faixa, .painel')].find((c) => pista.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);
-      if (cartao) ScrollTrigger.create({ trigger: cartao, start: 'top 92%', end: 'top 76%',
-        onUpdate: (s) => { sai[j] = 1 - s.progress; pintarVeu(); },
-        onLeaveBack: () => { sai[j] = 1; pintarVeu(); }, onLeave: () => { sai[j] = 0; pintarVeu(); } });
-    });
-    pintarVeu();
-    addEventListener('resize', () => { desenhado = -1; desenhar(); });
-  }).catch(() => {});
+  // O FILHOTE (técnica aprovada em 26/12 — padrão imageSequence() do GreenSock):
+  // quadros recortados no verde-chroma (WebP com alfa, assets/ator/), desenhados num canvas PEQUENO dentro do palco
+  // fixo (sticky) de cada capítulo 3–5. Uma timeline por palco amarra a rolagem a duas coisas ao mesmo tempo:
+  // QUAL quadro mostrar e ONDE o filhote está na tela (data-caminho = de/até, em fração da largura da tela).
+  // O palco é camada própria: só a cena (o fundo creme da página) e, no alto, a legenda — nenhum cartão passa por ele.
+  const pistasAtor = [...historia.querySelectorAll('.ator-pista')];
+  const MANIFESTO_ATOR = 'assets/ator/manifest.json';
+  if (pistasAtor.length) fetch(MANIFESTO_ATOR, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((m) => {
+    if (!m || !m.count) return;                                                     // sem quadros: fica o filhote parado do HTML
+    const base = MANIFESTO_ATOR.replace(/manifest\.json$/, '');
+    const urls = Array.from({ length: m.count }, (_, i) =>
+      base + m.path + String(i + 1).padStart(m.pad || 4, '0') + '.' + (m.ext || 'webp') + (m.version ? '?v=' + m.version : ''));
+    // os quadros são leves (~20–30 KB): baixa todos uma vez e compartilha entre os palcos; o 1º pinta antes
+    const quadros = urls.map((u, i) => { const im = new Image(); im.decoding = 'async'; if (i) im.loading = 'lazy'; im.src = u; return im; });
+    const umPasso = m.count === 1;                                                  // só uma pose: o "passo" é um balanço curto do corpo
 
-  // trilha 1→2 (a de sempre): toca logo depois do hero
-  const pista12 = historia.querySelector('.pista-filme:not([data-trecho])');
-  if (pista12) montarFilme({ pistas: [pista12], manifesto: pista12.dataset.filme, tela, veu, cedo: true,
-    aoPronto: () => raiz.classList.add('filme') });
-  // trilha 3–5 (continuação do arco): capítulos 3, 4 e 5 viram "filme" só quando os quadros existem
-  const pistas35 = [...historia.querySelectorAll('.pista-filme[data-trecho]')];
-  if (pistas35.length) {
-    const tela35 = document.createElement('canvas'); tela35.className = 'palco-filme-cont';
-    const veu35 = document.createElement('div'); veu35.className = 'palco-veu'; veu35.style.opacity = '0';
-    veu35.appendChild(tela35); palco.appendChild(veu35);
-    montarFilme({ pistas: pistas35, manifesto: pistas35[0].dataset.filme, tela: tela35, veu: veu35, cedo: false,
-      aoPronto: () => { pistas35.forEach((p) => { p.closest('.cap').dataset.arte = 'filme'; }); raiz.classList.add('filme-cont'); } });
-  }
+    pistasAtor.forEach((pista) => {
+      const ator = pista.querySelector('.ator'), img = ator.querySelector('.ator-img');
+      const tela = document.createElement('canvas'); tela.className = 'ator-tela';
+      tela.width = m.width; tela.height = m.height; img.replaceWith(tela);
+      const ctx = tela.getContext('2d');
+      const [de, ate] = (pista.dataset.caminho || '-0.35 0.5').split(' ').map(Number);
+      // imageSequence(): o playhead.frame anda com a rolagem; só redesenha quando o quadro muda
+      const playhead = { frame: 0 }; let atual = -1;
+      const pintar = () => {
+        const f = Math.min(m.count - 1, Math.max(0, Math.round(playhead.frame)));
+        const q = quadros[f]; if (!q.complete || !q.naturalWidth) { q.addEventListener('load', pintar, { once: true }); return; }
+        if (f === atual) return; atual = f;
+        ctx.clearRect(0, 0, tela.width, tela.height); ctx.drawImage(q, 0, 0, tela.width, tela.height);
+      };
+      // posição: o CENTRO do filhote vai de "de" até "ate" (fração da largura da tela)
+      const xDe = () => de * innerWidth - ator.offsetWidth / 2, xAte = () => ate * innerWidth - ator.offsetWidth / 2;
+      const tl = gsap.timeline({ defaults: { ease: 'none' },
+        scrollTrigger: { trigger: pista, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
+      tl.fromTo(ator, { x: xDe }, { x: xAte, duration: 1 }, 0)
+        .to(playhead, { frame: m.count - 1, duration: 1, onUpdate: pintar }, 0);
+      if (umPasso) {   // uma pose só: o corpo sobe e desce de leve a cada "passo" e a sombra acompanha (some quando chegam os quadros)
+        const passos = Math.max(4, Math.round(Math.abs(ate - de) * 9));
+        const passo = { k: 0 };
+        tl.to(passo, { k: 1, duration: 1, onUpdate: () => {
+          ator.style.setProperty('--passo', Math.abs(Math.sin(passo.k * passos * Math.PI)).toFixed(3));
+        } }, 0);
+      }
+      pintar();
+    });
+  }).catch(() => {});
 })();
 

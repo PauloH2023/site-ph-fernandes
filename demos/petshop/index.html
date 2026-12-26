@@ -71,10 +71,6 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
     </div>
   </section>
 
-  <!-- FILME 1→2, amarrado na rolagem: em pé → brinca com a borboleta → pula → pousa na cena 2.
-       Os quadros moram em assets/filme-1-2/ (manifest.json + m/0001.webp…). Sem manifest, esta pista não tem
-       altura e a passagem é a de hoje (troca de foto). -->
-  <div class="pista-filme" data-filme="assets/filme-1-2/manifest.json" aria-hidden="true"></div>
 
   <!-- CAPÍTULO 2 · o caminho: correndo atrás da borboleta, ele passa pelo dia de beleza -->
   <!-- cena 2 = POSE DO PULO aprovada pelo PH (20/12): o cachorrinho e a borboleta já estão na foto (data-ator="embutido") -->
@@ -133,12 +129,18 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
        com o nome de data-cena (…-m.webp 900×1600 em pé · …-d.webp 1600×900 deitado) e trocar UMA palavra:
        data-arte="pendente" → data-arte="pronta". O main.js monta a figura igual às cenas 1 e 2.
        Especificação de cada cena: ESPEC-CENAS-3-5.md
-       FILME 3–5 (22/12): cada capítulo tem uma pista que toca o seu trecho do vídeo (rodada 6: pulo → pratinho → caminha)
-       (assets/filme-3-5/). Liga sozinho quando o manifest tiver count > 0 — sem mexer neste HTML. -->
+       O FILHOTE (26/12, técnica aprovada): recortado no verde-chroma (FFmpeg chromakey + despill), vive num palco
+       pequeno e fixo no começo de cada capítulo (.ator-pista) — camada própria, nunca fundo, nunca sobre texto.
+       A rolagem diz qual quadro mostrar e onde ele está na tela (data-caminho = de/até, fração da largura da tela).
+       Quadros e manifest em assets/ator/. Sem animação: o filhote aparece parado no palco. -->
   <!-- CAPÍTULO 3 · a prateleira: a borboleta pousa entre os produtos -->
   <section class="cap cap-3" data-cap="3" data-arte="pendente" data-cena="assets/historia/cena-3-prateleira" id="produtos" aria-labelledby="t-produtos">
-    <div class="pista-filme" data-filme="assets/filme-3-5/manifest.json" data-trecho="3" aria-hidden="true"></div><!-- filme 3–5: pulo -->
-    <p class="cap-legenda" data-alinha="centro">Ela pousou na prateleira. Ele ficou de olho.</p>
+    <div class="ator-pista" data-caminho="-0.35 0.42">
+      <div class="ator-palco">
+        <p class="ator-legenda">Ela pousou na prateleira. Ele ficou de olho.</p>
+        <div class="ator" aria-hidden="true"><div class="ator-sombra"></div><img class="ator-img" src="assets/ator/quadros/0001.webp" width="448" height="358" alt="" loading="lazy"></div>
+      </div>
+    </div>
     <div class="painel painel-prateleira">
       <div class="secao-cab" data-alinha="centro">
         <h2 id="t-produtos">Ração e produtos</h2>
@@ -182,8 +184,12 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
 
   <!-- CAPÍTULO 4 · em casa: o Clube, quem já confia e como funciona -->
   <section class="cap cap-4" data-cap="4" data-arte="pendente" data-cena="assets/historia/cena-4-volta" id="clube" aria-labelledby="t-clube">
-    <div class="pista-filme" data-filme="assets/filme-3-5/manifest.json" data-trecho="4" aria-hidden="true"></div><!-- filme 3–5: pratinho -->
-    <p class="cap-legenda" data-alinha="centro">De volta pra casa, cheiroso — e a borboleta foi junto.</p>
+    <div class="ator-pista" data-caminho="-0.35 1.35">
+      <div class="ator-palco">
+        <p class="ator-legenda">De volta pra casa, cheiroso.</p>
+        <div class="ator" aria-hidden="true"><div class="ator-sombra"></div><img class="ator-img" src="assets/ator/quadros/0001.webp" width="448" height="358" alt="" loading="lazy"></div>
+      </div>
+    </div>
     <div class="painel">
       <div class="secao-cab" data-alinha="centro">
         <h2 id="t-clube">Pet limpinho toda semana, sem pesar no bolso</h2>
@@ -239,7 +245,11 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
 
   <!-- CAPÍTULO 5 · a caminha: fim do dia, a borboleta pousa no focinho -->
   <section class="cap cap-5" data-cap="5" data-arte="pendente" data-cena="assets/historia/cena-5-caminha" aria-labelledby="t-final">
-    <div class="pista-filme" data-filme="assets/filme-3-5/manifest.json" data-trecho="5" aria-hidden="true"></div><!-- filme 3–5: caminha -->
+    <div class="ator-pista" data-caminho="-0.35 0.5">
+      <div class="ator-palco">
+        <div class="ator" aria-hidden="true"><div class="ator-sombra"></div><img class="ator-img" src="assets/ator/quadros/0001.webp" width="448" height="358" alt="" loading="lazy"></div>
+      </div>
+    </div>
     <div class="cta-final" data-alinha="centro">
       <p class="cap-legenda">Fim do dia. Cheiroso, em casa, na caminha.</p>
       <h2 id="t-final">Seu pet merece esse dia de beleza.</h2>

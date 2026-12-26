@@ -8,10 +8,9 @@
 <meta name="theme-color" content="#0e0d0c">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0d0c'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' text-anchor='middle' fill='%23c8963e'%3EDC%3C/text%3E%3C/svg%3E">
-<!-- poster-first: a 1ª pintura é o salão + a cadeira (leves); as ferramentas vêm logo depois -->
+<!-- poster-first: a 1ª pintura é o salão (arte final aprovada em 26/12, com a cadeira dentro da cena) -->
 <link rel="preload" as="image" href="assets/cena/salao-m.webp" media="(orientation: portrait)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/cena/salao-d.webp" media="(orientation: landscape)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/cena/cadeira.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -41,28 +40,16 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
   <a class="topo-link" href="#local">Onde fica</a>
 </nav>
 
-<!-- MOLDE PENTE FINO: a CADEIRA sob o foco de luz é a protagonista; o nome gigante vazado é o cenário;
-     cada serviço chega à cena com a SUA ferramenta (tesoura, máquina, navalha, pinça, toalha).
-     As imagens são SLOTS: troque os arquivos em assets/cena/ mantendo o MESMO nome
-     (salao-m 900×1600 · salao-d 1600×900 · cadeira 700×900 e ferramentas 400×400 em WebP com fundo transparente).
-     Sem animação (aparelho fraco, economia de dados ou "reduzir movimento"): a cena fica parada no topo
-     e cada serviço mostra a própria ferramenta ao lado — a página continua completa. -->
+<!-- A CENA (arte final aprovada pelo PH em 26/12): o salão escuro com a cadeira de couro sob a luminária.
+     Arquivos em assets/cena/ — salao-m 900×1600 (em pé) · salao-d 1600×900 (deitado, cadeira à direita).
+     A luz da cena acende com a rolagem. Sem animação (aparelho fraco, economia de dados ou "reduzir movimento"):
+     a cena fica parada no topo e a página continua completa. -->
 <main class="historia" id="inicio">
-  <figure class="palco" aria-hidden="true">
+  <figure class="palco" aria-hidden="true" data-cadeira-m="0.23 0.18 0.80 0.60">
     <picture class="palco-fundo">
       <source media="(orientation: landscape)" srcset="assets/cena/salao-d.webp" width="1600" height="900">
       <img src="assets/cena/salao-m.webp" width="900" height="1600" alt="" fetchpriority="high">
     </picture>
-    <div class="letreiro"><span>DON</span><span>CORTEZ</span></div>
-    <div class="foco"></div>
-    <img class="cadeira" src="assets/cena/cadeira.webp" width="700" height="900" alt="" fetchpriority="high">
-    <div class="ferramentas">
-      <img class="ferr" data-ferr="tesoura" src="assets/cena/ferr-tesoura.webp" width="400" height="400" alt="">
-      <img class="ferr" data-ferr="maquina" src="assets/cena/ferr-maquina.webp" width="400" height="400" alt="">
-      <img class="ferr" data-ferr="navalha" src="assets/cena/ferr-navalha.webp" width="400" height="400" alt="">
-      <img class="ferr" data-ferr="pinca" src="assets/cena/ferr-pinca.webp" width="400" height="400" alt="">
-      <img class="ferr" data-ferr="toalha" src="assets/cena/ferr-toalha.webp" width="400" height="400" alt="">
-    </div>
   </figure>
 
   <!-- CAP. 1 · a cadeira no escuro, a luz acende -->
@@ -79,7 +66,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
     </div>
   </section>
 
-  <!-- CAP. 2 · a bancada: cada serviço acende a sua ferramenta ao lado da cadeira -->
+  <!-- CAP. 2 · a bancada: serviços e preços -->
   <section class="cap cap-2" data-luz="1" id="servicos" aria-labelledby="t-servicos">
     <ul class="faixa" aria-label="Números da barbearia">
       <li><strong>Desde 2016</strong><span>no mesmo endereço</span></li>
@@ -89,41 +76,35 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
     </ul>
     <div class="painel secao-cab" data-alinha="centro">
       <h2 id="t-servicos">Serviços e preços</h2>
-      <p>Toque no serviço: a ferramenta acende e a mensagem já vai pronta no WhatsApp.</p>
+      <p>Toque em “Agendar este” e a mensagem já vai pronta no WhatsApp.</p>
     </div>
     <ul class="servicos">
-      <li class="servico" data-ferr="tesoura">
-        <img class="servico-ferr" src="assets/cena/ferr-tesoura.webp" width="400" height="400" alt="" loading="lazy">
+      <li class="servico">
         <div class="servico-info"><h3>Corte</h3><p class="servico-dur">45 min</p></div>
         <p class="servico-preco">R$ 55</p>
         <a class="btn btn-linha" data-wa="Agendar corte (R$ 55)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Barbearia%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20corte%20(R%24%2055))" target="_blank" rel="noopener" aria-label="Agendar Corte pelo WhatsApp">Agendar este</a>
       </li>
-      <li class="servico" data-ferr="maquina">
-        <img class="servico-ferr" src="assets/cena/ferr-maquina.webp" width="400" height="400" alt="" loading="lazy">
+      <li class="servico">
         <div class="servico-info"><h3>Degradê / Navalhado</h3><p class="servico-dur">50 min</p></div>
         <p class="servico-preco">R$ 60</p>
         <a class="btn btn-linha" data-wa="Agendar degradê / navalhado (R$ 60)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Barbearia%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20degrad%C3%AA%20%2F%20navalhado%20(R%24%2060))" target="_blank" rel="noopener" aria-label="Agendar Degradê / Navalhado pelo WhatsApp">Agendar este</a>
       </li>
-      <li class="servico" data-ferr="navalha">
-        <img class="servico-ferr" src="assets/cena/ferr-navalha.webp" width="400" height="400" alt="" loading="lazy">
+      <li class="servico">
         <div class="servico-info"><h3>Barba <span class="servico-detalhe">(toalha quente e navalha)</span></h3><p class="servico-dur">40 min</p></div>
         <p class="servico-preco">R$ 45</p>
         <a class="btn btn-linha" data-wa="Agendar barba (R$ 45)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Barbearia%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20barba%20(R%24%2045))" target="_blank" rel="noopener" aria-label="Agendar Barba pelo WhatsApp">Agendar este</a>
       </li>
-      <li class="servico servico-destaque" data-ferr="tesoura navalha">
-        <img class="servico-ferr" src="assets/cena/ferr-tesoura.webp" width="400" height="400" alt="" loading="lazy">
+      <li class="servico servico-destaque">
         <div class="servico-info"><h3>Corte + Barba <span class="servico-detalhe">(combo)</span></h3> <span class="tag">Mais pedido</span><p class="servico-dur">1h20</p></div>
         <p class="servico-preco">R$ 90</p>
         <a class="btn btn-linha" data-wa="Agendar corte + barba (R$ 90)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Barbearia%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20corte%20%2B%20barba%20(R%24%2090))" target="_blank" rel="noopener" aria-label="Agendar Corte + Barba pelo WhatsApp">Agendar este</a>
       </li>
-      <li class="servico" data-ferr="pinca">
-        <img class="servico-ferr" src="assets/cena/ferr-pinca.webp" width="400" height="400" alt="" loading="lazy">
+      <li class="servico">
         <div class="servico-info"><h3>Sobrancelha</h3><p class="servico-dur">15 min</p></div>
         <p class="servico-preco">R$ 20</p>
         <a class="btn btn-linha" data-wa="Agendar sobrancelha (R$ 20)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Barbearia%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20sobrancelha%20(R%24%2020))" target="_blank" rel="noopener" aria-label="Agendar Sobrancelha pelo WhatsApp">Agendar este</a>
       </li>
-      <li class="servico" data-ferr="toalha">
-        <img class="servico-ferr" src="assets/cena/ferr-toalha.webp" width="400" height="400" alt="" loading="lazy">
+      <li class="servico">
         <div class="servico-info"><h3>Hidratação</h3><p class="servico-dur">30 min</p></div>
         <p class="servico-preco">R$ 35</p>
         <a class="btn btn-linha" data-wa="Agendar hidratação (R$ 35)" href="https://wa.me/5584991291566?text=Ol%C3%A1%2C%20PH!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Barbearia%20no%20seu%20site%20e%20quero%20um%20site%20assim.%20(Toquei%20em%3A%20Agendar%20hidrata%C3%A7%C3%A3o%20(R%24%2035))" target="_blank" rel="noopener" aria-label="Agendar Hidratação pelo WhatsApp">Agendar este</a>
@@ -261,7 +242,7 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
   <p class="rodape-marca">DON CORTEZ — Barbearia</p>
   <p>Centro · Parnamirim/RN</p>
   <p class="rodape-credito">Feito por PH Fernandes</p>
-  <p class="rodape-demo">Página de demonstração — barbearia fictícia criada como mostruário de portfólio. Preços, avaliações e depoimentos são ilustrativos. Imagens marcadas “PROVISÓRIO” serão trocadas pela arte final.</p>
+  <p class="rodape-demo">Página de demonstração — barbearia fictícia criada como mostruário de portfólio. Preços, avaliações e depoimentos são ilustrativos.</p>
 </footer>
 
 <div class="fab-doca">

@@ -3,9 +3,9 @@
    e AGE (agenda) sem sair da cena. Grafite + UM acento latão. Fraunces (títulos) + Manrope (texto).
 
    Dois modos, o mesmo HTML:
-   · ESTÁTICO (padrão): a cena (salão, nome vazado, foco, cadeira, ferramentas) fica no topo, parada; cada serviço
-     mostra a própria ferramenta ao lado. É o que recebe quem pede menos movimento, aparelho fraco ou economia de dados.
-   · ANIMADO (html.anima): a cena vira PALCO fixo; a luz acompanha a rolagem e cada serviço acende a sua ferramenta.
+   · ESTÁTICO (padrão): a cena (o salão com a cadeira, arte final de 26/12) fica no topo, parada. É o que recebe quem
+     pede menos movimento, aparelho fraco ou economia de dados.
+   · ANIMADO (html.anima): a cena vira PALCO fixo e a luz do salão acompanha a rolagem.
    Alinhamento por intenção: cada bloco declara data-alinha="centro" ou "esquerda" (a medição confere isso). */
 :root {
   --bg: #0e0d0c; --bg-2: #171512; --card: #1c1916; --line: rgba(239, 232, 220, .13);
@@ -55,26 +55,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 .palco { position: relative; height: 38svh; min-height: 240px; margin-top: var(--topo); overflow: hidden; background: var(--bg);
   --luz: .62; }
 .palco-fundo, .palco-fundo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* o nome gigante vazado é o cenário (tipografia-cenário): só o contorno em latão, atrás da cadeira */
-.letreiro { position: absolute; left: 0; right: 0; top: 7%; display: flex; flex-direction: column; align-items: center;
-  font-family: var(--serif); font-weight: 600; font-size: min(21vw, 17svh); line-height: .86; letter-spacing: -.01em;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(220, 174, 92, calc(.34 + var(--luz) * .42)); user-select: none; }
-/* o foco de luz: um cone quente sobre a cadeira; o resto do salão cai no escuro */
-.foco { position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 46% 40% at 50% 52%, rgba(255, 214, 150, calc(var(--luz) * .30)), rgba(255, 214, 150, 0) 70%),
-    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(14, 13, 12, 0) 30%, rgba(14, 13, 12, calc(.92 - var(--luz) * .35)) 100%); }
-.cadeira { position: absolute; left: 50%; bottom: 3%; height: 74%; width: auto; transform: translateX(-50%);
-  filter: brightness(calc(.55 + var(--luz) * .45)); }
-.ferramentas .ferr { position: absolute; width: min(20vw, 13svh, 120px); opacity: .22; transform: scale(.86);
-  transition: opacity .35s ease, transform .35s cubic-bezier(.2, .7, .2, 1), filter .35s ease; }
-.ferr[data-ferr="tesoura"] { left: 5%; top: 22%; }
-.ferr[data-ferr="maquina"] { right: 5%; top: 18%; }
-.ferr[data-ferr="navalha"] { right: 3%; top: 50%; }
-.ferr[data-ferr="pinca"]   { left: 3%; top: 54%; }
-.ferr[data-ferr="toalha"]  { left: 50%; bottom: 2%; margin-left: max(-10vw, -6.5svh, -60px); }
-/* estado visível da interação: a ferramenta do serviço escolhido acende */
-.ferr.on { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(220, 174, 92, .55)); }
+/* a luz da cena: o salão sai do escuro conforme a rolagem (só brilho; a arte não muda) */
+.palco-fundo img { object-position: 30% 38%; filter: brightness(calc(.62 + var(--luz) * .38)); }
+@media (orientation: landscape) { .palco-fundo img { object-position: 72% 50%; } }
 
 /* ───────── conteúdo · modo ESTÁTICO (base) ───────── */
 .hero-texto { padding: 20px var(--pad) 24px; }
@@ -103,12 +86,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 .tag { display: inline-block; font-size: 12.5px; font-weight: 700; color: #16120c; background: var(--brass); padding: 4px 10px; border-radius: 999px; }
 .nota-ilustrativa { margin-top: 16px; font-size: 13px; color: var(--tx-3); }
 
-/* serviços: cada linha traz a sua ferramenta */
+/* serviços */
 .servicos { list-style: none; margin: 0 var(--pad); border-top: 1px solid var(--line); }
-.servico { display: grid; grid-template-columns: 52px 1fr auto; grid-template-areas: "ferr info preco" "ferr botao botao"; gap: 10px 14px;
-  padding: 18px 0; border-bottom: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.servico-ferr { grid-area: ferr; width: 52px; height: 52px; opacity: .55; transition: opacity .3s, filter .3s; }
-.servico.on .servico-ferr { opacity: 1; filter: drop-shadow(0 0 8px rgba(220, 174, 92, .6)); }
+.servico { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "info preco" "botao botao"; gap: 10px 14px;
+  padding: 18px 0; border-bottom: 1px solid var(--line); }
 .servico-info { grid-area: info; }
 .servico-info h3 { font-size: 21px; display: inline; }
 .servico-detalhe { font-family: var(--sans); font-size: 14px; color: var(--tx-3); font-weight: 400; }
@@ -199,15 +180,31 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 /* ───────── modo ANIMADO (html.anima) ───────── */
 .anima .palco { position: sticky; top: 0; height: 100svh; margin-top: 0; z-index: 0; }
 .anima .cap { position: relative; z-index: 1; }
+/* em pé: a cena recua (escala do alto) até a cadeira caber inteira acima do texto do hero; as bordas somem no escuro */
+@media (orientation: portrait) {
+  .anima .palco-fundo img { transform: translateY(var(--cena-y, 0px)) scale(var(--cena-s, 1)); transform-origin: 50% 0; }
+  .anima .palco.cena-recuada .palco-fundo img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(#000 78%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(#000 78%, transparent 100%);
+    mask-composite: intersect; }
+}
+/* em pé e tela baixa (Safari com as barras): o aviso de agenda sai do hero — o botão "Agendar" fica sempre no pé da tela */
+@media (orientation: portrait) and (max-height: 700px) { .anima .hero-urgencia { display: none; } .anima .hero-texto { padding-top: 40px; } }
+/* iPhone SE e telas muito baixas: o título e o selo encolhem junto com a altura, para a cadeira caber acima deles */
+@media (orientation: portrait) and (max-height: 620px) {
+  .anima .hero-nome { font-size: min(13.4vw, 8.6svh); }
+  .anima .hero-frase { font-size: 18px; margin-top: 4px; }
+  .anima .selo-google { margin-bottom: 6px; padding: 4px 10px; font-size: 13px; }
+  .anima .hero-ctas { margin-top: 12px; }
+  .anima .hero-texto { padding-top: 16px; }
+}
 .anima .cap-1 { margin-top: -100svh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
 .anima .hero-texto { background: linear-gradient(to top, var(--bg) 70%, rgba(14, 13, 12, 0)); padding-top: 64px; padding-bottom: calc(var(--doca) + 14px); }
 .anima .faixa { margin: 18svh 10px 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
 .anima .faixa + .painel { margin-top: 12px; }
-.anima .palco .cadeira { height: 40%; bottom: auto; top: 13%; }
-.anima .palco .ferr[data-ferr="toalha"] { bottom: auto; top: 49%; }
 .anima .painel { background: var(--bg-2); border: 1px solid var(--line); border-radius: 22px; margin: 0 10px 14svh; }
 .anima .painel.secao-cab { margin-bottom: 0; }
-/* a bancada: um serviço por vez, embaixo; a cadeira e a ferramenta ficam livres em cima */
+/* a bancada: um serviço por vez, embaixo; a cadeira fica livre em cima */
 .anima .servicos { margin: 0 10px; border: 0; }
 .anima .servico { margin-top: 20svh; background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px; }
 .anima .servico.servico-destaque { border-color: var(--brass); background: #1d1912; }
@@ -215,16 +212,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 .anima .cta-final { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 48px;
   background: linear-gradient(to top, var(--bg) 26%, rgba(14, 13, 12, 0) 60%); }
 
-/* deitado (celular na horizontal / tablet): conteúdo à esquerda, a cadeira e as ferramentas à direita */
+/* deitado (celular na horizontal / tablet): conteúdo à esquerda, a cadeira à direita */
 @media (orientation: landscape) {
   :root { --topo: 52px; --doca: calc(62px + env(safe-area-inset-bottom)); }
   .fab { min-height: 44px; }
   .fab-doca { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
-  .letreiro { font-size: min(12vw, 26svh); left: 40%; }
-  .palco .cadeira { left: 70%; }
-  .ferr[data-ferr="tesoura"] { left: 44%; } .ferr[data-ferr="pinca"] { left: 44%; }
-  .ferr[data-ferr="toalha"] { left: 70%; }
-  .ferramentas .ferr { width: min(12vw, 20svh, 120px); }
   .selo-google { margin-bottom: 6px; padding: 4px 10px; font-size: 13px; }
   .hero-nome { font-size: clamp(30px, 5vw, 72px); }
   .hero-frase { font-size: 17px; margin-top: 4px; }
@@ -233,10 +225,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
   /* estático deitado: o hero cabe na primeira tela, texto à esquerda e cena à direita */
   html:not(.anima) .historia { display: grid; grid-template-columns: 1fr 1fr; padding-top: var(--topo); }
   html:not(.anima) .palco { grid-column: 2; grid-row: 1; margin-top: 0; min-height: 0; height: calc(100svh - var(--topo) - var(--doca)); }
-  html:not(.anima) .palco .letreiro { left: 0; font-size: min(10vw, 22svh); }
-  html:not(.anima) .palco .cadeira { left: 50%; }
-  html:not(.anima) .palco .ferr[data-ferr="tesoura"], html:not(.anima) .palco .ferr[data-ferr="pinca"] { left: 4%; }
-  html:not(.anima) .palco .ferr[data-ferr="toalha"] { left: 50%; }
   html:not(.anima) .cap-1 { grid-column: 1; grid-row: 1; align-self: center; }
   html:not(.anima) .cap-1 .faixa { display: none; }
   html:not(.anima) .cap:not(.cap-1) { grid-column: 1 / -1; }
@@ -259,13 +247,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .fab, .ferramentas .ferr, .servico-ferr { transition: none; }
+  .btn, .fab { transition: none; }
 }
 
 /* desktop */
 @media (min-width: 900px) {
   .topo-link { display: inline-block; }
-  .servico { grid-template-columns: 52px 1fr auto auto; grid-template-areas: "ferr info preco botao"; align-items: center; }
+  .servico { grid-template-columns: 1fr auto auto; grid-template-areas: "info preco botao"; align-items: center; }
   .planos { grid-template-columns: 1fr 1.1fr 1fr; align-items: center; }
   .barbeiros { grid-template-columns: repeat(3, 1fr); }
   .depoimentos { grid-template-columns: 1fr 1fr; }

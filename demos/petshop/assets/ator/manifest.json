@@ -1,0 +1,10 @@
+{
+  "_leia": "O FILHOTE RECORTADO (aprovado no portão de 26/12). Quadros WebP com alfa, 448px de largura, gerados por tools/recorte_chroma.py (FFmpeg chromakey + despill). Para trocar pelo clipe: pôr os quadros em quadros/0001.webp … NNNN.webp e atualizar count e version. O site toca do 1º ao último quadro enquanto o filhote atravessa cada palco.",
+  "count": 1,
+  "version": 20261226,
+  "pad": 4,
+  "ext": "webp",
+  "path": "quadros/",
+  "width": 448,
+  "height": 358
+}
