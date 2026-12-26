@@ -255,7 +255,8 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
   <!-- ============ VITRINE · demonstrações (entre Serviços e Sobre) ============
        Desktop: trilho horizontal preso, dirigido pela rolagem vertical (SKILL-31): os cartões desfilam
        de lado. Celular/tela baixa/movimento reduzido: pilha vertical, cartões surgem na rolagem. As demos (fictícias) ficam em /demos/ desta mesma prévia;
-       para trocar por outra URL, edite data-demo. Vazio = "link em breve", sem link. -->
+       para trocar por outra URL, edite data-demo E os dois links do cartão. 26/12: as duas demos estão LIGADAS já no HTML
+       (sem depender do JS e sem estado "link em breve"). -->
   <section class="flow-section vit" id="vitrine">
    <div class="vit-stage">
     <div class="vit-track">
@@ -265,9 +266,9 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
             <p class="lead"><span class="line"><span>Sites de demonstração prontos para</span></span> <span class="line"><span>abrir no celular. Seu negócio pode ter</span></span> <span class="line"><span>um assim — <strong class="preco">R$ 790</strong>.</span></span></p>
           </div>
     <div class="cards cards-vit">
-          <article class="reveal demo" data-demo="demos/barbearia/">
-            <div class="vit-img"><img src="assets/demo-barbearia.webp" alt="Tela inicial da demonstração de barbearia" width="960" height="600" loading="lazy"></div>
-            <p class="selo"><span class="on">Demonstração — toque e teste</span><span class="off">Demonstração — link em breve</span></p>
+          <article class="reveal demo has-link" data-demo="demos/barbearia/">
+            <div class="vit-img"><a href="demos/barbearia/" target="_blank" rel="noopener" aria-label="Abrir a barbearia (demonstração)"><img src="assets/demo-barbearia.webp" alt="Tela inicial da demonstração de barbearia" width="960" height="600" loading="lazy"></a></div>
+            <p class="selo">Demonstração — toque e teste</p>
             <h3 class="demo-nome">Barbearia</h3>
             <p class="demo-desc">Agenda, serviços e preços para barbearias.</p>
             <div class="demo-acoes">
@@ -275,9 +276,9 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
               <a class="demo-abrir" href="demos/barbearia/" target="_blank" rel="noopener">Abrir a barbearia ↗</a>
             </div>
           </article>
-          <article class="reveal demo" data-demo="demos/petshop/">
-            <div class="vit-img"><img src="assets/demo-petshop.webp" alt="Tela inicial da demonstração de pet shop" width="960" height="600" loading="lazy"></div>
-            <p class="selo"><span class="on">Demonstração — toque e teste</span><span class="off">Demonstração — link em breve</span></p>
+          <article class="reveal demo has-link" data-demo="demos/petshop/">
+            <div class="vit-img"><a href="demos/petshop/" target="_blank" rel="noopener" aria-label="Abrir o pet shop (demonstração)"><img src="assets/demo-petshop.webp" alt="Tela inicial da demonstração de pet shop" width="960" height="600" loading="lazy"></a></div>
+            <p class="selo">Demonstração — toque e teste</p>
             <h3 class="demo-nome">Pet Shop</h3>
             <p class="demo-desc">Banho, tosa e produtos para pet shops.</p>
             <div class="demo-acoes">

@@ -776,3 +776,4 @@ html.static #servicos { margin-top: 0; }
   .cards-vit .app-card > :not(.vit-img) { grid-column: 2; }
 }
 #servicos .pkg-continuo { border-style: dashed; }
+.vit-img > a { display: block; }   /* a miniatura da demo também abre a demo (26/12) */

@@ -54,3 +54,14 @@ Revisor: Claude · Prévia publicada: Vercel, branch reconstrucao, commit a2d9c3
 - Don Cortez: APROVADO COM JUSTIFICATIVA (itens 9 e 13, justificativa acima).
 - Flagship: 1 sinal isolado (item 4, "Eu construo produtos", título do herói aprovado) — aguarda o PH: justificar ou trocar.
 - Coluna estreita da Don Cortez no PC: corrigida e conferida (0 texto cortado a 1024, 1280 e 1440).
+
+**Item 4 no flagship — JUSTIFICADO pelo PH (26/12, via HUNK), mantém "Eu construo produtos":**
+o título está em primeira pessoa, sob a foto e o nome do PH — é assinatura pessoal de um flagship de pessoa, não título de empresa genérica; o teste da troca não se aplica porque nenhum outro negócio usaria "Eu construo produtos" sob o retrato e o nome dele, e o fato concreto vem no subtítulo (sites, aplicativos e sistemas com IA, da ideia ao produto no ar) e nos pacotes com preço.
+
+## RESULTADO FINAL DA 2ª RODADA (fechado em 26/12/2026)
+- Flagship: **APROVADO COM JUSTIFICATIVA** (item 4, justificativa acima).
+- Patinhas: **APROVADO COM JUSTIFICATIVA** (itens 9 e 13).
+- Don Cortez: **APROVADO COM JUSTIFICATIVA** (itens 9 e 13).
+- Nenhum item pendente de correção. Vale a regra da casa: nada aprovado sem a conferência do PH no iPhone.
+
+Na mesma rodada: as duas demos ligadas na Vitrine já no HTML (miniatura e "Abrir…" → /demos/barbearia/ e /demos/petshop/, sem estado "link em breve", com ou sem JS). Print da home a 390px em `rodada-2/home-390-*.png`.
