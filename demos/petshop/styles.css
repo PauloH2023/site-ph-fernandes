@@ -445,3 +445,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 @media (min-width: 900px) { .prateleira { grid-template-columns: repeat(3, 1fr); gap: 28px; } .depoimentos { grid-template-columns: 1fr; } }
 /* deitado no modo animado o painel é estreito (≤ 560px): a lista de preços fica numa coluna só */
 @media (orientation: landscape) { .anima .prateleira { grid-template-columns: 1fr; gap: 18px; } }
+/* 26/12 · telas estreitas (< 390px): os dois botões do herói ficam um em cima do outro — com os textos que dizem o que
+   fazem ("Ver banho, tosa e preços") eles não cabem lado a lado e encostavam na borda da tela */
+@media (orientation: portrait) and (max-width: 389px) { .hero-ctas { flex-wrap: wrap; } .hero-ctas .btn { flex: 1 1 100%; } }
