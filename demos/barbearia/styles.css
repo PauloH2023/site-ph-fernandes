@@ -269,3 +269,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
   .galeria { grid-template-columns: repeat(3, 1fr); }
   .secao { max-width: 1240px; margin-left: auto; margin-right: auto; }
 }
+
+/* 26/12 · BLOCO OBRIGATÓRIO DA VITRINE: a oferta da PH Fernandes (pacotes com preço travado) antes do rodapé */
+.oferta-ph { margin: 0 var(--pad) 8px; padding: 34px 16px 30px; border-radius: 22px; text-align: center; display: grid; justify-items: center; gap: 14px;
+  background: var(--oferta-bg); color: var(--oferta-tx); border: 1px solid var(--oferta-linha); }
+.oferta-selo { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--oferta-tx-2); }
+.oferta-ph h2 { font-size: clamp(26px, 7vw, 40px); max-width: 18ch; text-wrap: balance; }
+.oferta-pacotes { list-style: none; width: 100%; max-width: 420px; display: grid; border-top: 1px solid var(--oferta-linha); }
+.oferta-pacotes li { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 2px; border-bottom: 1px solid var(--oferta-linha); font-size: 16px; }
+.oferta-pacotes strong { font-family: var(--serif); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.oferta-btn { margin-top: 6px; min-height: 52px; width: 100%; max-width: 420px; padding: 0 10px; font-size: min(15.5px, 4vw); background: var(--oferta-cta); color: var(--oferta-cta-tx); white-space: normal; text-align: center; }
+.oferta-btn:hover { filter: brightness(1.06); }
+.oferta-nota { font-size: 13.5px; color: var(--oferta-tx-2); max-width: 34ch; }
+@media (min-width: 900px) { .oferta-ph { max-width: 1000px; margin: 0 auto 16px; padding: 48px 40px 42px; } }
+.oferta-ph { --oferta-bg: var(--card); --oferta-tx: var(--tx); --oferta-tx-2: var(--tx-2); --oferta-linha: rgba(200, 150, 62, .35);
+  --oferta-cta: var(--brass); --oferta-cta-tx: #16120c; }

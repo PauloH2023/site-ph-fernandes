@@ -743,3 +743,14 @@ html.static #servicos { margin-top: 0; }
   #inicio .beat { bottom: calc(env(safe-area-inset-bottom) + 3vh); }
   html.static #inicio .copy { padding-bottom: calc(env(safe-area-inset-bottom) + 3vh); }
 }
+
+/* 26/12 · BLOCO OBRIGATÓRIO DA VITRINE: a oferta dos pacotes (Landing · Institucional · Premium), um botão só */
+.oferta-vit { margin: calc(40 * var(--u)) auto 0; max-width: 560px; padding: calc(30 * var(--u)) calc(14 * var(--u)); text-align: center;
+  border: 1px solid rgba(201, 162, 39, .32); border-radius: 18px; background: rgba(10, 22, 40, .55); display: grid; justify-items: center; gap: calc(14 * var(--u)); }
+.oferta-vit .eyebrow { margin: 0; }
+.oferta-titulo { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 6.4vw, 36px); line-height: 1.1; color: var(--cream); text-wrap: balance; }
+.oferta-vit .oferta-pacotes { list-style: none; width: 100%; max-width: 400px; border-top: 1px solid rgba(201, 162, 39, .22); }
+.oferta-vit .oferta-pacotes li { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 2px; border-bottom: 1px solid rgba(201, 162, 39, .22);
+  color: var(--cream); font-size: calc(16 * var(--u)); }
+.oferta-vit .oferta-pacotes strong { font-family: var(--serif); color: var(--gold); font-size: calc(21 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.oferta-vit .pill-solid { margin-top: calc(6 * var(--u)); width: 100%; max-width: 400px; padding: 0 10px; font-size: min(calc(15 * var(--u)), 16px); white-space: normal; text-align: center; line-height: 1.2; }
