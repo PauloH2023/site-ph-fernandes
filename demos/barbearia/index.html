@@ -28,7 +28,11 @@ function carrega(){var s=document.createElement('script');s.async=true;s.src='ht
 if(document.readyState==='complete')carrega();else addEventListener('load',carrega,{once:true});
 })();
 </script>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+// GANCHO (26/12): o modo da cena é decidido JÁ na 1ª pintura — sem o salto de layout de quando o modo animado só
+// ligava depois que os scripts chegavam. Os mesmos critérios do main.js (que desfaz isto se o GSAP não carregar).
+(function(){var c=navigator.connection||{};var fraco=matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData===true||
+/(^|-)2g$/.test(c.effectiveType||'')||(navigator.deviceMemory&&navigator.deviceMemory<=2);if(!fraco)document.documentElement.classList.add('anima')})();</script>
 </head>
 <body>
 <a class="skip" href="#servicos">Pular para serviços</a>
@@ -65,6 +69,38 @@ if(document.readyState==='complete')carrega();else addEventListener('load',carre
       <p class="hero-urgencia">Agenda da semana aberta — agende em menos de 1 minuto</p>
     </div>
   </section>
+  <script>
+  // HERO EM PÉ: a cadeira nasce inteira ACIMA do texto do hero (nenhum texto sobre a cena) — medido aqui, logo depois
+  // do hero, para valer já na 1ª pintura. data-cadeira-m = posição da cadeira na foto em pé (x0 y0 x1 y1, frações).
+  // Tela baixa: a cena recua (escala do alto) até o pé da cadeira ficar 14px acima do selo e o encosto abaixo do menu.
+  (function () {
+    var raiz = document.documentElement, palco = document.querySelector('.palco'); if (!palco) return;
+    var foto = palco.querySelector('.palco-fundo img'), selo = document.querySelector('.cap-1 .selo-google');
+    function medir() {
+      palco.style.setProperty('--cena-s', '1'); palco.style.setProperty('--cena-y', '0px'); palco.classList.remove('cena-recuada');
+      if (!raiz.classList.contains('anima') || innerWidth >= innerHeight || !selo || !palco.dataset.cadeiraM) return;
+      var f = palco.dataset.cadeiraM.split(' ').map(Number), y0 = f[1], y1 = f[3];
+      var nw = foto.naturalWidth || +foto.getAttribute('width'), nh = foto.naturalHeight || +foto.getAttribute('height');
+      var caixa = palco.getBoundingClientRect(), s = Math.max(caixa.width / nw, caixa.height / nh);
+      var oy = parseFloat(getComputedStyle(foto).objectPosition.split(' ')[1]) / 100 || 0;
+      var base = (caixa.height - nh * s) * oy, topo = base + y0 * nh * s, pe = base + y1 * nh * s;
+      var limite = selo.getBoundingClientRect().top - caixa.top - 14;
+      var teto = document.querySelector('.topo').getBoundingClientRect().bottom - caixa.top + 4;
+      var k = Math.min(1, limite / pe), y = 0;
+      if (k * topo < teto) { k = (limite - teto) / (pe - topo); y = teto - k * topo; }
+      k = Math.max(0.4, Math.min(1, k));
+      palco.style.setProperty('--cena-s', k.toFixed(4)); palco.style.setProperty('--cena-y', y.toFixed(1) + 'px');
+      palco.classList.toggle('cena-recuada', k < 0.995);
+    }
+    window.medirCena = medir; medir();
+    // GANCHO: a luz do salão acende assim que a foto chega (CSS puro — não espera o GSAP)
+    function acender() { palco.classList.add('acesa'); }
+    if (foto.complete && foto.naturalWidth) requestAnimationFrame(acender);
+    else foto.addEventListener('load', function () { medir(); requestAnimationFrame(acender); }, { once: true });
+    addEventListener('resize', medir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+  })();
+  </script>
 
   <!-- CAP. 2 · a bancada: serviços e preços -->
   <section class="cap cap-2" data-luz="1" id="servicos" aria-labelledby="t-servicos">

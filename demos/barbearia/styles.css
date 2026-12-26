@@ -9,7 +9,7 @@
    Alinhamento por intenção: cada bloco declara data-alinha="centro" ou "esquerda" (a medição confere isso). */
 :root {
   --bg: #0e0d0c; --bg-2: #171512; --card: #1c1916; --line: rgba(239, 232, 220, .13);
-  --tx: #efe8dc; --tx-2: #bdb4a6; --tx-3: #9a9183;
+  --tx: #efe8dc; --tx-2: #bdb4a6; --tx-3: #aca394;   /* 26/12: secundário ≥ 7:1 (AAA) nos cartões de serviço e preço — era #9a9183, 5,6:1 */
   --brass: #c8963e; --brass-hi: #dcae5c;
   --serif: 'Fraunces', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
   /* deitado no iPhone: margem respeita a área da câmera, igual dos dois lados */
@@ -179,6 +179,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 
 /* ───────── modo ANIMADO (html.anima) ───────── */
 .anima .palco { position: sticky; top: 0; height: 100svh; margin-top: 0; z-index: 0; }
+.anima .palco { --luz: 0; }   /* no modo animado o salão nasce no escuro… */
+.anima .palco.acesa { --luz: .62; }   /* …e acende assim que a foto chega (gancho dos 3 s), sem esperar o GSAP */
+.anima .palco-fundo img { transition: filter 1s cubic-bezier(.2, .7, .2, 1); }
 .anima .cap { position: relative; z-index: 1; }
 /* em pé: a cena recua (escala do alto) até a cadeira caber inteira acima do texto do hero; as bordas somem no escuro */
 @media (orientation: portrait) {
